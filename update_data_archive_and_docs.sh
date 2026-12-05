@@ -1,8 +1,6 @@
-pushd corecon/data
-python make_data_archive.py
-popd
+#!/usr/bin/env bash
+set -e
 
-pushd docs/
-source prepare_build_docs.sh
-popd
-
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+python corecon/data/make_data_archive.py
+bash docs/prepare_build_docs.sh

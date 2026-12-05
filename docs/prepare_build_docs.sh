@@ -1,12 +1,6 @@
-python make_fields_list.py
+#!/usr/bin/env bash
+set -e
 
-pushd plots
-rm *.png *.html
-python plot_all_plotly.py
-popd
-
-pushd datarst
-rm *.rst
-python make_rst_files.py
-popd
-
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+make datarst
+make plots
