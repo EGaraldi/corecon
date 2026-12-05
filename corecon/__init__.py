@@ -144,9 +144,9 @@ def get_dataentry(field):
         raise ValueError(f"Expected a 'Field/DataEntry' identifier, got {field!r}.")
     try:
         entry = __dicts__[__synonym_to_key__[realfield]][dataentry]
+        return copy.deepcopy(entry)
     except KeyError:
         raise KeyError(f"Unknown constraint {field!r}.") from None
-    return copy.deepcopy(entry)
 
 def get(field):
     """Retrieve constraints for a single physical quantity (field) or single entry, depending
