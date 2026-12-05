@@ -1,8 +1,14 @@
+from pathlib import Path
 import sys
 sys.path.insert(1, '../../')
 import corecon as crc
 import numpy as np
 import plotly.graph_objs as go
+from plotly.offline import get_plotlyjs
+
+PLOTLY_BUNDLE = Path("plots/plotly.min.js")
+# The standalone plots and their Sphinx pages sit in sibling directories.
+PLOTLY_SCRIPT = "../" + PLOTLY_BUNDLE.as_posix()
 
 def get_error(entry, err_label, dimension=None):
     error = getattr(entry, err_label, None)
@@ -85,7 +91,7 @@ def plot_0d(param, xlab=None, ylab=None, xlog=False, ylog=False):
     else:
         f.update_yaxes(title=entries.field_symbol)
 
-    f.write_html(f"plots/{param}.html")#, full_html=False)
+    f.write_html(f"plots/{param}.html", include_plotlyjs=PLOTLY_SCRIPT)
 
 
 
@@ -168,7 +174,7 @@ def plot_1d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
     else:
         f.update_yaxes(title=entries.field_symbol)
 
-    f.write_html(f"plots/{param}.html")#, full_html=False)
+    f.write_html(f"plots/{param}.html", include_plotlyjs=PLOTLY_SCRIPT)
 
 
 def plot_2d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="redshift"):
@@ -253,8 +259,10 @@ def plot_2d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
     else:
         f.update_yaxes(title=entries.field_symbol)
 
-    f.write_html(f"plots/{param}.html")#, full_html=False)
+    f.write_html(f"plots/{param}.html", include_plotlyjs=PLOTLY_SCRIPT)
 
+
+PLOTLY_BUNDLE.write_text(get_plotlyjs(), encoding="utf-8")
 
 plot_1d("HII_fraction", ylab='x_HII')
 plot_1d("HeIII_fraction", ylab='x_HeIII')
