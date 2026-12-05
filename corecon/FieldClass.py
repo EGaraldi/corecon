@@ -3,6 +3,22 @@ import copy
 
 from .DataEntryClass import DataEntry
 
+def _slice_entry(entry, rows):
+    sliced = copy.deepcopy(entry)
+    names = (
+        "values", "err_up", "err_down", "upper_lim", "lower_lim",
+        "limit_confidence_level", entry.parent_field,
+        *entry.dimensions_descriptors_internal, *entry.extra_data,
+    )
+    for name in dict.fromkeys(names):
+        array = getattr(sliced, name)
+        if array is not None:
+            setattr(sliced, name, array[rows])
+    if sliced.ndim > 0:
+        sliced.axes = sliced.axes[rows]
+    return sliced
+
+
 ###############
 # Field CLASS #
 ###############
@@ -102,24 +118,7 @@ class Field(dict):
             
             w = (zmin <= self[k].redshift) & (self[k].redshift < zmax)
             if any(w):
-                dict_zslice[k] = copy.deepcopy(self[k])
-                dict_zslice[k].axes      = dict_zslice[k].axes     [w]
-                dict_zslice[k].values    = dict_zslice[k].values   [w]
-                dict_zslice[k].err_up    = dict_zslice[k].err_up   [w]
-                dict_zslice[k].err_down  = dict_zslice[k].err_down [w]
-                dict_zslice[k].upper_lim = dict_zslice[k].upper_lim[w]
-                dict_zslice[k].lower_lim = dict_zslice[k].lower_lim[w]
-                #variables auto-created from "axes"
-                for dd in self[k].dimensions_descriptors_internal:
-                    _temp = getattr(dict_zslice[k], dd)
-                    setattr(dict_zslice[k], dd, _temp[w])
-                #variables auto-created from"values"
-                _temp = getattr(dict_zslice[k], dict_zslice[k].parent_field)
-                setattr(dict_zslice[k], dict_zslice[k].parent_field, _temp[w])
-                
-                for e in dict_zslice[k].extra_data:
-                    _temp = getattr(dict_zslice[k], e)
-                    setattr(dict_zslice[k], e, _temp[w])
+                dict_zslice[k] = _slice_entry(self[k], w)
 
         return dict_zslice
 
@@ -156,24 +155,7 @@ class Field(dict):
 
         for k in self.keys():              
             if any(self[k].lower_lim):
-                dict_lls[k] = copy.deepcopy(self[k])
-                dict_lls[k].axes      = dict_lls[k].axes     [self[k].lower_lim]
-                dict_lls[k].values    = dict_lls[k].values   [self[k].lower_lim]
-                dict_lls[k].err_up    = dict_lls[k].err_up   [self[k].lower_lim]
-                dict_lls[k].err_down  = dict_lls[k].err_down [self[k].lower_lim]
-                dict_lls[k].upper_lim = dict_lls[k].upper_lim[self[k].lower_lim]
-                dict_lls[k].lower_lim = dict_lls[k].lower_lim[self[k].lower_lim]
-                #variables auto-created from "axes"
-                for dd in self[k].dimensions_descriptors_internal:
-                    _temp = getattr(dict_lls[k], dd)
-                    setattr(dict_lls[k], dd, _temp[self[k].lower_lim])
-                #variables auto-created from"values"
-                _temp = getattr(dict_lls[k], dict_lls[k].parent_field)
-                setattr(dict_lls[k], dict_lls[k].parent_field, _temp[self[k].lower_lim])
-                
-                for e in dict_lls[k].extra_data:
-                    _temp = getattr(dict_lls[k], e)
-                    setattr(dict_lls[k], e, _temp[self[k].lower_lim])
+                dict_lls[k] = _slice_entry(self[k], self[k].lower_lim)
 
         return dict_lls
 
@@ -191,23 +173,6 @@ class Field(dict):
 
         for k in self.keys():
             if any(self[k].upper_lim):
-                dict_uls[k] = copy.deepcopy(self[k])
-                dict_uls[k].axes      = dict_uls[k].axes     [self[k].upper_lim]
-                dict_uls[k].values    = dict_uls[k].values   [self[k].upper_lim]
-                dict_uls[k].err_up    = dict_uls[k].err_up   [self[k].upper_lim]
-                dict_uls[k].err_down  = dict_uls[k].err_down [self[k].upper_lim]
-                dict_uls[k].upper_lim = dict_uls[k].upper_lim[self[k].upper_lim]
-                dict_uls[k].lower_lim = dict_uls[k].lower_lim[self[k].upper_lim]
-                #variables auto-created from "axes"
-                for dd in self[k].dimensions_descriptors_internal:
-                    _temp = getattr(dict_uls[k], dd)
-                    setattr(dict_uls[k], dd, _temp[self[k].upper_lim])
-                #variables auto-created from"values"
-                _temp = getattr(dict_uls[k], dict_uls[k].parent_field)
-                setattr(dict_uls[k], dict_uls[k].parent_field, _temp[self[k].upper_lim])
-                
-                for e in dict_uls[k].extra_data:
-                    _temp = getattr(dict_uls[k], e)
-                    setattr(dict_uls[k], e, _temp[self[k].upper_lim])
+                dict_uls[k] = _slice_entry(self[k], self[k].upper_lim)
 
         return dict_uls

@@ -162,3 +162,43 @@ def test_get_lower_limits():
     for e in entries:
         assert np.all(xHII_ll[e].lower_lim), "Problem detected in Field.get_lower_limits (returned wrong entry/slice)"
 
+
+def test_redshift_filter_slices_bolan_confidence_and_extras():
+    field = crc.get("HII_fraction")
+    tag = "Bolan et al. 2022"
+    original = field[tag]
+    selected = field.filter_by_redshift_range(7, 8)[tag]
+
+    np.testing.assert_array_equal(selected.redshift, [7.6])
+    np.testing.assert_array_equal(selected.HII_fraction, selected.values)
+    np.testing.assert_array_equal(selected.limit_confidence_level, [np.nan])
+    np.testing.assert_array_equal(selected.err_right, original.err_right[-1:])
+    np.testing.assert_array_equal(original.limit_confidence_level, [0.68, 0.95, np.nan])
+
+
+def test_limit_filters_slice_confidence_and_preserve_empty_axes():
+    entry = crc.DataEntry(
+        ndim=0,
+        parent_field="measurement",
+        dimensions_descriptors=[],
+        axes=np.array([]),
+        values=np.array([1.0, 2.0]),
+        err_up=np.array([0.1, 0.2]),
+        err_down=np.array([0.2, 0.3]),
+        upper_lim=np.array([True, False]),
+        lower_lim=np.array([False, True]),
+        limit_confidence_level=np.array([0.90, 0.95]),
+        extra_data={"label": np.array(["upper", "lower"])},
+    )
+    field = crc.Field({"test": entry})
+
+    for limits, value, confidence, label in (
+        (field.get_upper_limits(), 1.0, 0.90, "upper"),
+        (field.get_lower_limits(), 2.0, 0.95, "lower"),
+    ):
+        selected = limits["test"]
+        assert selected.axes.size == 0
+        np.testing.assert_array_equal(selected.values, [value])
+        np.testing.assert_array_equal(selected.measurement, selected.values)
+        np.testing.assert_array_equal(selected.limit_confidence_level, [confidence])
+        np.testing.assert_array_equal(selected.label, [label])
