@@ -2,6 +2,7 @@ import corecon as crc
 import numpy as np
 import os
 import tempfile
+from unittest.mock import patch
 
 import pytest
 import yaml
@@ -97,6 +98,20 @@ def test_constraint_selection_reports_unknown_names():
         crc.get_field("unknown_field")
     with pytest.raises(ValueError, match="Field/DataEntry"):
         crc.get_dataentry("x_HII/")
+
+
+def test_get_dataentry_copies_only_the_selected_study():
+    study = "Fan et al. 2006"
+    catalog_entry = crc.__dicts__["HII_fraction"][study]
+    with patch.object(crc, "copy", wraps=crc.copy) as copy_module:
+        entry = crc.get(f"x_HII/{study}")
+    copy_module.deepcopy.assert_called_once()
+    assert copy_module.deepcopy.call_args.args[0] is catalog_entry
+
+    expected = entry.values[0]
+    entry.values[0] = -1
+    crc.get_field("x_HII")[study].values[0] = -2
+    assert crc.get_dataentry(f"HII_fraction/{study}").values[0] == expected
 
 
 def test_constraint_yaml_accepts_alias_and_comments_but_rejects_empty_document(tmp_path):
