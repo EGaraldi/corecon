@@ -1,5 +1,6 @@
 import corecon as crc
 import numpy as np
+import pytest
 
 
 def test_get_all_references():
@@ -202,3 +203,39 @@ def test_limit_filters_slice_confidence_and_preserve_empty_axes():
         np.testing.assert_array_equal(selected.measurement, selected.values)
         np.testing.assert_array_equal(selected.limit_confidence_level, [confidence])
         np.testing.assert_array_equal(selected.label, [label])
+
+
+def test_filters_preserve_field_metadata():
+    field = crc.get("UVLF")
+    assert field.field_units
+    field.field_remarks = "Dataset notes"
+    for filtered in (
+        field.filter_by_redshift_range(9, 13),
+        field.filter_by_extracted(True),
+        field.get_lower_limits(),
+        field.get_upper_limits(),
+    ):
+        assert filtered.field_symbol == field.field_symbol
+        assert filtered.field_description == field.field_description
+        assert filtered.field_units == field.field_units
+        assert filtered.field_remarks == field.field_remarks
+
+
+def test_add_reports_shared_study_keys():
+    ionized_fraction = crc.get("HII_fraction")
+    mean_free_path = crc.get("mean_free_path")
+
+    with pytest.raises(ValueError, match=r"shared study keys:.*Gaikwad et al\. 2023"):
+        ionized_fraction + mean_free_path
+
+
+def test_add_combines_disjoint_fields():
+    left = crc.Field({"first": 1})
+    right = crc.Field({"second": 2})
+    left.field_units = "left unit"
+    right.field_units = "right unit"
+
+    combined = left + right
+
+    assert combined == {"first": 1, "second": 2}
+    assert combined.field_units == "[combined Fields]\nleft unit\n\t+\nright unit"

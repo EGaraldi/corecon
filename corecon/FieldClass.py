@@ -48,14 +48,28 @@ class Field(dict):
                f"field_remarks = {self.field_remarks}\n"+\
                super().__repr__()
 
+    def _empty_with_metadata(self):
+        field = Field()
+        field.field_symbol = self.field_symbol
+        field.field_description = self.field_description
+        field.field_units = self.field_units
+        field.field_remarks = self.field_remarks
+        return field
+
     def __add__(self, other):
+        """Combine fields with disjoint study keys."""
         assert(isinstance(other, Field))
 
+        collisions = self.keys() & other.keys()
+        if collisions:
+            keys = ", ".join(sorted(map(repr, collisions)))
+            raise ValueError(f"Cannot combine fields with shared study keys: {keys}")
+
         combinedFields = Field()
-        combinedFields.field_symbol =      '[combined Fields]\n' + self.field_symbol + '\n\t+\n' + other.field_symbol
-        combinedFields.field_description = '[combined Fields]\n' + self.field_description + '\n\t+\n' + other.field_description
-        combinedFields.field_units =       '[combined Fields]\n' + self.field_units + '\n\t+\n' + other.field_units
-        combinedFields.field_remarks =     '[combined Fields]\n' + self.field_remarks + '\n\t+\n' + other.field_remarks
+        for name in ("field_symbol", "field_description", "field_units", "field_remarks"):
+            left = getattr(self, name) or ""
+            right = getattr(other, name) or ""
+            setattr(combinedFields, name, f"[combined Fields]\n{left}\n\t+\n{right}")
 
         combinedFields.update(self)
         combinedFields.update(other)
@@ -107,9 +121,7 @@ class Field(dict):
         if zmin > zmax:
             raise ValueError("zmax cannot be smaller than zmin, you provided zmin = "+str(zmin)+" and zmax="+str(zmax))
 
-        dict_zslice = Field()
-        dict_zslice.field_symbol      = self.field_symbol      
-        dict_zslice.field_description = self.field_description 
+        dict_zslice = self._empty_with_metadata()
 
         for k in self.keys():
             if not 'redshift' in self[k].dimensions_descriptors_internal:
@@ -131,9 +143,7 @@ class Field(dict):
         :rtype: dict.
         '''
 
-        dict_extracted = Field()
-        dict_extracted.field_symbol      = self.field_symbol      
-        dict_extracted.field_description = self.field_description 
+        dict_extracted = self._empty_with_metadata()
 
         for k in self.keys():
             if self[k].extracted == extracted:
@@ -149,9 +159,7 @@ class Field(dict):
         :rtype: dict.
         '''
 
-        dict_lls = Field()
-        dict_lls.field_symbol      = self.field_symbol      
-        dict_lls.field_description = self.field_description 
+        dict_lls = self._empty_with_metadata()
 
         for k in self.keys():              
             if any(self[k].lower_lim):
@@ -167,9 +175,7 @@ class Field(dict):
         :rtype: dict.
         '''
 
-        dict_uls = Field()
-        dict_uls.field_symbol      = self.field_symbol      
-        dict_uls.field_description = self.field_description 
+        dict_uls = self._empty_with_metadata()
 
         for k in self.keys():
             if any(self[k].upper_lim):
