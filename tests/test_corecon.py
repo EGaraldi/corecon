@@ -2,6 +2,8 @@ import corecon as crc
 import numpy as np
 import os
 import tempfile
+
+import pytest
 import yaml
 
 def test_get_fields():
@@ -73,4 +75,39 @@ def test_get_constraint_set_from_dict():
     assert "Tilvi et al. 2014" in result["HII_fraction"]
     assert "Makan et al. 2022" in result["HeIII_fraction"]
     assert "Worseck et al. 2019" in result["HeIII_fraction"]
+
+
+@pytest.mark.parametrize(
+    "selection",
+    [None, [], {1: []}, {"HII_fraction": "Fan et al. 2006"}, {"HII_fraction": [2022]}],
+)
+def test_constraint_selection_rejects_invalid_shape(selection):
+    with pytest.raises(ValueError, match="Expected"):
+        crc.get_constraint_set_from_dict(selection)
+
+
+def test_constraint_selection_reports_unknown_names():
+    with pytest.raises(KeyError, match="unknown_field"):
+        crc.get_constraint_set_from_dict({"unknown_field": []})
+    with pytest.raises(KeyError, match="x_HII/unknown_study"):
+        crc.get_constraint_set_from_dict({"x_HII": ["unknown_study"]})
+    with pytest.raises(KeyError, match="unknown_field/Fan et al. 2006"):
+        crc.get_dataentry("unknown_field/Fan et al. 2006")
+    with pytest.raises(KeyError, match="unknown_field"):
+        crc.get_field("unknown_field")
+    with pytest.raises(ValueError, match="Field/DataEntry"):
+        crc.get_dataentry("x_HII/")
+
+
+def test_constraint_yaml_accepts_alias_and_comments_but_rejects_empty_document(tmp_path):
+    selection = tmp_path / "selection.yaml"
+    selection.write_text(
+        '; Legacy comment\nx_HII:\n  - "Fan et al. 2006" ; Keep this entry\n', encoding="utf-8"
+    )
+    result = crc.get_constraint_set_from_yaml(selection)
+    assert list(result["x_HII"]) == ["Fan et al. 2006"]
+
+    selection.write_text("; No selections\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="mapping from field names"):
+        crc.get_constraint_set_from_yaml(selection)
 
