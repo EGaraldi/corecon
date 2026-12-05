@@ -143,8 +143,7 @@ def get_dataentry(field):
     if not realfield or not dataentry:
         raise ValueError(f"Expected a 'Field/DataEntry' identifier, got {field!r}.")
     try:
-        entry = __dicts__[__synonym_to_key__[realfield]][dataentry]
-        return copy.deepcopy(entry)
+        return copy.deepcopy(__dicts__[__synonym_to_key__[realfield]][dataentry])
     except KeyError:
         raise KeyError(f"Unknown constraint {field!r}.") from None
 
