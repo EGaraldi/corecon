@@ -74,3 +74,48 @@ def test_list_attributes():
                                             'extracted','axes','values','err_up','err_down','upper_lim','lower_lim','limit_confidence_level', 'extra_data',
                                             'err_right','err_left','UV_luminosity_function', 'dimensions_descriptors_internal','redshift','M_UV']),\
             "Problem detected in DataEntry.list_attributes"
+
+
+def test_named_attributes_follow_values_and_one_dimensional_axes():
+    constraint = "HII_fraction/Bolan et al. 2022"
+    entry = crc.get(constraint)
+    original = crc.get(constraint)
+    entry.values = entry.values + 0.1
+    np.testing.assert_array_equal(entry.HII_fraction, entry.values)
+
+    entry.HII_fraction = entry.values + 0.1
+    entry.HII_fraction[0] = 0.8
+    assert entry.values[0] == 0.8
+
+    entry.axes = entry.axes + 1
+    np.testing.assert_array_equal(entry.redshift, entry.axes)
+    entry.redshift = entry.axes + 1
+    entry.redshift[0] = 12
+    assert entry.axes[0] == 12
+
+    fresh = crc.get(constraint)
+    np.testing.assert_array_equal(fresh.values, original.values)
+    np.testing.assert_array_equal(fresh.axes, original.axes)
+
+
+def test_named_attributes_follow_filtered_two_dimensional_axes():
+    field = crc.get("UVLF")
+    key = "Harikane et al. 2023"
+    filtered = field.filter_by_redshift_range(0, 20)[key]
+    redshift_index = filtered.dimensions_descriptors_internal.index("redshift")
+    magnitude_index = filtered.dimensions_descriptors_internal.index("M_UV")
+    original_redshift = field[key].redshift.copy()
+
+    filtered.axes = filtered.axes.copy()
+    filtered.axes[:, magnitude_index] = -21
+    np.testing.assert_array_equal(filtered.M_UV, -21)
+    filtered.redshift = filtered.redshift + 1
+    filtered.redshift[0] = 99
+    assert filtered.axes[0, redshift_index] == 99
+    np.testing.assert_array_equal(filtered.M_UV, -21)
+    np.testing.assert_array_equal(field[key].redshift, original_redshift)
+
+    filtered.UV_luminosity_function[0] = 123
+    assert filtered.values[0] == 123
+    assert field[key].values[0] != 123
+    assert "M_UV" in dir(filtered)
