@@ -29,3 +29,5 @@ formats: all
 python:
   install:
     - requirements: docs/rtd-requirements.txt
+    - method: pip
+      path: .
