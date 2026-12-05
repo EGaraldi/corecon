@@ -13,3 +13,5 @@ corecon/__init__.py.bkp
 time_of_last_update.dat
 tests/__pycache__
 data_TOADD
+
+/corecon/updated_data.zip
