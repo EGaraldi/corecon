@@ -1,5 +1,6 @@
 import corecon as crc
 import numpy as np
+import pytest
 
 
 def test_get_all_references():
@@ -162,3 +163,79 @@ def test_get_lower_limits():
     for e in entries:
         assert np.all(xHII_ll[e].lower_lim), "Problem detected in Field.get_lower_limits (returned wrong entry/slice)"
 
+
+def test_redshift_filter_slices_bolan_confidence_and_extras():
+    field = crc.get("HII_fraction")
+    tag = "Bolan et al. 2022"
+    original = field[tag]
+    selected = field.filter_by_redshift_range(7, 8)[tag]
+
+    np.testing.assert_array_equal(selected.redshift, [7.6])
+    np.testing.assert_array_equal(selected.HII_fraction, selected.values)
+    np.testing.assert_array_equal(selected.limit_confidence_level, [np.nan])
+    np.testing.assert_array_equal(selected.err_right, original.err_right[-1:])
+    np.testing.assert_array_equal(original.limit_confidence_level, [0.68, 0.95, np.nan])
+
+
+def test_limit_filters_slice_confidence_and_preserve_empty_axes():
+    entry = crc.DataEntry(
+        ndim=0,
+        parent_field="measurement",
+        dimensions_descriptors=[],
+        axes=np.array([]),
+        values=np.array([1.0, 2.0]),
+        err_up=np.array([0.1, 0.2]),
+        err_down=np.array([0.2, 0.3]),
+        upper_lim=np.array([True, False]),
+        lower_lim=np.array([False, True]),
+        limit_confidence_level=np.array([0.90, 0.95]),
+        extra_data={"label": np.array(["upper", "lower"])},
+    )
+    field = crc.Field({"test": entry})
+
+    for limits, value, confidence, label in (
+        (field.get_upper_limits(), 1.0, 0.90, "upper"),
+        (field.get_lower_limits(), 2.0, 0.95, "lower"),
+    ):
+        selected = limits["test"]
+        assert selected.axes.size == 0
+        np.testing.assert_array_equal(selected.values, [value])
+        np.testing.assert_array_equal(selected.measurement, selected.values)
+        np.testing.assert_array_equal(selected.limit_confidence_level, [confidence])
+        np.testing.assert_array_equal(selected.label, [label])
+
+
+def test_filters_preserve_field_metadata():
+    field = crc.get("UVLF")
+    assert field.field_units
+    field.field_remarks = "Dataset notes"
+    for filtered in (
+        field.filter_by_redshift_range(9, 13),
+        field.filter_by_extracted(True),
+        field.get_lower_limits(),
+        field.get_upper_limits(),
+    ):
+        assert filtered.field_symbol == field.field_symbol
+        assert filtered.field_description == field.field_description
+        assert filtered.field_units == field.field_units
+        assert filtered.field_remarks == field.field_remarks
+
+
+def test_add_reports_shared_study_keys():
+    ionized_fraction = crc.get("HII_fraction")
+    mean_free_path = crc.get("mean_free_path")
+
+    with pytest.raises(ValueError, match=r"shared study keys:.*Gaikwad et al\. 2023"):
+        ionized_fraction + mean_free_path
+
+
+def test_add_combines_disjoint_fields():
+    left = crc.Field({"first": 1})
+    right = crc.Field({"second": 2})
+    left.field_units = "left unit"
+    right.field_units = "right unit"
+
+    combined = left + right
+
+    assert combined == {"first": 1, "second": 2}
+    assert combined.field_units == "[combined Fields]\nleft unit\n\t+\nright unit"
