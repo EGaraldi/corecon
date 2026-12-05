@@ -1,5 +1,6 @@
 import corecon as crc
 import numpy as np
+import pytest
 
 
 def test_swap_limits():
@@ -46,6 +47,47 @@ def test_nan_to_values_list_fields():
            "Problem detected in DataEntry.nan_to_vals using a list of fields as first argument"
     assert np.all(k22.err_up == [1.0000000e-10, 1.9165904e-01, 1.9005692e-01, 2.0676008e-01, 2.3357745e-01, 3.4987856e-01]),\
            "Problem detected in DataEntry.nan_to_vals using a list of fields as first argument"
+
+
+def test_equality_with_numeric_and_text_extras():
+    bolan = crc.get("x_HII/Bolan et al. 2022")
+    assert bolan == bolan
+    copy = crc.get("x_HII/Bolan et al. 2022")
+    assert bolan == copy
+    copy.err_up2[-1] += 1e-8
+    assert bolan != copy
+
+    wold = crc.get("x_HII/Wold et al. 2022")
+    copy = crc.get("x_HII/Wold et al. 2022")
+    assert wold == copy
+    copy.observational_constraints[0] = "Other"
+    assert wold != copy
+
+
+def test_nan_to_values_all_preserves_text_and_updates_confidence():
+    wold = crc.get("x_HII/Wold et al. 2022")
+    text = wold.observational_constraints.copy()
+    wold.nan_to_values("all", 0)
+    np.testing.assert_array_equal(wold.observational_constraints, text)
+    np.testing.assert_array_equal(wold.err_up, [0, 0, 0])
+
+    bolan = crc.get("x_HII/Bolan et al. 2022")
+    bolan.nan_to_values("all", 0)
+    np.testing.assert_array_equal(bolan.limit_confidence_level, [0.68, 0.95, 0])
+    np.testing.assert_array_equal(bolan.err_up2, [0, 0, 0.21])
+
+
+def test_nan_to_values_validates_all_targets_before_editing():
+    wold = crc.get("x_HII/Wold et al. 2022")
+    with pytest.raises(TypeError, match="observational_constraints"):
+        wold.nan_to_values(["err_up", "observational_constraints"], 0)
+    assert np.isnan(wold.err_up).all()
+
+    bolan = crc.get("x_HII/Bolan et al. 2022")
+    with pytest.raises(ValueError):
+        bolan.nan_to_values(["err_up", "limit_confidence_level"], [0, 0])
+    assert np.isnan(bolan.err_up[:2]).all()
+
 
 def test_set_lim_errors():
     uvlf = crc.get("UVLF")
