@@ -44,7 +44,7 @@ import yaml
 
 from .FieldClass import Field
 from .DataEntryClass import DataEntry
-from .check_updates import _check_data_updates, _load_cached_data
+from .check_updates import _check_data_updates
 from .loaders import _LoadAllVariables, _LoadArchive
 
 #get version number
@@ -182,13 +182,15 @@ def get_data_entry_template():
         fstring = tf.read()
     return(fstring)
 
-def update_data():
-    """Checks for updates in the available constraints (not of the package itself!) and 
-    downloads them if available. Requires internet connection to the CoReCon's repository.
+def update_data(tag=None):
+    """Load catalog data from a verified GitHub release into this session.
+
+    Omit tag to use the latest release, or pass a release tag such as `v1.5.0`
+    to select a specific data snapshot.
     """
     global __dicts__
     with _update_lock:
-        catalog = _check_data_updates(_load_catalog, force=True)
+        catalog = _check_data_updates(_load_catalog, tag=tag)
         if catalog is not None:
             __dicts__ = catalog
             print("done!")
@@ -266,6 +268,4 @@ def get_constraint_set_from_yaml(yaml_file_path):
 
 
 
-__dicts__ = _check_data_updates(_load_catalog, silent=True)
-if __dicts__ is None:
-    __dicts__ = _load_cached_data(_load_catalog)
+__dicts__ = _load_catalog()
