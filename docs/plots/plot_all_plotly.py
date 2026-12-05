@@ -4,14 +4,22 @@ import corecon as crc
 import numpy as np
 import plotly.graph_objs as go
 
-def get_error(object, err_label):
-    error = getattr(object, err_label, None)
+def get_error(entry, err_label, dimension=None):
+    error = getattr(entry, err_label, None)
     if error is None:
-        error = np.zeros_like(object.values)
-    else:
-        error[np.isnan(error.astype(float))] = 0.0
-    return error
+        return np.zeros_like(entry.values)
+    error = np.asarray(error, dtype=float)
+    if dimension is not None and error.ndim > 1:
+        error = error[:, dimension]
+    return np.where(np.isnan(error), 0.0, error)
 
+
+def set_axis_range(axis, lower, upper, log):
+    if log:
+        axis.type = "log"
+    elif lower < upper:
+        padding = 0.05 * (upper - lower)
+        axis.range = [lower - padding, upper + padding]
 
 
 def plot_0d(param, xlab=None, ylab=None, xlog=False, ylog=False):
@@ -32,11 +40,14 @@ def plot_0d(param, xlab=None, ylab=None, xlog=False, ylog=False):
         print("  ", k)
         entry = entries[k]
 
-        #find min and max of x and y
-        xmin = min(xmin, np.min(ik)) # - getattr(entry, 'err_left', 0.0)))
-        ymin = min(ymin, np.min(entry.values)) # - entry.err_down))
-        xmax = max(xmax, np.max(ik+0.1*(len(entry.values)-1))) # + getattr(entry, 'err_right', 0.0)))
-        ymax = max(ymax, np.max(entry.values)) # + entry.err_up))
+        x = ik + 0.1 * np.arange(len(entry.values))
+        err_up = get_error(entry, 'err_up')
+        err_down = get_error(entry, 'err_down')
+
+        xmin = min(xmin, x.min())
+        xmax = max(xmax, x.max())
+        ymin = min(ymin, (entry.values - err_down).min())
+        ymax = max(ymax, (entry.values + err_up).max())
 
         #prepare symbols based on measurements (circles), lower limits (arrow up) and upper limits (arrow down)
         #  Note: for a bug, symbols with '-' in the name don't work -> use their numerical value
@@ -44,9 +55,9 @@ def plot_0d(param, xlab=None, ylab=None, xlog=False, ylog=False):
         symbols[entry.upper_lim] = 19
         symbols[entry.lower_lim] = 20
         
-        trace =go.Scatter(x = ik+0.1*np.arange(len(entry.values)),
+        trace =go.Scatter(x = x,
                           y = entry.values,
-                          error_y = dict(array=entry.err_up, arrayminus=entry.err_down),
+                          error_y = dict(array=err_up, arrayminus=err_down),
                           mode = "markers",
                           name = k, # <a href='https://wwwmpa.mpa-garching.mpg.de/~egaraldi/thesan/data.html'>[source]</a>",
                           marker = dict(symbol=symbols, size=markersize, line=dict(width=2, color='DarkSlateGrey')),
@@ -63,14 +74,9 @@ def plot_0d(param, xlab=None, ylab=None, xlog=False, ylog=False):
         f.add_trace(trace)
         lcounter += 1
 
-    #fix range
-    deltax = xmax-xmin
-    deltay = ymax-ymin
-    frac_to_extend = 0.05
-    f.update_xaxes(range=[xmin-frac_to_extend*deltax, xmax+frac_to_extend*deltax])
-    f.update_yaxes(range=[ymin-frac_to_extend*deltay, ymax+frac_to_extend*deltay])
+    set_axis_range(f.layout.xaxis, xmin, xmax, xlog)
+    set_axis_range(f.layout.yaxis, ymin, ymax, ylog)
 
-    
     if xlab is not None:
         f.update_xaxes(title=xlab.replace("$",""))
 
@@ -79,12 +85,6 @@ def plot_0d(param, xlab=None, ylab=None, xlog=False, ylog=False):
     else:
         f.update_yaxes(title=entries.field_symbol)
 
-    if xlog:
-        f.update_xaxes(type='log')
-
-    if ylog:
-        f.update_yaxes(type='log')
-    
     f.write_html(f"plots/{param}.html")#, full_html=False)
 
 
@@ -116,18 +116,16 @@ def plot_1d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
             return
         zdim = np.where(w)[0][0]
 
-        err_left = get_error(entry, 'err_left' )
-        if err_left.ndim > 1: err_left = err_left[:,zdim]
-        err_right = get_error(entry, 'err_right' )
-        if err_right.ndim > 1: err_right = err_right[:,zdim]
-        err_up   = get_error(entry, 'err_up' )
-        err_down = get_error(entry, 'err_down' )
+        x = entry.axes[:, zdim].astype(float)
+        err_left = get_error(entry, 'err_left', zdim)
+        err_right = get_error(entry, 'err_right', zdim)
+        err_up = get_error(entry, 'err_up')
+        err_down = get_error(entry, 'err_down')
 
-        #find min and max of x and y
-        xmin = min(xmin, np.min(entry.axes[:, zdim] )) #- err_left ))
-        ymin = min(ymin, np.min(entry.values        )) #- err_down ))
-        xmax = max(xmax, np.max(entry.axes[:, zdim] )) #+ err_right))
-        ymax = max(ymax, np.max(entry.values        )) #+ err_up   ))
+        xmin = min(xmin, (x - err_left).min())
+        xmax = max(xmax, (x + err_right).max())
+        ymin = min(ymin, (entry.values - err_down).min())
+        ymax = max(ymax, (entry.values + err_up).max())
 
         #prepare symbols based on measurements (circles), lower limits (arrow up) and upper limits (arrow down)
         #  Note: for a bug, symbols with '-' in the name don't work -> use their numerical value
@@ -135,9 +133,9 @@ def plot_1d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
         symbols[entry.upper_lim] = 19
         symbols[entry.lower_lim] = 20
         
-        trace =go.Scatter(x = entry.axes[:, zdim],
+        trace =go.Scatter(x = x,
                           y = entry.values,
-                          error_x = dict(array=err_left, arrayminus=err_right),
+                          error_x = dict(array=err_right, arrayminus=err_left),
                           error_y = dict(array=err_up, arrayminus=err_down),
                           mode = "markers",
                           name = k, # <a href='https://wwwmpa.mpa-garching.mpg.de/~egaraldi/thesan/data.html'>[source]</a>",
@@ -156,14 +154,9 @@ def plot_1d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
 
         lcounter += 1
 
-    #fix range
-    deltax = xmax-xmin
-    deltay = ymax-ymin
-    frac_to_extend = 0.05
-    f.update_xaxes(range=[xmin-frac_to_extend*deltax, xmax+frac_to_extend*deltax])
-    f.update_yaxes(range=[ymin-frac_to_extend*deltay, ymax+frac_to_extend*deltay])
+    set_axis_range(f.layout.xaxis, xmin, xmax, xlog)
+    set_axis_range(f.layout.yaxis, ymin, ymax, ylog)
 
-    
     if xlab is not None:
         f.update_xaxes(title=xlab.replace("$",""))
     else:
@@ -175,12 +168,6 @@ def plot_1d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
     else:
         f.update_yaxes(title=entries.field_symbol)
 
-    if xlog:
-        f.update_xaxes(type='log')
-
-    if ylog:
-        f.update_yaxes(type='log')
-    
     f.write_html(f"plots/{param}.html")#, full_html=False)
 
 
@@ -214,19 +201,16 @@ def plot_2d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
         #dimension to plot on x axis
         pdim = 0 if zdim > 0 else 1
 
-        err_left = get_error(entry, 'err_left' )
-        if err_left.ndim > 1: err_left = err_left[:,zdim]
-        err_right = get_error(entry, 'err_right' )
-        if err_right.ndim > 1: err_right = err_right[:,zdim]
-        err_up   = get_error(entry, 'err_up' )
-        err_down = get_error(entry, 'err_down' )
+        x = entry.axes[:, pdim].astype(float)
+        err_left = get_error(entry, 'err_left', pdim)
+        err_right = get_error(entry, 'err_right', pdim)
+        err_up = get_error(entry, 'err_up')
+        err_down = get_error(entry, 'err_down')
 
-        #find min and max of x and y
-        xmin = min(xmin, np.min(entry.axes[:, pdim]))# - err_left ))
-        ymin = min(ymin, np.min(entry.values       ))# - err_down ))
-        xmax = max(xmax, np.max(entry.axes[:, pdim]))# + err_right))
-        ymax = max(ymax, np.max(entry.values       ))# + err_up   ))
-
+        xmin = min(xmin, (x - err_left).min())
+        xmax = max(xmax, (x + err_right).max())
+        ymin = min(ymin, (entry.values - err_down).min())
+        ymax = max(ymax, (entry.values + err_up).max())
 
         #prepare symbols based on measurements (circles), lower limits (arrow up) and upper limits (arrow down)
         #  Note: for a bug, symbols with '-' in the name don't work -> use their numerical value
@@ -234,9 +218,9 @@ def plot_2d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
         symbols[entry.upper_lim] = 19
         symbols[entry.lower_lim] = 20
         
-        trace =go.Scatter(x = entry.axes[:, pdim],
+        trace =go.Scatter(x = x,
                           y = entry.values,
-                          error_x = dict(array=err_left, arrayminus=err_right),
+                          error_x = dict(array=err_right, arrayminus=err_left),
                           error_y = dict(array=err_up, arrayminus=err_down),
                           mode = "markers",
                           name = k, # <a href='https://wwwmpa.mpa-garching.mpg.de/~egaraldi/thesan/data.html'>[source]</a>",
@@ -255,14 +239,9 @@ def plot_2d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
 
         lcounter += 1
 
-    #fix range
-    deltax = xmax-xmin
-    deltay = ymax-ymin
-    frac_to_extend = 0.05
-    f.update_xaxes(range=[xmin-frac_to_extend*deltax, xmax+frac_to_extend*deltax])
-    f.update_yaxes(range=[ymin-frac_to_extend*deltay, ymax+frac_to_extend*deltay])
+    set_axis_range(f.layout.xaxis, xmin, xmax, xlog)
+    set_axis_range(f.layout.yaxis, ymin, ymax, ylog)
 
-    
     if xlab is not None:
         f.update_xaxes(title=xlab.replace("$",""))
     else:
@@ -274,14 +253,6 @@ def plot_2d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
     else:
         f.update_yaxes(title=entries.field_symbol)
 
-    if xlog:
-        f.update_xaxes(type='log')
-        f.update_xaxes(range=[np.log10(np.maximum(0.95*xmin, xmin-frac_to_extend*deltax)), np.log10(xmax+frac_to_extend*deltax)])
-
-    if ylog:
-        f.update_yaxes(type='log')
-        f.update_yaxes(range=[np.log10(np.maximum(0.95*ymin, ymin-frac_to_extend*deltay)), np.log10(ymax+frac_to_extend*deltay)])
-    
     f.write_html(f"plots/{param}.html")#, full_html=False)
 
 
