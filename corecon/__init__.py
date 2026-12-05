@@ -39,15 +39,13 @@ import numpy as np
 import os.path
 import os
 import copy
+from threading import Lock
 import yaml
 
 from .FieldClass import Field
 from .DataEntryClass import DataEntry
-from .check_updates import _check_data_updates
-from .loaders import _LoadAllVariables
-
-#check for updates in data
-_check_data_updates(force=False, silent=True)
+from .check_updates import _check_data_updates, _load_cached_data
+from .loaders import _LoadAllVariables, _LoadArchive
 
 #get version number
 with open(os.path.join(os.path.dirname(__file__), 'version.py')) as f:  exec(f.read())
@@ -69,16 +67,25 @@ for f in __fields__:
         __synonym_to_key__[s] = f
         __all_synonyms__.append(s)
 
-__dicts__ = {}
-for f in __fields__:
-    __dicts__[f] = Field()
-    __dicts__[f].field_symbol      = __fields_info__[f]["symbol"]
-    __dicts__[f].field_description = __fields_info__[f]["description"]
-    __dicts__[f].field_units       = __fields_info__[f]["units"]
-    __dicts__[f].field_remarks     = __fields_info__[f]["remarks"]
+def _load_catalog(archive=None):
+    catalog = {}
+    for field in __fields__:
+        entry = Field()
+        info = __fields_info__[field]
+        entry.field_symbol = info["symbol"]
+        entry.field_description = info["description"]
+        entry.field_units = info["units"]
+        entry.field_remarks = info["remarks"]
+        catalog[field] = entry
+
+    if archive is None:
+        _LoadAllVariables(__fields__, catalog)
+    else:
+        _LoadArchive(archive, __fields__, catalog)
+    return catalog
 
 
-
+_update_lock = Lock()
 
 
 ####################
@@ -179,10 +186,12 @@ def update_data():
     """Checks for updates in the available constraints (not of the package itself!) and 
     downloads them if available. Requires internet connection to the CoReCon's repository.
     """
-    update_done = _check_data_updates(force=True, silent=False)
-    
-    if update_done:
-        _LoadAllVariables(__fields__, __dicts__)
+    global __dicts__
+    with _update_lock:
+        catalog = _check_data_updates(_load_catalog, force=True)
+        if catalog is not None:
+            __dicts__ = catalog
+            print("done!")
 
 
 def get_constraint_set_from_dict(set_dict):
@@ -257,4 +266,6 @@ def get_constraint_set_from_yaml(yaml_file_path):
 
 
 
-_LoadAllVariables(__fields__, __dicts__)
+__dicts__ = _check_data_updates(_load_catalog, silent=True)
+if __dicts__ is None:
+    __dicts__ = _load_cached_data(_load_catalog)
