@@ -62,6 +62,7 @@ class DataEntry:
             self.dimensions_descriptors_internal.append(descr)
 
     def __getattr__(self, name):
+        # Read aliases from the current arrays so they never hold stale data.
         dimensions = self.__dict__.get("dimensions_descriptors_internal", ())
         if name in dimensions:
             if self.ndim == 1:
@@ -72,6 +73,7 @@ class DataEntry:
         raise AttributeError(f"{type(self).__name__!r} object has no attribute {name!r}")
 
     def __setattr__(self, name, value):
+        # Assign through aliases to the backing arrays.
         dimensions = self.__dict__.get("dimensions_descriptors_internal")
         if dimensions is not None and name not in self.__dict__:
             if name in dimensions:
