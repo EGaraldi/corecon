@@ -39,6 +39,7 @@ import numpy as np
 import os.path
 import os
 import copy
+from collections.abc import Mapping
 from threading import Lock
 import yaml
 
@@ -59,13 +60,10 @@ __fields__ = list( __fields_info__.keys() )
 
 #build synonyms->key map
 __synonym_to_key__ = {}
-__all_synonyms__ = []
 for f in __fields__:
     __synonym_to_key__[f] = f
-    __all_synonyms__.append(f)
     for s in __fields_info__[f]["synonyms"]:
         __synonym_to_key__[s] = f
-        __all_synonyms__.append(s)
 
 def _load_catalog(archive=None):
     catalog = {}
@@ -126,9 +124,9 @@ def get_field(field):
     :param field: name of the physical parameter to retrieve limits from.
     :type field: str.
     :return: A dictionary of constraints.
-    :rtype: dict (None if field is not available).
+    :rtype: Field
+    :raises KeyError: The field name or alias is unknown.
     """
-    assert field in __all_synonyms__, f'ERROR: {field} is not a valid field.'
     return copy.deepcopy(__dicts__[__synonym_to_key__[field]])
 
 def get_dataentry(field):
@@ -136,14 +134,18 @@ def get_dataentry(field):
     
     :param field: name of the physical parameter to retrieve limits from, in the form 'Field/DataEntry'
     :type field: str.
-    :return: A dictionary of constraints.
-    :rtype: dict (None if field is not available).
+    :return: The selected constraint.
+    :rtype: DataEntry
+    :raises ValueError: The identifier is missing its field or study name.
+    :raises KeyError: The field name or study is unknown.
     """
-
-    realfield, dataentry = field.split("/")
-    fieldclass = get_field(realfield)
-    assert dataentry in fieldclass.keys(), f'ERROR: {dataentry} is not a valid constraint within {realfield}.'
-    return fieldclass[dataentry]
+    realfield, _, dataentry = field.partition("/")
+    if not realfield or not dataentry:
+        raise ValueError(f"Expected a 'Field/DataEntry' identifier, got {field!r}.")
+    try:
+        return get_field(realfield)[dataentry]
+    except KeyError:
+        raise KeyError(f"Unknown constraint {field!r}.") from None
 
 def get(field):
     """Retrieve constraints for a single physical quantity (field) or single entry, depending
@@ -153,8 +155,9 @@ def get(field):
     
     :param field: name of the physical parameter or constraints set to retrieve.
     :type field: str.
-    :return: A dictionary of constraints.
-    :rtype: dict (None if field is not available).
+    :return: The selected field or constraint.
+    :rtype: Field or DataEntry
+    :raises KeyError: The field name or study is unknown.
     """
 
     if "/" in field:
@@ -211,15 +214,21 @@ def get_constraint_set_from_dict(set_dict):
     :return: A dictionary where keys are section names from the input dictionary and values are the corresponding
              constraints retrieved using the get_dataentry function.
     :rtype: dict.
+    :raises ValueError: The input does not map field names to lists of study names.
+    :raises KeyError: A field name or study is unknown.
     """
+    if not isinstance(set_dict, Mapping):
+        raise ValueError("Expected a mapping from field names to lists of study names.")
+
     constraint_set = {}
     for section, entries in set_dict.items():
-        constraint_set[section] = {}
-        for entry in entries:
-            try:
-                constraint_set[section][entry] = get_dataentry(f"{section}/{entry}")
-            except KeyError:
-                raise KeyError(f"Constraint '{entry}' not found in CoReCon.")
+        if not isinstance(section, str) or not section:
+            raise ValueError(f"Expected a nonempty field name, got {section!r}.")
+        if not isinstance(entries, list) or any(not isinstance(entry, str) or not entry for entry in entries):
+            raise ValueError(f"Expected a list of nonempty study names for {section!r}.")
+        if section not in __synonym_to_key__:
+            raise KeyError(f"Unknown field {section!r}.")
+        constraint_set[section] = {entry: get_dataentry(f"{section}/{entry}") for entry in entries}
     return constraint_set
 
 
@@ -233,6 +242,8 @@ def get_constraint_set_from_yaml(yaml_file_path):
     :return: A dictionary where keys are section names from the YAML file and values are the corresponding
              constraints retrieved using the get_dataentry function.
     :rtype: dict.
+    :raises ValueError: The YAML cannot be parsed or does not map field names to lists of study names.
+    :raises KeyError: A field name or study is unknown.
     """
     def _strip_semicolon_comment(line):
         in_single_quote = False
