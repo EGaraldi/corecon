@@ -20,15 +20,3 @@ in an organic and ready-to-use way. It also implement simple slicing capabilitie
 which allow to perform simple data filtering.
 
 See https://corecon.readthedocs.io/en/latest/ for the latest documentation.
-
-## Regenerating the data archive and documentation
-
-From the repository root, install the development dependencies and Plotly,
-then regenerate the archive, field pages, and interactive plots.
-
-```bash
-python -m pip install -r requirements.txt plotly
-bash update_data_archive_and_docs.sh
-```
-
-Review the generated files with `git status` before staging them.
