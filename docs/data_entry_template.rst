@@ -112,6 +112,10 @@ CoReCon takes care of transforming the data into the ``points`` layout, which is
 The ``points`` layout is the most straightforward one, but also the most verbose. Each point is described by a unique combination of 
 independent variables, and a single value for the dependent one. Hence, the ``axes`` array consist of a list of ndim-long tuples, i.e.
 ``shape(axes) = (Npts, ndim)`` and ``shape(values) = shape(err_up) = ... = Npts``.
+For one-dimensional points, both a flat list and a list of single-coordinate rows are
+accepted. The loaded axes are always flat for one-dimensional data. For multidimensional
+points, extra arrays such as coordinate uncertainties can carry multiple columns
+with one row per point.
 
 The ``grid`` layout is suitable for data points organized in a ndim-dimensional grid. In this case, the ``axes`` variable descibres each
 dimension using a list of grid points, i.e. ``shape(axes) = (ndim, ?)`` where the ``?`` indicates that each entry can have a different 
