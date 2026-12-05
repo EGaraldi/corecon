@@ -7,8 +7,7 @@ def _slice_entry(entry, rows):
     sliced = copy.deepcopy(entry)
     names = (
         "values", "err_up", "err_down", "upper_lim", "lower_lim",
-        "limit_confidence_level", entry.parent_field,
-        *entry.dimensions_descriptors_internal, *entry.extra_data,
+        "limit_confidence_level", *entry.extra_data,
     )
     for name in dict.fromkeys(names):
         array = getattr(sliced, name)
