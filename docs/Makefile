@@ -21,9 +21,10 @@ clean:
 	#cd datarst/; rm -rf *.rst; 	cd ../
 	@$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
 plots:
-	cd plots/; python plot_all_plotly.py; cd ..
+	cd plots && python plot_all_plotly.py
 datarst:
-	python make_fields_list.py; cd datarst/; python make_rst_files.py; 	cd ..
+	python make_fields_list.py
+	cd datarst && python make_rst_files.py
 %: Makefile
 	@$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
 

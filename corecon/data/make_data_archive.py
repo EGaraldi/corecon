@@ -1,18 +1,12 @@
-import os
-import zipfile
-import subprocess
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
-exclude_dirs = []
-
-with zipfile.ZipFile("data.zip", "w") as zipfile:
-
-    for d in os.listdir('.'):
-        if os.path.isdir(d) and not (d in exclude_dirs):
-            for f in os.listdir(d):
-                if f != "__init__.py":
-                    zipfile.write(os.path.join(d,f))
-
-
-process = subprocess.run(['git', 'add', 'data.zip']                            )#, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-process = subprocess.run(['git', 'commit', '-m "[automated] updated data.zip"'])#, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-process = subprocess.run(['git', 'push']                                       )#, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+data_dir = Path(__file__).resolve().parent
+with TemporaryDirectory(dir=data_dir) as temporary_dir:
+    archive_path = Path(temporary_dir) / "data.zip"
+    with ZipFile(archive_path, "w") as archive:
+        for dataset in sorted(data_dir.glob("*/*.py")):
+            if dataset.name != "__init__.py" and dataset.is_file():
+                archive.write(dataset, dataset.relative_to(data_dir))
+    archive_path.replace(data_dir / "data.zip")
