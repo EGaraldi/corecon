@@ -2,6 +2,9 @@ import numpy as np
 import os.path
 import os
 import itertools
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
 from .DataEntryClass import DataEntry
 
@@ -188,10 +191,32 @@ def _LoadDataIntoDictionaryECSV(filepath, dictionary, parent_field):
     raise NotImplementedError      
 
 
-def _LoadAllVariables(fields, dicts):
+def _LoadArchive(archive, fields, dicts):
+    with TemporaryDirectory() as staging, ZipFile(archive) as snapshot:
+        bad_member = snapshot.testzip()
+        if bad_member is not None:
+            raise ValueError(f"Corrupt archive member: {bad_member}")
+        for member in snapshot.infolist():
+            field, _, filename = member.filename.partition("/")
+            if field not in fields or "/" in filename or "\\" in filename or Path(filename).name != filename:
+                continue
+            if not filename.endswith(".py") or filename == "__init__.py":
+                continue
+            target = Path(staging, field, filename)
+            if target.exists():
+                raise ValueError(f"Duplicate archive member: {member.filename}")
+            target.parent.mkdir(exist_ok=True)
+            target.write_bytes(snapshot.read(member))
+        _LoadAllVariables(fields, dicts, datapath=staging, strict=True)
+
+
+def _LoadAllVariables(fields, dicts, *, datapath=None, strict=False):
+    if datapath is None:
+        datapath = os.path.join(os.path.dirname(__file__), "data")
     for field in fields:
-        datapath  = os.path.join(os.path.dirname(__file__), 'data')
         fieldpath = os.path.join(datapath, field)
+        if strict and not os.path.isdir(fieldpath):
+            raise ValueError(f"Archive contains no datasets for {field}")
         files = [i for i in os.listdir(fieldpath) if i.endswith(".py")]
         for filename in files:
             if filename=='__init__.py':
@@ -199,5 +224,9 @@ def _LoadAllVariables(fields, dicts):
             filepath = os.path.join(fieldpath, filename)
             try:
                 _LoadDataIntoDictionary(filepath, dicts[field], field)
-            except:
+            except Exception as exc:
+                if strict:
+                    raise ValueError(f"Cannot load {field}/{filename}: {exc}") from exc
                 print(f"WARNING: Cannot load {filename}. Skipping it.")
+        if strict and not dicts[field]:
+            raise ValueError(f"Archive contains no datasets for {field}")
