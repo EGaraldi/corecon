@@ -1,10 +1,10 @@
-import numpy as np
-import os.path
-import os
 import itertools
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
+
+import numpy as np
 
 from .DataEntryClass import DataEntry
 
@@ -19,172 +19,117 @@ def _LoadDataIntoDictionary(filepath, dictionary, parent_field):
 
 def _LoadDataIntoDictionaryPy(filepath, dictionary, parent_field):
 
-    def _expand_field(field, shape):
-        if field.size == 1:
-            #if field==None or field==True or field==False:
-            new_field = np.tile(field, shape)
-            return new_field
-        else:
-            #return np.array(field).flatten()
-            return field
+    def check_shape(name, array, expected):
+        if array.shape != expected:
+            raise ValueError(f"{filepath}: {name} has shape {array.shape}, expected {expected}")
 
-    local_var_dict = {}
-
-
+    variables = {}
     with open(filepath, "r") as f:
-        exec(f.read(), globals(), local_var_dict)
+        exec(f.read(), globals(), variables)
 
-    #retrieve variables and transform into np.array when appropriate
-    dictionary_tag         =          local_var_dict["dictionary_tag"        ]               ; del local_var_dict["dictionary_tag"        ]
-    reference              =          local_var_dict["reference"             ]               ; del local_var_dict["reference"             ]
-    url                    =          local_var_dict["url"                   ]               ; del local_var_dict["url"                   ]
-    description            =          local_var_dict["description"           ]               ; del local_var_dict["description"           ]
-    data_structure         =          local_var_dict["data_structure"        ]               ; del local_var_dict["data_structure"        ]
-    extracted              =          local_var_dict["extracted"             ]               ; del local_var_dict["extracted"             ]
-    ndim                   =      int(local_var_dict["ndim"                  ] )             ; del local_var_dict["ndim"                  ]
-    dimensions_descriptors = np.array(local_var_dict["dimensions_descriptors"] )             ; del local_var_dict["dimensions_descriptors"]
-    axes                   = np.array(local_var_dict["axes"                  ], dtype='O' )  ; del local_var_dict["axes"                  ]
-    values                 = np.array(local_var_dict["values"                ], dtype=float ); del local_var_dict["values"                ] 
-    err_up                 = np.array(local_var_dict["err_up"                ], dtype=float ); del local_var_dict["err_up"                ]
-    err_down               = np.array(local_var_dict["err_down"              ], dtype=float ); del local_var_dict["err_down"              ]
-    upper_lim              = np.array(local_var_dict["upper_lim"             ], dtype=bool ) ; del local_var_dict["upper_lim"             ]
-    lower_lim              = np.array(local_var_dict["lower_lim"             ], dtype=bool ) ; del local_var_dict["lower_lim"             ]
-    if "limit_confidence_level" in local_var_dict:
-        limit_confidence_level        = np.array(local_var_dict["limit_confidence_level"           ], dtype=float) ; del local_var_dict["limit_confidence_level"           ]
-    else:
-        limit_confidence_level        = np.array([np.nan], dtype=float)
-    #now process keys left, assuming they are arrays (or can be expanded to arrays)
-    extra_data = {}
-    for k in local_var_dict.keys():
-        extra_data[k] = np.array(local_var_dict[k], dtype=object)
-        #convert to float whenever possible
+    dictionary_tag = variables.pop("dictionary_tag")
+    reference = variables.pop("reference")
+    url = variables.pop("url")
+    description = variables.pop("description")
+    data_structure = variables.pop("data_structure")
+    extracted = variables.pop("extracted")
+    ndim = int(variables.pop("ndim"))
+    dimensions_descriptors = np.asarray(variables.pop("dimensions_descriptors"))
+    check_shape("dimensions_descriptors", dimensions_descriptors, (ndim,))
+    if data_structure not in ("grid", "points"):
+        raise ValueError(f"{filepath}: data_structure must be 'grid' or 'points', got {data_structure!r}")
+
+    raw_axes = variables.pop("axes")
+    is_grid = ndim > 1 and data_structure == "grid"
+    if is_grid:
         try:
-            extra_data[k] = extra_data[k].astype(np.float64)
+            grid_axes = [np.asarray(axis, dtype=object) for axis in raw_axes]
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"{filepath}: axes must contain {ndim} grid axes") from exc
+        if len(grid_axes) != ndim:
+            raise ValueError(f"{filepath}: axes must contain {ndim} grid axes, got {len(grid_axes)}")
+        for index, axis in enumerate(grid_axes):
+            if axis.ndim != 1:
+                raise ValueError(f"{filepath}: axes[{index}] has shape {axis.shape}, expected a 1D axis")
+        point_shape = tuple(len(axis) for axis in grid_axes)
+    else:
+        axes = np.asarray(raw_axes, dtype=object)
+        if ndim == 0:
+            check_shape("axes", axes, (0,))
+            point_shape = (1,)
+        elif ndim == 1:
+            if axes.ndim == 2:
+                if data_structure == "points" and axes.shape[1] == 1:
+                    axes = axes[:, 0]
+                elif data_structure == "grid" and axes.shape[0] == 1:
+                    axes = axes[0]
+            if axes.ndim != 1:
+                raise ValueError(f"{filepath}: axes has shape {axes.shape}, expected a 1D axis")
+            point_shape = axes.shape
+        else:
+            if axes.ndim != 2 or axes.shape[1] != ndim:
+                raise ValueError(f"{filepath}: axes has shape {axes.shape}, expected (Npts, {ndim})")
+            point_shape = axes.shape[:1]
+
+    def read_array(name, data, dtype, expand=False, preserve_rows=False):
+        try:
+            array = np.asarray(data, dtype=dtype)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"{filepath}: {name} must have shape {point_shape}: {exc}") from exc
+        if expand and array.size == 1:
+            array = np.full(point_shape, array.item(), dtype=array.dtype)
+        if preserve_rows and array.ndim > 1:
+            if array.shape[0] != point_shape[0]:
+                raise ValueError(
+                    f"{filepath}: {name} has shape {array.shape}, expected {point_shape[0]} rows"
+                )
+            return array
+        check_shape(name, array, point_shape)
+        return array.ravel()
+
+    values = read_array("values", variables.pop("values"), float)
+    arrays = {}
+    for name, dtype in (
+        ("err_up", float),
+        ("err_down", float),
+        ("upper_lim", bool),
+        ("lower_lim", bool),
+    ):
+        arrays[name] = read_array(name, variables.pop(name), dtype, expand=True)
+    confidence = variables.pop("limit_confidence_level", np.nan)
+    arrays["limit_confidence_level"] = read_array(
+        "limit_confidence_level", confidence, float, expand=True
+    )
+
+    extra_data = {}
+    preserve_rows = ndim == 0 or (ndim > 1 and not is_grid)
+    for name, data in variables.items():
+        array = read_array(name, data, object, expand=True, preserve_rows=preserve_rows)
+        try:
+            array = array.astype(np.float64)
         except ValueError:
             pass
-    
-    #expand None's, True's, and False's (this will also convert them to array)
-    err_up    = _expand_field(err_up   , values.shape)
-    err_down  = _expand_field(err_down , values.shape)
-    upper_lim = _expand_field(upper_lim, values.shape)
-    lower_lim = _expand_field(lower_lim, values.shape)
-    limit_confidence_level = _expand_field(limit_confidence_level, values.shape)
-    for k in extra_data.keys():
-        extra_data[k] = _expand_field(extra_data[k], values.shape)
-    
+        extra_data[name] = array
 
-    #check dimension match
-    assert( len(dimensions_descriptors) == ndim)
-    if ndim == 0:
-        assert( axes.shape[0] == 0 )
-        #assert( values.shape[0] == 1 )
-        for arr in [values, err_up, err_down, lower_lim, upper_lim, limit_confidence_level]:
-            assert( arr.shape[0] == 1 )
-        for k in extra_data.keys():
-            assert( extra_data[k].shape[0] == 1 )
-    elif ndim == 1:
-        assert( axes.ndim == ndim)
-        #assert( np.squeeze(values.shape) == len(axes) )
-        for arr in [values, err_up, err_down, lower_lim, upper_lim, limit_confidence_level]:
-            assert( np.squeeze(arr.shape) == len(axes) )
-        for k in extra_data.keys():
-            assert( np.squeeze(extra_data[k].shape) == len(axes) )
-    else:
-        if data_structure == "grid":
-            assert( np.squeeze(axes.shape) == ndim )
-            #assert( np.shape(values) == tuple(len(a) for a in axes) )
-            for arr in [values, err_up, err_down, lower_lim, upper_lim, limit_confidence_level]:
-                assert( np.shape(arr) == tuple(len(a) for a in axes) )
-            for k in extra_data.keys():
-         #       assert( (np.shape(extra_data[k]) == tuple(len(a) for a in axes)) or \
-         #               (np.squeeze(np.shape(extra_data[k])) == ndim) )
-                assert( np.shape(extra_data[k]) == tuple(len(a) for a in axes) )
-        elif data_structure == "points":
-            assert( axes.shape[1] == ndim )
-            Npts = axes.shape[0]
-            #assert( len(values) == Npts )
-            for arr in [values, err_up, err_down, lower_lim, upper_lim, limit_confidence_level]:
-                assert( len(arr) == Npts )
-            for k in extra_data.keys():
-                assert( len(extra_data[k]) == Npts )
+    if is_grid:
+        axes = np.empty((values.size, ndim), dtype=object)
+        for index, point in enumerate(itertools.product(*grid_axes)):
+            axes[index] = point
 
-    #special treatment for 1-dim data
-    #if ndim == 1:
-    #    axes = axes.reshape((*axes.shape,1))
-
-
-    #transform a grid into a list
-    if (ndim > 1) and (data_structure == 'grid'):
-        values    = values   .flatten() 
-        err_up    = err_up   .flatten() 
-        err_down  = err_down .flatten() 
-        lower_lim = lower_lim.flatten() 
-        upper_lim = upper_lim.flatten() 
-        limit_confidence_level = limit_confidence_level.flatten() 
-        new_axes  = np.empty((len(values), ndim), dtype='O')
-        #_transform_extra_data = {}
-        #_new_extra_data = {}
-        for k in extra_data.keys():
-            #if np.squeeze(np.shape(extra_data[k])) == ndim:
-            #    _transform_extra_data[k] = True
-            #    _new_extra_data[k] = np.empty((len(values), ndim), dtype='O')
-            #else:
-            #    _transform_extra_data[k] = False
-            #    extra_data[k] = extra_data[k].flatten()
-            extra_data[k] = extra_data[k].flatten()
-
-        ranges = [range(len(ax)) for ax in axes]
-        sizes  = [len(ax) for ax in axes]
-        for r in itertools.product(*ranges):
-            idx = 0
-            for q in range(ndim):
-                idx += int(r[q] * np.prod( sizes[q+1:] ))
-            for q in range(ndim):
-                new_axes[idx, q] = axes[q][r[q]]
-                #for k in extra_data.keys():
-                #    if _transform_extra_data[k]:
-                #        _new_extra_data[k][idx, q] = extra_data[k][q][r[q]]
-        axes = new_axes
-        #for k in extra_data.keys():
-        #    if _transform_extra_data[k]:
-        #        extra_data[k] = _new_extra_data[k]
-
-    #ensure values has ndim==2, shape=(Npts, Ndim)
-    #if ndim<2:
-    #    axes = np.expand_dims(axes, axis=ndim)
-    
-    #filter out nan values
-    w = np.isnan(values)
-    if ndim>0:
-        axes  = axes     [~w]
-    values    = values   [~w]
-    err_up    = err_up   [~w]
-    err_down  = err_down [~w]
-    upper_lim = upper_lim[~w]
-    lower_lim = lower_lim[~w]
-    limit_confidence_level = limit_confidence_level[~w]
-    for k in extra_data.keys():
-        extra_data[k] = extra_data[k][~w]
-
-
-    dictionary[dictionary_tag] = \
-            DataEntry(
-                      reference              = reference,
-                      parent_field           = parent_field,
-                      description            = description,
-                      url                    = url,        
-                      ndim                   = ndim,
-                      dimensions_descriptors = dimensions_descriptors,
-                      extracted              = extracted,
-                      axes                   = axes,
-                      values                 = values,
-                      err_up                 = err_up,
-                      err_down               = err_down,
-                      upper_lim              = upper_lim,
-                      lower_lim              = lower_lim,
-                      limit_confidence_level = limit_confidence_level,
-                      extra_data             = extra_data
-                     )
+    valid = ~np.isnan(values)
+    dictionary[dictionary_tag] = DataEntry(
+        reference=reference,
+        parent_field=parent_field,
+        description=description,
+        url=url,
+        ndim=ndim,
+        dimensions_descriptors=dimensions_descriptors,
+        extracted=extracted,
+        axes=axes[valid] if ndim > 0 else axes,
+        values=values[valid],
+        extra_data={name: array[valid] for name, array in extra_data.items()},
+        **{name: array[valid] for name, array in arrays.items()},
+    )
 
 
 def _LoadDataIntoDictionaryECSV(filepath, dictionary, parent_field):
@@ -227,6 +172,6 @@ def _LoadAllVariables(fields, dicts, *, datapath=None, strict=False):
             except Exception as exc:
                 if strict:
                     raise ValueError(f"Cannot load {field}/{filename}: {exc}") from exc
-                print(f"WARNING: Cannot load {filename}. Skipping it.")
+                print(f"WARNING: Cannot load {field}/{filename}: {exc}. Skipping it.")
         if strict and not dicts[field]:
             raise ValueError(f"Archive contains no datasets for {field}")
