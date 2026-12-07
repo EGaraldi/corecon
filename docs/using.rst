@@ -19,9 +19,8 @@ For an introduction on how to use CoReCon, check :ref:`Tutorial`.
 Catalog updates
 """""""""""""""
 
-CoReCon 1.5 and later download the range-aware catalog from ``data-v2.zip``.
-Earlier releases use the last scalar catalog at ``data.zip``. Upgrade to load
-range constraints and receive new catalog updates.
+CoReCon releases with range support download the catalog from ``data-v2.zip``.
+Earlier releases use the last scalar catalog at ``data.zip``.
 
 To use datasets from the local installation, create an empty file named
 ``skip_update`` next to CoReCon's ``__init__.py`` and restart Python. CoReCon
