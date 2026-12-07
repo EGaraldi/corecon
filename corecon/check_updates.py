@@ -1,28 +1,41 @@
+from hashlib import sha256
+import json
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from time import time
-from urllib.request import urlretrieve
+from urllib.parse import quote
+from urllib.request import urlopen
 
 
-def _check_data_updates(load_catalog, force=False, silent=False):
+def _check_data_updates(load_catalog, tag=None):
     basepath = Path(__file__).parent
     snapshot = basepath / "updated_data.zip"
-    if (basepath / "skip_update").is_file():
-        return None
 
     try:
-        if not force and snapshot.is_file() and time() - snapshot.stat().st_mtime < 86400:
-            return None
-
-        if not silent:
-            print("Updating available data...")
-        url = "https://raw.githubusercontent.com/EGaraldi/corecon/master/corecon/data/data.zip"
+        repo = "EGaraldi/corecon"
+        release_ref = "latest" if tag is None else f"tags/{quote(tag, safe='')}"
+        with urlopen(f"https://api.github.com/repos/{repo}/releases/{release_ref}", timeout=30) as response:
+            release = json.load(response)
+        release_tag = release["tag_name"]
+        if tag is not None and release_tag != tag:
+            raise ValueError(f"Expected release {tag}, received {release_tag}")
+        asset = next((asset for asset in release["assets"] if asset["name"] == "data.zip"), None)
+        digest = asset.get("digest") if asset else None
+        if not isinstance(digest, str) or not digest.startswith("sha256:"):
+            raise ValueError(f"Release {release_tag} has no SHA-256 digest for data.zip")
+        url = f"https://github.com/{repo}/releases/download/{quote(release_tag, safe='')}/data.zip"
+        print(f"Updating available data from {release_tag}...")
 
         # Stage the replacement beside its destination so activation is atomic.
         with TemporaryDirectory(dir=basepath) as staging:
             archive = Path(staging) / "data.zip"
-            urlretrieve(url, archive)
+            checksum = sha256()
+            with urlopen(url, timeout=30) as response, archive.open("wb") as output:
+                for chunk in iter(lambda: response.read(64 * 1024), b""):
+                    checksum.update(chunk)
+                    output.write(chunk)
+            if f"sha256:{checksum.hexdigest()}" != digest:
+                raise ValueError(f"SHA-256 checksum mismatch for {release_tag}/data.zip")
             catalog = load_catalog(archive)
             os.replace(archive, snapshot)
 
@@ -30,13 +43,3 @@ def _check_data_updates(load_catalog, force=False, silent=False):
     except Exception as exc:
         print(f"WARNING: Could not update the catalog: {exc}")
         return None
-
-
-def _load_cached_data(load_catalog):
-    snapshot = Path(__file__).with_name("updated_data.zip")
-    if snapshot.is_file():
-        try:
-            return load_catalog(snapshot)
-        except Exception as exc:
-            print(f"WARNING: Could not load the cached catalog: {exc}")
-    return load_catalog()

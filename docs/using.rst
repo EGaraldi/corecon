@@ -17,22 +17,22 @@ Tutorial
 For an introduction on how to use CoReCon, check :ref:`Tutorial`.
 
 
-Known issues
-""""""""""""
+Updating the catalog
+""""""""""""""""""""
 
-CoReCon hangs during import
----------------------------
-Users using some internet providers have reported_ issues in connecting to github raw user contents, which is used by CoReCon to autonomously update available 
-constraints when imported. For some users this results in the import statement hanging.
+Importing CoReCon loads the bundled data without a network connection. To load
+a released catalog into the current Python session, call ``corecon.update_data()``.
+This selects the latest GitHub release. For reproducible results, pass a specific
+release tag, for example ``corecon.update_data(tag="v1.5.0")`` once that tag is
+published with a catalog. Each new Python session starts with the bundled data.
 
-.. _reported: https://github.com/orgs/community/discussions/42655
+The release must have a ``data.zip`` asset. CoReCon checks the ZIP against the
+SHA-256 digest in GitHub's release metadata before loading it. The current
+catalog remains available if the release has no catalog asset or validation fails.
 
-In order to circumvent this, create an empty file named exactly ``skip_update`` in the filder where CoReCon is installed (i.e. where its ``__init__.py`` file is located). 
-This will prevent CoReCon from trying to update the constraint at startup. Therefore, to update the available constraints you will have to manually download the `data directory`_ 
-from the GitHub repository and replace the local data directory. 
-
-.. _data directory: https://github.com/EGaraldi/corecon/tree/master/corecon/data
-
-To restart automatic updates, simply remove the ``skip_update`` file. 
+When publishing a release, regenerate the data archive from the dataset sources,
+run ``python corecon/data/check_data_archive.py`` from the repository root,
+and attach the verified ``corecon/data/data.zip`` to the GitHub release as
+``data.zip``. GitHub supplies the asset digest in the release metadata.
 
 
