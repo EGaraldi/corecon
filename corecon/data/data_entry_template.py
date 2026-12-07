@@ -18,6 +18,8 @@ dimensions_descriptors = []
 
 axes                   = []
 
+# For ranges, set constraint_type = "range", use [lower, upper] per point,
+# and remove err_up and err_down.
 values                 = []
 
 err_up                 = []

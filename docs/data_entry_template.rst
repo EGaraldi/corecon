@@ -101,6 +101,24 @@ Fields description
   and therefore need to have the same shape as other array fields in the same file (or be a unique value, which will be automatically expanded). They
   can be retrieved in the same way as any other field. An extra field called *extra_data* is automatically created and contains the names of the extra field.
 
+Range constraints
+^^^^^^^^^^^^^^^^^
+
+Set ``constraint_type = "range"`` to supply a lower and an upper bound for every
+point in the file. For example, a one-dimensional entry with two redshifts can use
+``values = [[0.2, 0.4], [0.5, 0.7]]``. Use ``values = [[0.2, 0.4]]`` for a
+zero-dimensional entry. For a grid, append a two-element dimension to the usual
+grid shape so each cell contains ``[lower, upper]``.
+
+Only range constraints use this trailing dimension. Both bounds must be finite,
+and the lower bound can equal the upper bound. Use ``[None, None]`` to omit a
+grid cell. CoReCon exposes range values as an array of shape ``(Npts, 2)``.
+Plots show each pair as a vertical interval.
+
+Omit ``err_up`` and ``err_down``. Other fields follow their usual format, with
+one value per point for limit flags, confidence levels, and scalar metadata.
+Horizontal errors such as ``err_left`` and ``err_right`` keep their usual layout.
+
 .. _InputDataLayout:
 
 Input Data Layout
@@ -111,7 +129,8 @@ CoReCon takes care of transforming the data into the ``points`` layout, which is
 
 The ``points`` layout is the most straightforward one, but also the most verbose. Each point is described by a unique combination of 
 independent variables, and a single value for the dependent one. Hence, the ``axes`` array consist of a list of ndim-long tuples, i.e.
-``shape(axes) = (Npts, ndim)`` and ``shape(values) = shape(err_up) = ... = Npts``.
+``shape(axes) = (Npts, ndim)``. For scalar constraints, ``values`` and the error
+arrays each contain ``Npts`` values.
 For one-dimensional points, both a flat list and a list of single-coordinate rows are
 accepted. The loaded axes are always flat for one-dimensional data. For multidimensional
 points, extra arrays such as coordinate uncertainties can carry multiple columns
@@ -119,7 +138,6 @@ with one row per point.
 
 The ``grid`` layout is suitable for data points organized in a ndim-dimensional grid. In this case, the ``axes`` variable descibres each
 dimension using a list of grid points, i.e. ``shape(axes) = (ndim, ?)`` where the ``?`` indicates that each entry can have a different 
-length (as it describes a different dimension in the ndim-dimensional grid. For this layout, the values, err_up, ... variables are in 
-a ndim-dimensional grid, i.e. ``shape(values) = shape(err_up) = ... = (len(axes[0]), len(axes[1]), len(axes[2]), ...)``.
-grid points along each dimension 
+length. For scalar constraints, the values and error arrays have shape
+``(len(axes[0]), len(axes[1]), len(axes[2]), ...)``.
 

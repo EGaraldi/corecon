@@ -31,9 +31,20 @@ class DataEntry:
                  upper_lim              = None,  
                  lower_lim              = None,
                  limit_confidence_level = None,
-                 extra_data             = None ):
+                 extra_data             = None,
+                 *, constraint_type     = None ):
         """construct method
         """
+        is_range = constraint_type == "range"
+        if is_range:
+            if (err_up is not None or err_down is not None
+                    or {"err_up", "err_down"}.intersection(extra_data or {})):
+                raise ValueError("Range constraints do not support err_up or err_down")
+            values = np.asarray(values, dtype=float)
+            if values.ndim != 2 or values.shape[1] != 2:
+                raise ValueError("Range values must have shape (n_points, 2)")
+            if not np.isfinite(values).all() or (values[:, 0] > values[:, 1]).any():
+                raise ValueError("Range values must contain finite lower and upper bounds in order")
         self.ndim                   = ndim                  
         self.description            = description           
         self.reference              = reference              
@@ -43,8 +54,11 @@ class DataEntry:
         self.extracted              = extracted
         self.axes                   = axes                  
         self.values                 = values                
-        self.err_up                 = err_up                
-        self.err_down               = err_down              
+        if constraint_type is not None:
+            self.constraint_type = constraint_type
+        if not is_range:
+            self.err_up = err_up
+            self.err_down = err_down
         self.upper_lim              = upper_lim             
         self.lower_lim              = lower_lim             
         self.limit_confidence_level = limit_confidence_level
@@ -108,9 +122,15 @@ class DataEntry:
         ostr +=                       "extracted              = %s\n"%self.extracted             
         ostr += _get_str_from_array1d("dimensions_descriptors = ", self.dimensions_descriptors)
         ostr += _get_str_from_array  ("axes                   = ", self.axes     )
-        ostr += _get_str_from_array1d("values                 = ", self.values   )
-        ostr += _get_str_from_array1d("err_up                 = ", self.err_up   )
-        ostr += _get_str_from_array1d("err_down               = ", self.err_down )
+        constraint_type = getattr(self, "constraint_type", None)
+        if constraint_type is not None:
+            ostr += f"constraint_type        = {constraint_type}\n"
+        if constraint_type == "range":
+            ostr += _get_str_from_array("values                 = ", self.values)
+        else:
+            ostr += _get_str_from_array1d("values                 = ", self.values)
+            ostr += _get_str_from_array1d("err_up                 = ", self.err_up)
+            ostr += _get_str_from_array1d("err_down               = ", self.err_down)
         ostr += _get_str_from_array1d("upper_lim              = ", self.upper_lim)
         ostr += _get_str_from_array1d("lower_lim              = ", self.lower_lim)
         ostr += _get_str_from_array1d("limit_confidence_level = ", self.limit_confidence_level)
@@ -121,6 +141,12 @@ class DataEntry:
     def __eq__(self,other):
         """custom equality definition
         """
+        constraint_type = getattr(self, "constraint_type", None)
+        if constraint_type != getattr(other, "constraint_type", None):
+            return False
+        is_range = constraint_type == "range"
+        if is_range and self.values.shape != other.values.shape:
+            return False
 
         #need to check extra_fields here
         if len(self.extra_data) != len(other.extra_data):
@@ -145,8 +171,8 @@ class DataEntry:
                     np.all     (self.dimensions_descriptors == other.dimensions_descriptors                   ) & \
                     np.all     (self.axes                   == other.axes                                     ) & \
                     np.allclose(self.values                 ,  other.values                 , equal_nan=True  ) & \
-                    np.allclose(self.err_up                 ,  other.err_up                 , equal_nan=True  ) & \
-                    np.allclose(self.err_down               ,  other.err_down               , equal_nan=True  ) & \
+                    (is_range or (np.allclose(self.err_up, other.err_up, equal_nan=True) and
+                                  np.allclose(self.err_down, other.err_down, equal_nan=True))) & \
                     np.all     (self.upper_lim              == other.upper_lim                                ) & \
                     np.all     (self.lower_lim              == other.lower_lim                                ) & \
                     np.allclose(self.limit_confidence_level ,  other.limit_confidence_level , equal_nan=True  ) )
@@ -161,6 +187,8 @@ class DataEntry:
     def swap_errors(self):
         """Swap upper and lower errors. Useful when computing a derived quantity.
         """
+        if getattr(self, "constraint_type", None) == "range":
+            raise ValueError("Range constraints have no vertical errors to swap")
         eu_copy = copy.deepcopy(self.err_up)
         self.err_up   = copy.deepcopy(self.err_down)
         self.err_down = copy.deepcopy(eu_copy)
@@ -195,7 +223,7 @@ class DataEntry:
 
         updates = []
         for name in names:
-            values = getattr(self, name)
+            values = getattr(self, name, None) if replace_all else getattr(self, name)
             if not isinstance(values, np.ndarray) or not np.issubdtype(values.dtype, np.number):
                 if replace_all:
                     continue
@@ -219,6 +247,8 @@ class DataEntry:
         :param frac_of_values: if True, newval \\*= values.
         :type frac_of_values: bool, optional
         """
+        if getattr(self, "constraint_type", None) == "range":
+            raise ValueError("Range constraints have no vertical errors to set")
         w = (self.upper_lim|self.lower_lim)
         if frac_of_values:
             newval *= self.values[w]

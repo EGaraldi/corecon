@@ -10,7 +10,7 @@ def _slice_entry(entry, rows):
         "limit_confidence_level", *entry.extra_data,
     )
     for name in dict.fromkeys(names):
-        array = getattr(sliced, name)
+        array = getattr(sliced, name, None)
         if array is not None:
             setattr(sliced, name, array[rows])
     if sliced.ndim > 0:

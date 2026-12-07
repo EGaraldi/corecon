@@ -1,22 +1,25 @@
+from copy import deepcopy
+
 import pytest
 
-from corecon import get_fields
+from corecon import Field, get_fields
 from corecon.loaders import _LoadAllVariables, _LoadDataIntoDictionaryPy
 
 
-def dataset(tmp_path, layout, ndim, descriptors, axes, values, errors=None):
+def dataset(tmp_path, layout, ndim, descriptors, axes, values, errors=None, *, is_range=False, **metadata):
     source = tmp_path / "example.py"
+    fields = dict(
+        dictionary_tag="example", reference="", url="", description="", extracted=False,
+        upper_lim=False, lower_lim=False, data_structure=layout, ndim=ndim,
+        dimensions_descriptors=descriptors, axes=axes, values=values,
+    )
+    if is_range:
+        fields["constraint_type"] = "range"
+    else:
+        fields.update(err_up=errors, err_down=None)
+    fields.update(metadata)
     source.write_text(
-        'dictionary_tag = "example"\n'
-        'reference = url = description = ""\n'
-        'extracted = upper_lim = lower_lim = False\n'
-        'err_down = None\n'
-        f'err_up = {errors!r}\n'
-        f'data_structure = {layout!r}\n'
-        f'ndim = {ndim}\n'
-        f'dimensions_descriptors = {descriptors!r}\n'
-        f'axes = {axes!r}\n'
-        f'values = {values!r}\n',
+        "".join(f"{name} = {value!r}\n" for name, value in fields.items()),
         encoding="utf-8",
     )
     return source
@@ -65,3 +68,89 @@ def test_bad_shape_is_reported_and_fails_strict_loading(tmp_path, capsys):
 def test_bundled_catalog_loads_strictly():
     catalog = {field: {} for field in get_fields()}
     _LoadAllVariables(catalog, catalog, strict=True)
+
+
+@pytest.mark.parametrize(
+    "layout, descriptors, axes",
+    [
+        ("points", [], []),
+        ("points", ["redshift"], [[7]]),
+        ("grid", ["redshift"], [[7]]),
+        ("points", ["redshift", "band"], [[7, "a"]]),
+    ],
+)
+def test_range_loads_one_pair_per_point(tmp_path, layout, descriptors, axes):
+    source = dataset(tmp_path, layout, len(descriptors), descriptors, axes, [[0.5, 0.5]], is_range=True)
+    entries = {}
+    _LoadDataIntoDictionaryPy(source, entries, "HII_fraction")
+    entry = entries["example"]
+    assert entry.constraint_type == "range"
+    assert entry.values.tolist() == [[0.5, 0.5]]
+    assert entry.HII_fraction is entry.values
+    assert not hasattr(entry, "err_up") and not hasattr(entry, "err_down")
+    assert "constraint_type        = range" in str(entry)
+    assert entry == deepcopy(entry)
+    entry.nan_to_values("all", 0)
+    assert entry.limit_confidence_level.tolist() == [0]
+    with pytest.raises(ValueError, match="no vertical errors"):
+        entry.swap_errors()
+    with pytest.raises(ValueError, match="no vertical errors"):
+        entry.set_lim_errors(0.1)
+
+
+def test_range_grid_drops_missing_cells_and_filters_metadata(tmp_path):
+    source = dataset(
+        tmp_path, "grid", 2, ["redshift", "band"], [[7, 8], ["a", "b"]],
+        [[[0.1, 0.2], [None, None]], [[0.4, 0.5], [0.7, 0.8]]],
+        is_range=True, upper_lim=[[False, True], [True, False]],
+        lower_lim=[[True, False], [False, False]], err_left=[[1, 2], [3, 4]],
+        err_right=0.1, err_up2=0.05, limit_confidence_level=[[0.5, 0.6], [0.7, 0.9]],
+        note=[["first", "missing"], ["third", "fourth"]],
+    )
+    entries = Field()
+    _LoadDataIntoDictionaryPy(source, entries, "HII_fraction")
+    entry = entries["example"]
+    assert entry.values.tolist() == [[0.1, 0.2], [0.4, 0.5], [0.7, 0.8]]
+    assert entry.axes.tolist() == [[7, "a"], [8, "a"], [8, "b"]]
+    assert entry.err_left.tolist() == [1, 3, 4]
+    assert entry.err_right.tolist() == [0.1, 0.1, 0.1]
+    assert entry.err_up2.tolist() == [0.05, 0.05, 0.05]
+
+    sliced = entries.filter_by_redshift_range(8, 9)["example"]
+    assert sliced.values.tolist() == [[0.4, 0.5], [0.7, 0.8]]
+    assert sliced.HII_fraction is sliced.values
+    assert sliced.limit_confidence_level.tolist() == [0.7, 0.9]
+    assert sliced.note.tolist() == ["third", "fourth"]
+    assert entries.get_upper_limits()["example"].err_left.tolist() == [3]
+    assert entries.get_lower_limits()["example"].values.tolist() == [[0.1, 0.2]]
+    assert entry != sliced
+
+
+@pytest.mark.parametrize(
+    "values, message",
+    [
+        ([0.2], "values has shape"),
+        ([[0.2, 0.4, 0.6]], "values has shape"),
+        ([[0.4, 0.2]], "finite lower and upper bounds in order"),
+        ([[None, 0.4]], "finite lower and upper bounds in order"),
+        ([[None, None]], "finite lower and upper bounds in order"),
+        ([[0.2, "inf"]], "finite lower and upper bounds in order"),
+    ],
+)
+def test_range_rejects_invalid_pairs(tmp_path, values, message):
+    source = dataset(tmp_path, "points", 1, ["redshift"], [7], values, is_range=True)
+    with pytest.raises(ValueError, match=rf"example\.py: .*{message}"):
+        _LoadDataIntoDictionaryPy(source, {}, "HII_fraction")
+
+
+@pytest.mark.parametrize("name", ["err_up", "err_down"])
+def test_range_rejects_vertical_error_fields(tmp_path, name):
+    source = dataset(tmp_path, "points", 0, [], [], [[0.2, 0.4]], is_range=True, **{name: None})
+    with pytest.raises(ValueError, match=f"example.py: {name} is not allowed"):
+        _LoadDataIntoDictionaryPy(source, {}, "HII_fraction")
+
+
+def test_scalar_layout_still_rejects_trailing_dimension(tmp_path):
+    source = dataset(tmp_path, "points", 1, ["redshift"], [7], [[0.2, 0.4]])
+    with pytest.raises(ValueError, match=r"example.py: values has shape \(1, 2\), expected \(1,\)"):
+        _LoadDataIntoDictionaryPy(source, {}, "HII_fraction")

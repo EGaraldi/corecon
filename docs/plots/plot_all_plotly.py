@@ -13,11 +13,35 @@ PLOTLY_SCRIPT = "../" + PLOTLY_BUNDLE.as_posix()
 def get_error(entry, err_label, dimension=None):
     error = getattr(entry, err_label, None)
     if error is None:
-        return np.zeros_like(entry.values)
+        return np.zeros(len(entry.values))
     error = np.asarray(error, dtype=float)
     if dimension is not None and error.ndim > 1:
         error = error[:, dimension]
     return np.where(np.isnan(error), 0.0, error)
+
+
+def add_range(figure, entry, name, x, error_x=None):
+    gaps = np.full(len(x), np.nan)
+    symbols = np.column_stack((
+        np.where(entry.lower_lim, "20", "line-ew"),
+        np.where(entry.upper_lim, "19", "line-ew"),
+        np.full(len(x), "line-ew"),
+    ))
+    if error_x is not None:
+        error_x = {
+            key: np.column_stack((error, error, np.zeros(len(x)))).ravel()
+            for key, error in error_x.items()
+        }
+    figure.add_scatter(
+        x=np.column_stack((x, x, gaps)).ravel(),
+        y=np.column_stack((entry.values, gaps)).ravel(),
+        error_x=error_x,
+        mode="lines+markers",
+        name=name,
+        marker=dict(symbol=symbols.ravel(), size=8),
+        customdata=np.repeat(entry.values, 3, axis=0),
+        hovertemplate="x = %{x}<br>Lower = %{customdata[0]}<br>Upper = %{customdata[1]}",
+    )
 
 
 def set_axis_range(axis, lower, upper, log):
@@ -45,13 +69,20 @@ def plot_0d(param, xlab=None, ylab=None, xlog=False, ylog=False):
 
         print("  ", k)
         entry = entries[k]
+        if not len(entry.values):
+            continue
 
         x = ik + 0.1 * np.arange(len(entry.values))
-        err_up = get_error(entry, 'err_up')
-        err_down = get_error(entry, 'err_down')
-
         xmin = min(xmin, x.min())
         xmax = max(xmax, x.max())
+        if getattr(entry, "constraint_type", None) == "range":
+            add_range(f, entry, k, x)
+            ymin = min(ymin, entry.values.min())
+            ymax = max(ymax, entry.values.max())
+            continue
+
+        err_up = get_error(entry, 'err_up')
+        err_down = get_error(entry, 'err_down')
         ymin = min(ymin, (entry.values - err_down).min())
         ymax = max(ymax, (entry.values + err_up).max())
 
@@ -112,6 +143,8 @@ def plot_1d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
 
         print("  ", k)
         entry = entries[k]
+        if not len(entry.values):
+            continue
 
         if entry.ndim==1:
             entry.axes = np.expand_dims(entry.axes, axis=entry.ndim)
@@ -125,11 +158,17 @@ def plot_1d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
         x = entry.axes[:, zdim].astype(float)
         err_left = get_error(entry, 'err_left', zdim)
         err_right = get_error(entry, 'err_right', zdim)
-        err_up = get_error(entry, 'err_up')
-        err_down = get_error(entry, 'err_down')
 
         xmin = min(xmin, (x - err_left).min())
         xmax = max(xmax, (x + err_right).max())
+        if getattr(entry, "constraint_type", None) == "range":
+            add_range(f, entry, k, x, dict(array=err_right, arrayminus=err_left))
+            ymin = min(ymin, entry.values.min())
+            ymax = max(ymax, entry.values.max())
+            continue
+
+        err_up = get_error(entry, 'err_up')
+        err_down = get_error(entry, 'err_down')
         ymin = min(ymin, (entry.values - err_down).min())
         ymax = max(ymax, (entry.values + err_up).max())
 
@@ -194,6 +233,8 @@ def plot_2d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
 
         print("  ", k)
         entry = entries[k]
+        if not len(entry.values):
+            continue
 
         if entry.ndim==1:
             entry.axes = np.expand_dims(entry.axes, axis=entry.ndim)
@@ -210,11 +251,17 @@ def plot_2d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
         x = entry.axes[:, pdim].astype(float)
         err_left = get_error(entry, 'err_left', pdim)
         err_right = get_error(entry, 'err_right', pdim)
-        err_up = get_error(entry, 'err_up')
-        err_down = get_error(entry, 'err_down')
 
         xmin = min(xmin, (x - err_left).min())
         xmax = max(xmax, (x + err_right).max())
+        if getattr(entry, "constraint_type", None) == "range":
+            add_range(f, entry, k, x, dict(array=err_right, arrayminus=err_left))
+            ymin = min(ymin, entry.values.min())
+            ymax = max(ymax, entry.values.max())
+            continue
+
+        err_up = get_error(entry, 'err_up')
+        err_down = get_error(entry, 'err_down')
         ymin = min(ymin, (entry.values - err_down).min())
         ymax = max(ymax, (entry.values + err_up).max())
 
