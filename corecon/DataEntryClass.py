@@ -186,7 +186,7 @@ class DataEntry:
 
         :param newval: value to assign to the error arrays.
         :type newval: float
-        :param frac_of_values: if True, newval \*= values.
+        :param frac_of_values: if True, newval \\*= values.
         :type frac_of_values: bool, optional
         """
         w = (self.upper_lim|self.lower_lim)
