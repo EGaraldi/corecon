@@ -21,25 +21,28 @@ def get_error(entry, err_label, dimension=None):
 
 
 def add_range(figure, entry, name, x, error_x=None):
-    gaps = np.full(len(x), np.nan)
-    symbols = np.column_stack((
-        np.where(entry.lower_lim, "20", "line-ew"),
-        np.where(entry.upper_lim, "19", "line-ew"),
-        np.full(len(x), "line-ew"),
-    ))
+    def separate_points(values):
+        # Plotly draws a legend line in lines mode, with gaps between the plotted bars.
+        return np.column_stack((values, np.full(len(values), np.nan))).ravel()
+
+    lower, upper = entry.values.T
+    midpoint = lower / 2 + upper / 2
+    lower_limits, upper_limits = entry.lower_lim, entry.upper_lim
+    marker_counts = 2 * np.array([len(x), np.count_nonzero(lower_limits), np.count_nonzero(upper_limits)])
     if error_x is not None:
-        error_x = {
-            key: np.column_stack((error, error, np.zeros(len(x)))).ravel()
-            for key, error in error_x.items()
-        }
+        error_x = {key: separate_points(values) for key, values in error_x.items()}
     figure.add_scatter(
-        x=np.column_stack((x, x, gaps)).ravel(),
-        y=np.column_stack((entry.values, gaps)).ravel(),
+        x=separate_points(np.concatenate((x, x[lower_limits], x[upper_limits]))),
+        y=separate_points(np.concatenate((midpoint, lower[lower_limits], upper[upper_limits]))),
         error_x=error_x,
-        mode="lines+markers",
+        error_y=dict(array=separate_points(upper - midpoint),
+                     arrayminus=separate_points(midpoint - lower), symmetric=False),
+        mode="lines+markers" if marker_counts[1:].any() else "lines",
+        connectgaps=False,
         name=name,
-        marker=dict(symbol=symbols.ravel(), size=8),
-        customdata=np.repeat(entry.values, 3, axis=0),
+        marker=dict(symbol=np.repeat([0, 20, 19], marker_counts), size=np.repeat([0, 8, 8], marker_counts)),
+        customdata=np.repeat(np.concatenate((entry.values, entry.values[lower_limits], entry.values[upper_limits])),
+                             2, axis=0),
         hovertemplate="x = %{x}<br>Lower = %{customdata[0]}<br>Upper = %{customdata[1]}",
     )
 

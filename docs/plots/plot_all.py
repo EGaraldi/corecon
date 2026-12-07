@@ -10,10 +10,11 @@ markers = ['o', '^', 's', 'v', '*']
 
 def plot_range(ax, entry, x, color, label):
     lower, upper = entry.values.T
-    ax.vlines(x, lower, upper, color=color, label=label)
+    midpoint = lower / 2 + upper / 2
+    ax.errorbar(x, midpoint, yerr=(midpoint - lower, upper - midpoint),
+                fmt='none', ecolor=color, capsize=3, label=label)
     for bounds, flags, marker in ((lower, entry.lower_lim, '^'), (upper, entry.upper_lim, 'v')):
         ax.plot(x[flags], bounds[flags], marker, color=color)
-        ax.plot(x[~flags], bounds[~flags], '_', color=color)
 
 
 def plot_0d(param, xlab=None, ylab=None, xlog=False, ylog=False, legend_on_side=False, legend_ncol=1):
