@@ -11,6 +11,9 @@ from .InternalFunctions import _insert_blank_spaces, _get_str_from_array1d, _get
 
 class DataEntry:
     """Class representing a single constraint.
+
+    The parent field name and dimension names are writable aliases for
+    values and the corresponding axes.
     """
 
     def __init__(self, 
@@ -52,17 +55,40 @@ class DataEntry:
                 self.extra_data.append(k)
         self.extra_data = np.array(self.extra_data)
 
-        #create named entries and dimensions_descriptors_internal
-        setattr(self, parent_field, values[:])
         self.dimensions_descriptors_internal = []
-        for k, descr in enumerate(dimensions_descriptors):
+        for descr in dimensions_descriptors:
             descr = descr.replace(" ", "_")
-            descr = ''.join(ch if ch.isalnum() or ch=="_" else '' for ch in descr)
-            if ndim==1:
-                setattr(self, descr, axes)
-            else:
-                setattr(self, descr, axes[:,k])
+            descr = "".join(ch for ch in descr if ch.isalnum() or ch == "_")
             self.dimensions_descriptors_internal.append(descr)
+
+    def __getattr__(self, name):
+        # Read aliases from the current arrays so they never hold stale data.
+        dimensions = self.__dict__.get("dimensions_descriptors_internal", ())
+        if name in dimensions:
+            if self.ndim == 1:
+                return self.axes
+            return self.axes[:, dimensions.index(name)]
+        if name == self.__dict__.get("parent_field"):
+            return self.values
+        raise AttributeError(f"{type(self).__name__!r} object has no attribute {name!r}")
+
+    def __setattr__(self, name, value):
+        # Assign through aliases to the backing arrays.
+        dimensions = self.__dict__.get("dimensions_descriptors_internal")
+        if dimensions is not None and name not in self.__dict__:
+            if name in dimensions:
+                if self.ndim == 1:
+                    self.axes = value
+                else:
+                    self.axes[:, dimensions.index(name)] = value
+                return
+            if name == self.parent_field:
+                self.values = value
+                return
+        super().__setattr__(name, value)
+
+    def __dir__(self):
+        return sorted(set(super().__dir__()) | set(self.list_attributes()))
 
     def __repr__(self):
         """string describing the class
@@ -101,7 +127,12 @@ class DataEntry:
             return False
         else:
             for s,o in zip(self.extra_data, other.extra_data):
-                if (s != o) or ( np.any(getattr(self,s) != getattr(other,o)) ):
+                if s != o:
+                    return False
+                lhs = np.asarray(getattr(self, s))
+                rhs = np.asarray(getattr(other, o))
+                numeric = np.issubdtype(lhs.dtype, np.number) and np.issubdtype(rhs.dtype, np.number)
+                if not np.array_equal(lhs, rhs, equal_nan=numeric):
                     return False
             #all ok for extra_data, now check the rest
             return(
@@ -145,29 +176,15 @@ class DataEntry:
     def nan_to_values(self, array, new_vals):
         """Replaces all NaN with values.
 
-        :param array: (list of) variable name(s) to work on. Use 'all' to replace NaNs in all array variables.
+        :param array: Name or sequence of names of numeric arrays. Use 'all' for values, errors, confidence levels, and numeric extra arrays.
         :type array: (list of) str
         :param new_vals: value(s) to replace the NaNs with. If a np.array, it should have the correct dimension, i.e. the same as the number of NaNs.
         :type new_vals: float or np.array
         """
-        #if array=='values' or array=='all':
-        #    w = np.isnan(self.values)
-        #    self.values[w] = new_vals
-        #if array=='err_up' or array=='all':
-        #    w = np.isnan(self.err_up)
-        #    self.err_up[w] = new_vals
-        #if array=='err_down' or array=='all':
-        #    w = np.isnan(self.err_down)
-        #    self.err_down[w] = new_vals
+        replace_all = isinstance(array, str) and array == "all"
         if isinstance(array, str):
-            if array=='all':
-                names = []
-                names.append('values')
-                names.append('err_up')
-                names.append('err_down')
-                for k in self.extra_data:
-                    if isinstance(getattr(self,k), np.ndarray):
-                        names.append(k)
+            if replace_all:
+                names = ("values", "err_up", "err_down", "limit_confidence_level", *self.extra_data)
             else:
                 names = [array]
         elif (isinstance(array, list) or isinstance(array, tuple)):
@@ -176,10 +193,23 @@ class DataEntry:
             print("ERROR: the argument 'array' should be a string or a list/tuple of strings!")
             return
 
+        updates = []
         for name in names:
-            v = getattr(self, name)
-            v[np.isnan(v)] = new_vals
-            setattr(self, name, v)
+            values = getattr(self, name)
+            if not isinstance(values, np.ndarray) or not np.issubdtype(values.dtype, np.number):
+                if replace_all:
+                    continue
+                raise TypeError(f"{name!r} must be a numeric NumPy array")
+            if not values.flags.writeable:
+                raise ValueError(f"{name!r} must be writable")
+            mask = np.isnan(values)
+            # Validate the replacement shape and dtype before updating any target.
+            replacement = values[mask]
+            replacement[:] = new_vals
+            updates.append((values, mask, replacement))
+
+        for values, mask, replacement in updates:
+            values[mask] = replacement
 
     def set_lim_errors(self, newval, frac_of_values=False):
         """Set the value of error arrays for upper and lower limits.
@@ -198,4 +228,11 @@ class DataEntry:
     def list_attributes(self):
         """List the attributes for the current entry.
         """
-        return list(self.__dict__.keys())
+        names = list(self.__dict__)
+        descriptors = "dimensions_descriptors_internal"
+        if descriptors in self.__dict__:
+            index = names.index(descriptors)
+            names[index:index + 1] = [
+                self.parent_field, descriptors, *self.dimensions_descriptors_internal,
+            ]
+        return list(dict.fromkeys(names))
