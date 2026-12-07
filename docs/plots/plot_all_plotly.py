@@ -20,6 +20,13 @@ def get_error(entry, err_label, dimension=None):
     return np.where(np.isnan(error), 0.0, error)
 
 
+def get_marker_symbols(entry):
+    symbols = np.full(len(entry.values), "circle")
+    symbols[entry.upper_lim] = "20"  # Plotly star-triangle-down
+    symbols[entry.lower_lim] = "19"  # Plotly star-triangle-up
+    return symbols
+
+
 def set_axis_range(axis, lower, upper, log):
     if log:
         axis.type = "log"
@@ -55,11 +62,7 @@ def plot_0d(param, xlab=None, ylab=None, xlog=False, ylog=False):
         ymin = min(ymin, (entry.values - err_down).min())
         ymax = max(ymax, (entry.values + err_up).max())
 
-        #prepare symbols based on measurements (circles), lower limits (arrow up) and upper limits (arrow down)
-        #  Note: for a bug, symbols with '-' in the name don't work -> use their numerical value
-        symbols = np.array(['circle']*len(entry.values))
-        symbols[entry.upper_lim] = 19
-        symbols[entry.lower_lim] = 20
+        symbols = get_marker_symbols(entry)
         
         trace =go.Scatter(x = x,
                           y = entry.values,
@@ -133,11 +136,7 @@ def plot_1d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
         ymin = min(ymin, (entry.values - err_down).min())
         ymax = max(ymax, (entry.values + err_up).max())
 
-        #prepare symbols based on measurements (circles), lower limits (arrow up) and upper limits (arrow down)
-        #  Note: for a bug, symbols with '-' in the name don't work -> use their numerical value
-        symbols = np.array(['circle']*len(entry.values))
-        symbols[entry.upper_lim] = 19
-        symbols[entry.lower_lim] = 20
+        symbols = get_marker_symbols(entry)
         
         trace =go.Scatter(x = x,
                           y = entry.values,
@@ -218,11 +217,7 @@ def plot_2d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
         ymin = min(ymin, (entry.values - err_down).min())
         ymax = max(ymax, (entry.values + err_up).max())
 
-        #prepare symbols based on measurements (circles), lower limits (arrow up) and upper limits (arrow down)
-        #  Note: for a bug, symbols with '-' in the name don't work -> use their numerical value
-        symbols = np.array(['circle']*len(entry.values))
-        symbols[entry.upper_lim] = 19
-        symbols[entry.lower_lim] = 20
+        symbols = get_marker_symbols(entry)
         
         trace =go.Scatter(x = x,
                           y = entry.values,
