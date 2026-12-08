@@ -7,8 +7,7 @@ description = (
     'ionized fraction using x_HII = 1 - x_HI. This earlier sample overlaps Jones et al. (2025). '
     'Data taken from Section 4.4 and Figure 8.'
 )
-data_structure = 'points'
-constraint_type = 'range'
+data_structure = 'range'
 extracted = False
 ndim = 1
 dimensions_descriptors = ['redshift']

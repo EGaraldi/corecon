@@ -38,7 +38,7 @@ for name in crc.get_fields():
         output_string = output_string[:-2] + "\n\n" #remove last ", "
 
     range_note = ""
-    if any(getattr(entry, "constraint_type", None) == "range" for entry in fdict.values()):
+    if any(getattr(entry, "data_structure", None) == "range" for entry in fdict.values()):
         range_note = "\n    A capped vertical bar shows the bounds of a range constraint."
 
     output_string += f'''

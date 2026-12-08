@@ -15,7 +15,7 @@ Data Entry Template
   """
   """
   
-  data_structure         = "grid" #grid or points
+  data_structure         = "grid" # grid, points, or range
 
   extracted              = True #False if the original paper provides number, True if extracted from plots
   
@@ -56,9 +56,8 @@ Fields description
   a boolean variable which is True when the data were manually extracted (e.g. from plots), and is False when
   the data were provided by the authors (e.g. in a table, in a repository, etc.)
 
-*data_structure*: 
-  a string (either 'grid' of 'points') identifying the data layout in the file. See :ref:`InputDataLayout` 
-  for more details.
+*data_structure*:
+  one of ``"grid"``, ``"points"``, or ``"range"``. See :ref:`InputDataLayout`.
 
 *ndim*: 
   an integer containing the number of dimension each data point depends on (i.e. the number of independent variables). 
@@ -104,15 +103,17 @@ Fields description
 Range constraints
 ^^^^^^^^^^^^^^^^^
 
-Set ``constraint_type = "range"`` to supply a lower and an upper bound for every
+Set ``data_structure = "range"`` to supply a lower and an upper bound for every
 point in the file. For example, a one-dimensional entry with two redshifts can use
 ``values = [[0.2, 0.4], [0.5, 0.7]]``. Use ``values = [[0.2, 0.4]]`` for a
-zero-dimensional entry. For a grid, append a two-element dimension to the usual
-grid shape so each cell contains ``[lower, upper]``.
+zero-dimensional entry. For a grid, use the grid axes and append a two-element
+dimension to the usual grid shape so each cell contains ``[lower, upper]``.
+For a one-dimensional grid, wrap the axis in a list, for example ``axes = [[7, 8]]``.
 
 Only range constraints use this trailing dimension. Both bounds must be finite,
 and the lower bound can equal the upper bound. Use ``[None, None]`` to omit a
-grid cell. CoReCon exposes range values as an array of shape ``(Npts, 2)``.
+grid cell. CoReCon exposes range values as an array of shape ``(Npts, 2)`` with
+``data_structure == "range"`` on the loaded entry.
 Plots show each pair as a vertical interval.
 
 Omit ``err_up`` and ``err_down``. Other fields follow their usual format, with
@@ -124,8 +125,8 @@ Horizontal errors such as ``err_left`` and ``err_right`` keep their usual layout
 Input Data Layout
 ^^^^^^^^^^^^^^^^^
 
-Currently there are two supported layout for data files, ``grid`` and ``points``. The layout can be different for each data entry file. 
-CoReCon takes care of transforming the data into the ``points`` layout, which is the one exposed to the user.
+Data files can use ``grid``, ``points``, or ``range``. CoReCon exposes loaded data
+as rows of points, with a pair of bounds per row for ranges.
 
 The ``points`` layout is the most straightforward one, but also the most verbose. Each point is described by a unique combination of 
 independent variables, and a single value for the dependent one. Hence, the ``axes`` array consist of a list of ndim-long tuples, i.e.

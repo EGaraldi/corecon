@@ -8,7 +8,7 @@ description            = \
 """
 """
 
-data_structure         = "grid" #grid or points
+data_structure         = "grid" # grid, points, or range
 
 extracted              = True #False if the original paper provides number, True if extracted from plots
 
@@ -18,7 +18,7 @@ dimensions_descriptors = []
 
 axes                   = []
 
-# For ranges, set constraint_type = "range", use [lower, upper] per point,
+# For ranges, set data_structure = "range", use [lower, upper] per point,
 # and remove err_up and err_down.
 values                 = []
 

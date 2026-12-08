@@ -34,7 +34,7 @@ def plot_0d(param, xlab=None, ylab=None, xlog=False, ylog=False, legend_on_side=
 
         print("  ", k)
         entry = entries[k]
-        if getattr(entry, "constraint_type", None) == "range":
+        if getattr(entry, "data_structure", None) == "range":
             if len(entry.values):
                 x = ik + 0.1 * np.arange(len(entry.values))
                 plot_range(ax, entry, x, f'C{lcounter % 10}', k)
@@ -131,7 +131,7 @@ def plot_1d(param, xlab=None, ylab=None, xlog=False, ylog=False, legend_on_side=
             return
         zdim = np.where(w)[0][0]
         entry = entries[k]
-        if getattr(entry, "constraint_type", None) == "range":
+        if getattr(entry, "data_structure", None) == "range":
             if len(entry.values):
                 plot_range(ax, entry, entry.axes[:, zdim], f'C{lcounter % 10}', k)
                 ymin = min(ymin, entry.values.min())
@@ -226,7 +226,7 @@ def plot_2d(param, xlab=None, ylab=None, xlog=False, ylog=False, legend_on_side=
         #dimension to plot on x axis
         pdim = 0 if zdim > 0 else 1
         entry = entries[k]
-        if getattr(entry, "constraint_type", None) == "range":
+        if getattr(entry, "data_structure", None) == "range":
             if len(entry.values):
                 plot_range(ax, entry, entry.axes[:, pdim], f'C{lcounter % 10}', k)
                 ymin = min(ymin, entry.values.min())

@@ -90,7 +90,7 @@ def plot_0d(param, xlab=None, ylab=None, xlog=False, ylog=False):
         x = ik + 0.1 * np.arange(len(entry.values))
         xmin = min(xmin, x.min())
         xmax = max(xmax, x.max())
-        if getattr(entry, "constraint_type", None) == "range":
+        if getattr(entry, "data_structure", None) == "range":
             add_range(f, entry, k, x)
             ymin = min(ymin, entry.values.min())
             ymax = max(ymax, entry.values.max())
@@ -172,7 +172,7 @@ def plot_1d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
 
         xmin = min(xmin, (x - err_left).min())
         xmax = max(xmax, (x + err_right).max())
-        if getattr(entry, "constraint_type", None) == "range":
+        if getattr(entry, "data_structure", None) == "range":
             add_range(f, entry, k, x, dict(array=err_right, arrayminus=err_left))
             ymin = min(ymin, entry.values.min())
             ymax = max(ymax, entry.values.max())
@@ -261,7 +261,7 @@ def plot_2d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
 
         xmin = min(xmin, (x - err_left).min())
         xmax = max(xmax, (x + err_right).max())
-        if getattr(entry, "constraint_type", None) == "range":
+        if getattr(entry, "data_structure", None) == "range":
             add_range(f, entry, k, x, dict(array=err_right, arrayminus=err_left))
             ymin = min(ymin, entry.values.min())
             ymax = max(ymax, entry.values.max())

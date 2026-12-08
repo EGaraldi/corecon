@@ -32,10 +32,10 @@ class DataEntry:
                  lower_lim              = None,
                  limit_confidence_level = None,
                  extra_data             = None,
-                 *, constraint_type     = None ):
+                 *, data_structure      = None ):
         """construct method
         """
-        is_range = constraint_type == "range"
+        is_range = data_structure == "range"
         if is_range:
             if (err_up is not None or err_down is not None
                     or {"err_up", "err_down"}.intersection(extra_data or {})):
@@ -54,8 +54,8 @@ class DataEntry:
         self.extracted              = extracted
         self.axes                   = axes                  
         self.values                 = values                
-        if constraint_type is not None:
-            self.constraint_type = constraint_type
+        if data_structure is not None:
+            self.data_structure = data_structure
         if not is_range:
             self.err_up = err_up
             self.err_down = err_down
@@ -122,10 +122,10 @@ class DataEntry:
         ostr +=                       "extracted              = %s\n"%self.extracted             
         ostr += _get_str_from_array1d("dimensions_descriptors = ", self.dimensions_descriptors)
         ostr += _get_str_from_array  ("axes                   = ", self.axes     )
-        constraint_type = getattr(self, "constraint_type", None)
-        if constraint_type is not None:
-            ostr += f"constraint_type        = {constraint_type}\n"
-        if constraint_type == "range":
+        data_structure = getattr(self, "data_structure", None)
+        if data_structure is not None:
+            ostr += f"data_structure         = {data_structure}\n"
+        if data_structure == "range":
             ostr += _get_str_from_array("values                 = ", self.values)
         else:
             ostr += _get_str_from_array1d("values                 = ", self.values)
@@ -141,10 +141,10 @@ class DataEntry:
     def __eq__(self,other):
         """custom equality definition
         """
-        constraint_type = getattr(self, "constraint_type", None)
-        if constraint_type != getattr(other, "constraint_type", None):
+        data_structure = getattr(self, "data_structure", None)
+        if data_structure != getattr(other, "data_structure", None):
             return False
-        is_range = constraint_type == "range"
+        is_range = data_structure == "range"
         if is_range and self.values.shape != other.values.shape:
             return False
 
@@ -187,7 +187,7 @@ class DataEntry:
     def swap_errors(self):
         """Swap upper and lower errors. Useful when computing a derived quantity.
         """
-        if getattr(self, "constraint_type", None) == "range":
+        if getattr(self, "data_structure", None) == "range":
             raise ValueError("Range constraints have no vertical errors to swap")
         eu_copy = copy.deepcopy(self.err_up)
         self.err_up   = copy.deepcopy(self.err_down)
@@ -247,7 +247,7 @@ class DataEntry:
         :param frac_of_values: if True, newval \\*= values.
         :type frac_of_values: bool, optional
         """
-        if getattr(self, "constraint_type", None) == "range":
+        if getattr(self, "data_structure", None) == "range":
             raise ValueError("Range constraints have no vertical errors to set")
         w = (self.upper_lim|self.lower_lim)
         if frac_of_values:
