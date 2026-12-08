@@ -41,15 +41,8 @@ def _LoadDataIntoDictionaryPy(filepath, dictionary, parent_field):
         raise ValueError(f"{filepath}: data_structure must be 'grid', 'points', or 'range', got {data_structure!r}")
 
     raw_axes = variables.pop("axes")
-    raw_values = variables.pop("values")
-    is_grid = data_structure == "grid"
-    if is_range and ndim > 1:
-        try:
-            raw_values = np.asarray(raw_values, dtype=float)
-        except (TypeError, ValueError) as exc:
-            raise ValueError(f"{filepath}: values must contain numeric range pairs: {exc}") from exc
-        is_grid = raw_values.ndim > 2
-    if ndim > 1 and is_grid:
+    is_grid = ndim > 1 and data_structure == "grid"
+    if is_grid:
         try:
             grid_axes = [np.asarray(axis, dtype=object) for axis in raw_axes]
         except (TypeError, ValueError) as exc:
@@ -67,10 +60,9 @@ def _LoadDataIntoDictionaryPy(filepath, dictionary, parent_field):
             point_shape = (1,)
         elif ndim == 1:
             if axes.ndim == 2:
-                if (is_grid or is_range) and axes.shape[0] == 1:
+                if data_structure == "grid" and axes.shape[0] == 1:
                     axes = axes[0]
-                    is_grid = True
-                elif not is_grid and axes.shape[1] == 1:
+                elif data_structure != "grid" and axes.shape[1] == 1:
                     axes = axes[:, 0]
             if axes.ndim != 1:
                 raise ValueError(f"{filepath}: axes has shape {axes.shape}, expected a 1D axis")
@@ -99,7 +91,9 @@ def _LoadDataIntoDictionaryPy(filepath, dictionary, parent_field):
             return array.reshape(-1, *trailing_shape)
         return array.ravel()
 
-    values = read_array("values", raw_values, float, trailing_shape=(2,) if is_range else ())
+    values = read_array(
+        "values", variables.pop("values"), float, trailing_shape=(2,) if is_range else ()
+    )
     arrays = {}
     for name in ("err_up", "err_down"):
         if is_range:
@@ -124,17 +118,12 @@ def _LoadDataIntoDictionaryPy(filepath, dictionary, parent_field):
             pass
         extra_data[name] = array
 
-    if ndim > 1 and is_grid:
+    if is_grid:
         axes = np.empty((len(values), ndim), dtype=object)
         for index, point in enumerate(itertools.product(*grid_axes)):
             axes[index] = point
 
-    if not is_range:
-        valid = ~np.isnan(values)
-    elif is_grid and ndim > 0:
-        valid = ~np.isnan(values).all(axis=1)
-    else:
-        valid = slice(None)
+    valid = slice(None) if is_range else ~np.isnan(values)
     try:
         dictionary[dictionary_tag] = DataEntry(
             reference=reference,

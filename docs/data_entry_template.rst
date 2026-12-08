@@ -103,18 +103,16 @@ Fields description
 Range constraints
 ^^^^^^^^^^^^^^^^^
 
-Set ``data_structure = "range"`` to supply a lower and an upper bound for every
-point in the file. For example, a one-dimensional entry with two redshifts can use
-``values = [[0.2, 0.4], [0.5, 0.7]]``. Use ``values = [[0.2, 0.4]]`` for a
-zero-dimensional entry. For a grid, use the grid axes and append a two-element
-dimension to the usual grid shape so each cell contains ``[lower, upper]``.
-For a one-dimensional grid, wrap the axis in a list, for example ``axes = [[7, 8]]``.
+Set ``data_structure = "range"`` and list the points you have data for. Use the
+same ``axes`` layout as ``points`` and supply one ``[lower, upper]`` pair per
+point. For example, use ``axes = [7, 8]`` with
+``values = [[0.2, 0.4], [0.5, 0.7]]``. For a zero-dimensional entry, use
+``axes = []`` with a single pair, such as ``values = [[0.2, 0.4]]``.
 
-Only range constraints use this trailing dimension. Both bounds must be finite,
-and the lower bound can equal the upper bound. Use ``[None, None]`` to omit a
-grid cell. CoReCon exposes range values as an array of shape ``(Npts, 2)`` with
-``data_structure == "range"`` on the loaded entry.
-Plots show each pair as a vertical interval.
+Both bounds must be finite, and the lower bound can equal the upper bound.
+Omit the coordinates and bounds for any point with missing data. CoReCon exposes
+range values as an array of shape ``(Npts, 2)`` with ``data_structure == "range"``
+on the loaded entry. Plots show each pair as a vertical interval.
 
 Omit ``err_up`` and ``err_down``. Other fields follow their usual format, with
 one value per point for limit flags, confidence levels, and scalar metadata.

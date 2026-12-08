@@ -97,14 +97,13 @@ def test_range_loads_one_pair_per_point(tmp_path, descriptors, axes):
         entry.set_lim_errors(0.1)
 
 
-def test_range_grid_drops_missing_cells_and_filters_metadata(tmp_path):
+def test_range_filters_keep_bounds_and_metadata_aligned(tmp_path):
     source = dataset(
-        tmp_path, "range", 2, ["redshift", "band"], [[7, 8], ["a", "b"]],
-        [[[0.1, 0.2], [None, None]], [[0.4, 0.5], [0.7, 0.8]]],
-        upper_lim=[[False, True], [True, False]],
-        lower_lim=[[True, False], [False, False]], err_left=[[1, 2], [3, 4]],
-        err_right=0.1, err_up2=0.05, limit_confidence_level=[[0.5, 0.6], [0.7, 0.9]],
-        note=[["first", "missing"], ["third", "fourth"]],
+        tmp_path, "range", 2, ["redshift", "band"], [[7, "a"], [8, "a"], [8, "b"]],
+        [[0.1, 0.2], [0.4, 0.5], [0.7, 0.8]],
+        upper_lim=[False, True, False], lower_lim=[True, False, False], err_left=[1, 3, 4],
+        err_right=0.1, err_up2=0.05, limit_confidence_level=[0.5, 0.7, 0.9],
+        note=["first", "second", "third"],
     )
     entries = Field()
     _LoadDataIntoDictionaryPy(source, entries, "HII_fraction")
@@ -119,18 +118,26 @@ def test_range_grid_drops_missing_cells_and_filters_metadata(tmp_path):
     assert sliced.values.tolist() == [[0.4, 0.5], [0.7, 0.8]]
     assert sliced.HII_fraction is sliced.values
     assert sliced.limit_confidence_level.tolist() == [0.7, 0.9]
-    assert sliced.note.tolist() == ["third", "fourth"]
+    assert sliced.note.tolist() == ["second", "third"]
     assert entries.get_upper_limits()["example"].err_left.tolist() == [3]
     assert entries.get_lower_limits()["example"].values.tolist() == [[0.1, 0.2]]
     assert entry != sliced
 
 
-def test_one_dimensional_range_grid_drops_missing_cells(tmp_path):
-    source = dataset(tmp_path, "range", 1, ["redshift"], [[7, 8]], [[None, None], [0.4, 0.5]])
-    entries = {}
-    _LoadDataIntoDictionaryPy(source, entries, "HII_fraction")
-    assert entries["example"].redshift.tolist() == [8]
-    assert entries["example"].values.tolist() == [[0.4, 0.5]]
+@pytest.mark.parametrize(
+    "descriptors, axes, values, message",
+    [
+        (["redshift"], [[7, 8]], [[0.1, 0.2], [0.4, 0.5]], "axes has shape"),
+        (
+            ["redshift", "band"], [[7, 8], ["a", "b"]],
+            [[[0.1, 0.2], [0.3, 0.4]], [[0.4, 0.5], [0.7, 0.8]]], "values has shape",
+        ),
+    ],
+)
+def test_range_rejects_grids(tmp_path, descriptors, axes, values, message):
+    source = dataset(tmp_path, "range", len(descriptors), descriptors, axes, values)
+    with pytest.raises(ValueError, match=message):
+        _LoadDataIntoDictionaryPy(source, {}, "HII_fraction")
 
 
 @pytest.mark.parametrize(
