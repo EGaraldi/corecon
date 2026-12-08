@@ -9,6 +9,8 @@ from plotly.offline import get_plotlyjs
 PLOTLY_BUNDLE = Path("plots/plotly.min.js")
 # The standalone plots and their Sphinx pages sit in sibling directories.
 PLOTLY_SCRIPT = "../" + PLOTLY_BUNDLE.as_posix()
+LOWER_LIMIT_SYMBOL = "19"  # Plotly star-triangle-up
+UPPER_LIMIT_SYMBOL = "20"  # Plotly star-triangle-down
 
 def get_error(entry, err_label, dimension=None):
     error = getattr(entry, err_label, None)
@@ -18,6 +20,13 @@ def get_error(entry, err_label, dimension=None):
     if dimension is not None and error.ndim > 1:
         error = error[:, dimension]
     return np.where(np.isnan(error), 0.0, error)
+
+
+def get_marker_symbols(entry):
+    symbols = np.full(len(entry.values), "circle")
+    symbols[entry.upper_lim] = UPPER_LIMIT_SYMBOL
+    symbols[entry.lower_lim] = LOWER_LIMIT_SYMBOL
+    return symbols
 
 
 def add_range(figure, entry, name, x, error_x=None):
@@ -40,7 +49,10 @@ def add_range(figure, entry, name, x, error_x=None):
         mode="lines+markers" if marker_counts[1:].any() else "lines",
         connectgaps=False,
         name=name,
-        marker=dict(symbol=np.repeat([0, 20, 19], marker_counts), size=np.repeat([0, 8, 8], marker_counts)),
+        marker=dict(
+            symbol=np.repeat(["circle", LOWER_LIMIT_SYMBOL, UPPER_LIMIT_SYMBOL], marker_counts),
+            size=np.repeat([0, 8, 8], marker_counts),
+        ),
         customdata=np.repeat(np.concatenate((entry.values, entry.values[lower_limits], entry.values[upper_limits])),
                              2, axis=0),
         hovertemplate="x = %{x}<br>Lower = %{customdata[0]}<br>Upper = %{customdata[1]}",
@@ -89,11 +101,7 @@ def plot_0d(param, xlab=None, ylab=None, xlog=False, ylog=False):
         ymin = min(ymin, (entry.values - err_down).min())
         ymax = max(ymax, (entry.values + err_up).max())
 
-        #prepare symbols based on measurements (circles), lower limits (arrow up) and upper limits (arrow down)
-        #  Note: for a bug, symbols with '-' in the name don't work -> use their numerical value
-        symbols = np.array(['circle']*len(entry.values))
-        symbols[entry.upper_lim] = 19
-        symbols[entry.lower_lim] = 20
+        symbols = get_marker_symbols(entry)
         
         trace =go.Scatter(x = x,
                           y = entry.values,
@@ -175,11 +183,7 @@ def plot_1d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
         ymin = min(ymin, (entry.values - err_down).min())
         ymax = max(ymax, (entry.values + err_up).max())
 
-        #prepare symbols based on measurements (circles), lower limits (arrow up) and upper limits (arrow down)
-        #  Note: for a bug, symbols with '-' in the name don't work -> use their numerical value
-        symbols = np.array(['circle']*len(entry.values))
-        symbols[entry.upper_lim] = 19
-        symbols[entry.lower_lim] = 20
+        symbols = get_marker_symbols(entry)
         
         trace =go.Scatter(x = x,
                           y = entry.values,
@@ -268,11 +272,7 @@ def plot_2d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
         ymin = min(ymin, (entry.values - err_down).min())
         ymax = max(ymax, (entry.values + err_up).max())
 
-        #prepare symbols based on measurements (circles), lower limits (arrow up) and upper limits (arrow down)
-        #  Note: for a bug, symbols with '-' in the name don't work -> use their numerical value
-        symbols = np.array(['circle']*len(entry.values))
-        symbols[entry.upper_lim] = 19
-        symbols[entry.lower_lim] = 20
+        symbols = get_marker_symbols(entry)
         
         trace =go.Scatter(x = x,
                           y = entry.values,

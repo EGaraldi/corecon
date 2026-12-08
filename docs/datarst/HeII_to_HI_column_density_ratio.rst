@@ -24,7 +24,7 @@ Data
     Hover on data points to visualize their coordinates and the source. Click on a legend entry to hide it, double
     click on a legend entry to hide everything else. 
 
-    Circles indicate measurements. Upper-/lower-pointing triangles indicate upper/lower limits.
+    Circles indicate measurements. Upward-pointing triangles indicate lower limits and downward-pointing triangles indicate upper limits.
 
 .. raw:: html
     :file: ../plots/plots/HeII_to_HI_column_density_ratio.html
