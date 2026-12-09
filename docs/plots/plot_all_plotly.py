@@ -29,6 +29,15 @@ def get_marker_symbols(entry):
     return symbols
 
 
+def legend_marker_order(symbols):
+    # Plotly uses the first marker symbol in the trace for the legend.
+    detections = np.flatnonzero(symbols == "circle")
+    if detections.size and detections[0] != 0:
+        first = detections[0]
+        return np.concatenate(([first], np.arange(first), np.arange(first + 1, len(symbols))))
+    return slice(None)
+
+
 def add_range(figure, entry, name, x, error_x=None):
     def separate_points(values):
         # Plotly draws a legend line in lines mode, with gaps between the plotted bars.
@@ -102,13 +111,14 @@ def plot_0d(param, xlab=None, ylab=None, xlog=False, ylog=False):
         ymax = max(ymax, (entry.values + err_up).max())
 
         symbols = get_marker_symbols(entry)
-        
-        trace =go.Scatter(x = x,
-                          y = entry.values,
-                          error_y = dict(array=err_up, arrayminus=err_down),
+        order = legend_marker_order(symbols)
+
+        trace =go.Scatter(x = x[order],
+                          y = entry.values[order],
+                          error_y = dict(array=err_up[order], arrayminus=err_down[order]),
                           mode = "markers",
                           name = k, # <a href='https://wwwmpa.mpa-garching.mpg.de/~egaraldi/thesan/data.html'>[source]</a>",
-                          marker = dict(symbol=symbols, size=markersize, line=dict(width=2, color='DarkSlateGrey')),
+                          marker = dict(symbol=symbols[order], size=markersize, line=dict(width=2, color='DarkSlateGrey')),
                           text= "",
                           # customdata=np.array([entry.redshift, entry.err_down, entry.err_up]).T,       
                           # hovertemplate='<br>'.join([
@@ -184,14 +194,15 @@ def plot_1d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
         ymax = max(ymax, (entry.values + err_up).max())
 
         symbols = get_marker_symbols(entry)
-        
-        trace =go.Scatter(x = x,
-                          y = entry.values,
-                          error_x = dict(array=err_right, arrayminus=err_left),
-                          error_y = dict(array=err_up, arrayminus=err_down),
+        order = legend_marker_order(symbols)
+
+        trace =go.Scatter(x = x[order],
+                          y = entry.values[order],
+                          error_x = dict(array=err_right[order], arrayminus=err_left[order]),
+                          error_y = dict(array=err_up[order], arrayminus=err_down[order]),
                           mode = "markers",
                           name = k, # <a href='https://wwwmpa.mpa-garching.mpg.de/~egaraldi/thesan/data.html'>[source]</a>",
-                          marker = dict(symbol=symbols, size=markersize, line=dict(width=2, color='DarkSlateGrey')),
+                          marker = dict(symbol=symbols[order], size=markersize, line=dict(width=2, color='DarkSlateGrey')),
                           text= "",
                           # customdata=np.array([entry.redshift, entry.err_down, entry.err_up]).T,       
                           # hovertemplate='<br>'.join([
@@ -275,16 +286,17 @@ def plot_2d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
         ymax = max(ymax, (entry.values + err_up).max())
 
         symbols = get_marker_symbols(entry)
-        
-        trace =go.Scatter(x = x,
-                          y = entry.values,
-                          error_x = dict(array=err_right, arrayminus=err_left),
-                          error_y = dict(array=err_up, arrayminus=err_down),
+        order = legend_marker_order(symbols)
+
+        trace =go.Scatter(x = x[order],
+                          y = entry.values[order],
+                          error_x = dict(array=err_right[order], arrayminus=err_left[order]),
+                          error_y = dict(array=err_up[order], arrayminus=err_down[order]),
                           mode = "markers",
                           name = k, # <a href='https://wwwmpa.mpa-garching.mpg.de/~egaraldi/thesan/data.html'>[source]</a>",
-                          marker = dict(symbol=symbols, size=markersize, line=dict(width=2, color='DarkSlateGrey')),
+                          marker = dict(symbol=symbols[order], size=markersize, line=dict(width=2, color='DarkSlateGrey')),
                           text= "",
-                          customdata=entry.redshift, 
+                          customdata=entry.redshift[order],
                           # hovertemplate='<br>'.join([
                           #     '(%{x:.2f} + %{error_x['array'], %{y:.2f}',
                           #     'z = %{customdata[0]:.2f}',
