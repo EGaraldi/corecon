@@ -43,8 +43,8 @@ class DataEntry:
             values = np.asarray(values, dtype=float)
             if values.ndim != 2 or values.shape[1] != 2:
                 raise ValueError("Range values must have shape (n_points, 2)")
-            if not np.isfinite(values).all() or (values[:, 0] > values[:, 1]).any():
-                raise ValueError("Range values must contain finite lower and upper bounds in order")
+            if not np.isfinite(values).all() or (values[:, 0] >= values[:, 1]).any():
+                raise ValueError("Range values must contain finite bounds with lower < upper")
         self.ndim                   = ndim                  
         self.description            = description           
         self.reference              = reference              

@@ -78,13 +78,13 @@ def test_bundled_catalog_loads_strictly():
     ],
 )
 def test_range_loads_one_pair_per_point(tmp_path, descriptors, axes):
-    source = dataset(tmp_path, "range", len(descriptors), descriptors, axes, [[0.5, 0.5]])
+    source = dataset(tmp_path, "range", len(descriptors), descriptors, axes, [[0.4, 0.5]])
     entries = {}
     _LoadDataIntoDictionaryPy(source, entries, "HII_fraction")
     entry = entries["example"]
     assert entry.data_structure == "range"
     assert not hasattr(entry, "constraint_type")
-    assert entry.values.tolist() == [[0.5, 0.5]]
+    assert entry.values.tolist() == [[0.4, 0.5]]
     assert entry.HII_fraction is entry.values
     assert not hasattr(entry, "err_up") and not hasattr(entry, "err_down")
     assert "data_structure         = range" in str(entry)
@@ -145,10 +145,11 @@ def test_range_rejects_grids(tmp_path, descriptors, axes, values, message):
     [
         ([0.2], "values has shape"),
         ([[0.2, 0.4, 0.6]], "values has shape"),
-        ([[0.4, 0.2]], "finite lower and upper bounds in order"),
-        ([[None, 0.4]], "finite lower and upper bounds in order"),
-        ([[None, None]], "finite lower and upper bounds in order"),
-        ([[0.2, "inf"]], "finite lower and upper bounds in order"),
+        ([[0.4, 0.2]], "finite bounds with lower < upper"),
+        ([[0.4, 0.4]], "finite bounds with lower < upper"),
+        ([[None, 0.4]], "finite bounds with lower < upper"),
+        ([[None, None]], "finite bounds with lower < upper"),
+        ([[0.2, "inf"]], "finite bounds with lower < upper"),
     ],
 )
 def test_range_rejects_invalid_pairs(tmp_path, values, message):
