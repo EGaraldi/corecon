@@ -22,7 +22,7 @@ Data
     Hover on data points to visualize their coordinates and the source. Click on a legend entry to hide it, double
     click on a legend entry to hide everything else. 
 
-    Circles indicate measurements. Upward-pointing triangles indicate lower limits and downward-pointing triangles indicate upper limits.
+    Circles indicate measurements. Upward-pointing triangles indicate lower limits and downward-pointing triangles indicate upper limits. A capped vertical bar shows the bounds of a range constraint.
 
 .. raw:: html
     :file: ../plots/plots/optical_depth_CMB.html
@@ -39,6 +39,36 @@ Data sources
 .. note::
     
     Cannot find your favorite constraint? Consider :ref:`AddYourConstraint`!
+
+* |Elbers 2026|
+
+.. |Elbers 2026| raw:: html
+
+   <a href="https://arxiv.org/html/2508.21069" target="_blank">Elbers 2026</a>
+
+* |Garcia-Gallego et al. 2026|
+
+.. |Garcia-Gallego et al. 2026| raw:: html
+
+   <a href="https://arxiv.org/html/2510.00107" target="_blank">Garcia-Gallego et al. 2026</a>
+
+* |Giare et al. 2024|
+
+.. |Giare et al. 2024| raw:: html
+
+   <a href="https://arxiv.org/html/2312.06482" target="_blank">Giare et al. 2024</a>
+
+* |Ilic et al. 2025|
+
+.. |Ilic et al. 2025| raw:: html
+
+   <a href="https://arxiv.org/html/2504.13254" target="_blank">Ilic et al. 2025</a>
+
+* |Li et al. 2025|
+
+.. |Li et al. 2025| raw:: html
+
+   <a href="https://arxiv.org/abs/2501.11904" target="_blank">Li et al. 2025</a>
 
 * |Pagano et al. 2020|
 
@@ -69,6 +99,12 @@ Data sources
 .. |Planck 2018| raw:: html
 
    <a href="https://www.aanda.org/component/article?access=doi&doi=10.1051/0004-6361/201833910" target="_blank">Planck 2018</a>
+
+* |Tristram et al. 2024|
+
+.. |Tristram et al. 2024| raw:: html
+
+   <a href="https://doi.org/10.1051/0004-6361/202348015" target="_blank">Tristram et al. 2024</a>
 
 * |WMAP 5yr|
 

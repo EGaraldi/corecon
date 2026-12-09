@@ -1,3 +1,4 @@
 include README.md
 include LICENSE
 recursive-include corecon *.py
+recursive-include corecon/data *.npz

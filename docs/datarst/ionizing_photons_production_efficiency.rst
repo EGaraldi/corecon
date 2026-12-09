@@ -24,7 +24,7 @@ Data
     Hover on data points to visualize their coordinates and the source. Click on a legend entry to hide it, double
     click on a legend entry to hide everything else. 
 
-    Circles indicate measurements. Upward-pointing triangles indicate lower limits and downward-pointing triangles indicate upper limits.
+    Circles indicate measurements. Upward-pointing triangles indicate lower limits and downward-pointing triangles indicate upper limits. A capped vertical bar shows the bounds of a range constraint.
 
 .. raw:: html
     :file: ../plots/plots/ionizing_photons_production_efficiency.html
@@ -42,11 +42,41 @@ Data sources
     
     Cannot find your favorite constraint? Consider :ref:`AddYourConstraint`!
 
+* |Alvarez-Marquez et al. 2024|
+
+.. |Alvarez-Marquez et al. 2024| raw:: html
+
+   <a href="https://arxiv.org/html/2309.06319" target="_blank">Alvarez-Marquez et al. 2024</a>
+
+* |Begley et al. 2025 (EXCELS)|
+
+.. |Begley et al. 2025 (EXCELS)| raw:: html
+
+   <a href="https://arxiv.org/html/2509.26591" target="_blank">Begley et al. 2025 (EXCELS)</a>
+
+* |Begley et al. 2025 (VANDELS and PRIMER+JADES)|
+
+.. |Begley et al. 2025 (VANDELS and PRIMER+JADES)| raw:: html
+
+   <a href="https://arxiv.org/html/2410.10988" target="_blank">Begley et al. 2025 (VANDELS and PRIMER+JADES)</a>
+
 * |Bouwens et al. 2016|
 
 .. |Bouwens et al. 2016| raw:: html
 
    <a href="https://ui.adsabs.harvard.edu/abs/2016ApJ...831..176B/abstract" target="_blank">Bouwens et al. 2016</a>
+
+* |Castellano et al. 2023 (VANDELS massive galaxies)|
+
+.. |Castellano et al. 2023 (VANDELS massive galaxies)| raw:: html
+
+   <a href="https://arxiv.org/html/2305.13364" target="_blank">Castellano et al. 2023 (VANDELS massive galaxies)</a>
+
+* |Chen et al. 2024|
+
+.. |Chen et al. 2024| raw:: html
+
+   <a href="https://arxiv.org/html/2404.10998" target="_blank">Chen et al. 2024</a>
 
 * |Endsley et al. 2022|
 
@@ -60,6 +90,48 @@ Data sources
 
    <a href="https://ui.adsabs.harvard.edu/abs/2018ApJ...859...84H/abstract" target="_blank">Harikane et al. 2018</a>
 
+* |Helton et al. 2026|
+
+.. |Helton et al. 2026| raw:: html
+
+   <a href="https://arxiv.org/html/2512.19695" target="_blank">Helton et al. 2026</a>
+
+* |Jaiswar et al. 2026 (OutThere by Halpha EW [angstrom])|
+
+.. |Jaiswar et al. 2026 (OutThere by Halpha EW [angstrom])| raw:: html
+
+   <a href="https://arxiv.org/html/2608.19687" target="_blank">Jaiswar et al. 2026 (OutThere by Halpha EW [angstrom])</a>
+
+* |Jaiswar et al. 2026 (OutThere by M_UV)|
+
+.. |Jaiswar et al. 2026 (OutThere by M_UV)| raw:: html
+
+   <a href="https://arxiv.org/html/2608.19687" target="_blank">Jaiswar et al. 2026 (OutThere by M_UV)</a>
+
+* |Jaiswar et al. 2026 (OutThere by UV slope)|
+
+.. |Jaiswar et al. 2026 (OutThere by UV slope)| raw:: html
+
+   <a href="https://arxiv.org/html/2608.19687" target="_blank">Jaiswar et al. 2026 (OutThere by UV slope)</a>
+
+* |Jaiswar et al. 2026 (OutThere by [OIII]5007 EW [angstrom])|
+
+.. |Jaiswar et al. 2026 (OutThere by [OIII]5007 EW [angstrom])| raw:: html
+
+   <a href="https://arxiv.org/html/2608.19687" target="_blank">Jaiswar et al. 2026 (OutThere by [OIII]5007 EW [angstrom])</a>
+
+* |Jaiswar et al. 2026 (OutThere by log sSFR [yr^-1])|
+
+.. |Jaiswar et al. 2026 (OutThere by log sSFR [yr^-1])| raw:: html
+
+   <a href="https://arxiv.org/html/2608.19687" target="_blank">Jaiswar et al. 2026 (OutThere by log sSFR [yr^-1])</a>
+
+* |Jaiswar et al. 2026 (OutThere by log stellar mass [Msun])|
+
+.. |Jaiswar et al. 2026 (OutThere by log stellar mass [Msun])| raw:: html
+
+   <a href="https://arxiv.org/html/2608.19687" target="_blank">Jaiswar et al. 2026 (OutThere by log stellar mass [Msun])</a>
+
 * |Jung et al. 2023|
 
 .. |Jung et al. 2023| raw:: html
@@ -72,11 +144,41 @@ Data sources
 
    <a href="https://ui.adsabs.harvard.edu/abs/2019A%26A...627A.164L/abstract" target="_blank">Lam et al. 2019</a>
 
+* |Laseter et al. 2025|
+
+.. |Laseter et al. 2025| raw:: html
+
+   <a href="https://arxiv.org/html/2412.04542" target="_blank">Laseter et al. 2025</a>
+
+* |Llerena et al. 2025|
+
+.. |Llerena et al. 2025| raw:: html
+
+   <a href="https://arxiv.org/html/2412.01358" target="_blank">Llerena et al. 2025</a>
+
 * |Maseda et al. 2020|
 
 .. |Maseda et al. 2020| raw:: html
 
    <a href="https://ui.adsabs.harvard.edu/abs/2020MNRAS.493.5120M/abstract" target="_blank">Maseda et al. 2020</a>
+
+* |Nanayakkara et al. 2020|
+
+.. |Nanayakkara et al. 2020| raw:: html
+
+   <a href="https://arxiv.org/pdf/2001.02693" target="_blank">Nanayakkara et al. 2020</a>
+
+* |Pahl et al. 2025 (JADES and CEERS)|
+
+.. |Pahl et al. 2025 (JADES and CEERS)| raw:: html
+
+   <a href="https://arxiv.org/html/2407.03399" target="_blank">Pahl et al. 2025 (JADES and CEERS)</a>
+
+* |Pahl et al. 2026|
+
+.. |Pahl et al. 2026| raw:: html
+
+   <a href="https://arxiv.org/html/2510.12177" target="_blank">Pahl et al. 2026</a>
 
 * |Prieto-Lyon et al. 2023|
 
@@ -90,11 +192,29 @@ Data sources
 
    <a href="https://ui.adsabs.harvard.edu/abs/2023arXiv230604536S/abstract" target="_blank">Saxena et al. 2023</a>
 
+* |Saxena et al. 2024|
+
+.. |Saxena et al. 2024| raw:: html
+
+   <a href="https://arxiv.org/html/2306.04536" target="_blank">Saxena et al. 2024</a>
+
+* |Shivaei et al. 2018|
+
+.. |Shivaei et al. 2018| raw:: html
+
+   <a href="https://arxiv.org/html/1711.00013" target="_blank">Shivaei et al. 2018</a>
+
 * |Simmonds et al. 2023|
 
 .. |Simmonds et al. 2023| raw:: html
 
    <a href="https://ui.adsabs.harvard.edu/abs/20223MNRAS.tmp.1726S/abstract" target="_blank">Simmonds et al. 2023</a>
+
+* |Simmonds et al. 2024 (JADES Table 2)|
+
+.. |Simmonds et al. 2024 (JADES Table 2)| raw:: html
+
+   <a href="https://arxiv.org/html/2409.01286" target="_blank">Simmonds et al. 2024 (JADES Table 2)</a>
 
 * |bunker et al. 2023 (subm)|
 
