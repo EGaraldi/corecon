@@ -25,7 +25,7 @@ def test_nan_to_values_all_fields():
     k22 = uvlf["Kauffmann et al. 2022"]
     
     k22.nan_to_values("all", 1e-10)
-    assert np.all(k22.err_down == [1.0000000e-10, 3.5139073e-01, 3.4584234e-01, 4.0866387e-01, 5.4104580e-01, 1.0000000e+02]),\
+    assert np.all(k22.err_down == [1.0000000e-10, 3.5139073e-01, 3.4584234e-01, 4.0866387e-01, 5.4104580e-01, 1.0000000e-10]),\
            "Problem detected in DataEntry.nan_to_vals using 'all' as first argument"
     assert np.all(k22.err_up == [1.0000000e-10, 1.9165904e-01, 1.9005692e-01, 2.0676008e-01, 2.3357745e-01, 3.4987856e-01]),\
            "Problem detected in DataEntry.nan_to_vals using 'all' as first argument"
@@ -35,7 +35,7 @@ def test_nan_to_values_one_field():
     k22 = uvlf["Kauffmann et al. 2022"]
     
     k22.nan_to_values("err_down", 1e-10)
-    assert np.all(k22.err_down == [1.0000000e-10, 3.5139073e-01, 3.4584234e-01, 4.0866387e-01, 5.4104580e-01, 1.0000000e+02]),\
+    assert np.all(k22.err_down == [1.0000000e-10, 3.5139073e-01, 3.4584234e-01, 4.0866387e-01, 5.4104580e-01, 1.0000000e-10]),\
            "Problem detected in DataEntry.nan_to_vals using a single field as first argument"
 
 def test_nan_to_values_list_fields():
@@ -43,7 +43,7 @@ def test_nan_to_values_list_fields():
     k22 = uvlf["Kauffmann et al. 2022"]
     
     k22.nan_to_values(["err_down", "err_up"], 1e-10)
-    assert np.all(k22.err_down == [1.0000000e-10, 3.5139073e-01, 3.4584234e-01, 4.0866387e-01, 5.4104580e-01, 1.0000000e+02]),\
+    assert np.all(k22.err_down == [1.0000000e-10, 3.5139073e-01, 3.4584234e-01, 4.0866387e-01, 5.4104580e-01, 1.0000000e-10]),\
            "Problem detected in DataEntry.nan_to_vals using a list of fields as first argument"
     assert np.all(k22.err_up == [1.0000000e-10, 1.9165904e-01, 1.9005692e-01, 2.0676008e-01, 2.3357745e-01, 3.4987856e-01]),\
            "Problem detected in DataEntry.nan_to_vals using a list of fields as first argument"

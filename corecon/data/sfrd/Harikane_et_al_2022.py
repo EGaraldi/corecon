@@ -24,9 +24,9 @@ values                 = [-2.65, -3.31, -3.63]
 
 err_up                 = [0.16, 0.30, 0.31]
 
-err_down               = [0.14, 0.28, 100]
+err_down               = [0.14, 0.28, None]
 
-upper_lim              = False
+upper_lim              = [False, False, True]
 
 lower_lim              = False
 

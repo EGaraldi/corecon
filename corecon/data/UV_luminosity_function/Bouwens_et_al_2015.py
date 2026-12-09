@@ -8,8 +8,8 @@ description            = \
 """
 Based on a combination of the CANDELS, HUDF09, HUDF12, ERS, and BoRG/HIPPIES dataset, containing a total of
 5859, 3001, 857, 481, 217, and 6 galaxy candidates at z = 4, 5, 6, 7, 8, 10.
-Note: in some cases, values are comaptible with zero. When reporting the lower error on their log, inf is
-replaced by 100. For this dataset M_UV = M_1600
+Values compatible with zero are flagged as upper limits with no lower error.
+For this dataset M_UV = M_1600
 """
 
 data_structure         = "points" #grid or points
@@ -59,29 +59,25 @@ err_up                 = [0.36797679, 0.20411998, 0.06879485, 0.04209535, 0.0385
                           0.1563472 , 0.11866126, 0.15351457, 0.12082217, 0.13974124,
                                 None, 0.30103   , 0.17609126,       None, 0.2155998 ]
 
-err_down               = [     100.0, 0.39794001, 0.08178182, 0.04661784, 0.04235458,
+err_down               = [      None, 0.39794001, 0.08178182, 0.04661784, 0.04235458,
                           0.02994493, 0.03373972, 0.03879528, 0.03778856, 0.07156834,
-                          0.10393312, 0.06671127, 0.16329439,      100.0, 0.30103   ,
+                          0.10393312, 0.06671127, 0.16329439,       None, 0.30103   ,
                           0.11650557, 0.06480212, 0.04303463, 0.03060615, 0.02924030,
                           0.03185802, 0.03716413, 0.05604879, 0.09944235, 0.15085256,
-                               100.0, 0.22184875, 0.11149201, 0.06653572, 0.05954578,
+                                None, 0.22184875, 0.11149201, 0.06653572, 0.05954578,
                           0.05498031, 0.0505865 , 0.08009651, 0.10050059, 0.15984238,
-                                None, 100.0, 0.1383027 , 0.1627273 , 0.08416018, 0.0955068 ,
+                                None, None, 0.1383027 , 0.1627273 , 0.08416018, 0.0955068 ,
                           0.07206798, 0.09428443, 0.14169899, 0.12493874, 0.18434413,
                                 None,       None, 0.39794001, 0.21085337, 0.12995954,
                           0.24667233, 0.16380214, 0.23958883, 0.16797337, 0.20730164,
-                                None,      100.0, 0.30103   ,       None, 0.44715803]
+                                None,       None, 0.30103   ,       None, 0.44715803]
 
-err_up2                = None
-
-err_down2              = None
-
-upper_lim              = [False, False, False, False, False, False, False, False, False,
-                          False, False, False, False, False, False, False, False, False,
-                          False, False, False, False, False, False, False, False, False,
-                          False, False, False, False, False, False, False, False, True, False,
+upper_lim              = [ True, False, False, False, False, False, False, False, False,
+                          False, False, False, False,  True, False, False, False, False,
+                          False, False, False, False, False, False, False,  True, False,
+                          False, False, False, False, False, False, False, False, True,  True,
                           False, False, False, False, False, False, False, False, False,
                            True,  True, False, False, False, False, False, False, False,
-                          False,  True, False, False,  True, False]
+                          False,  True,  True, False,  True, False]
 
 lower_lim              = False

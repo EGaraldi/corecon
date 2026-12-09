@@ -24,12 +24,12 @@ values                 = [-6.45593196, -5.86327943, -5.69036983, -6.08618615, -5
 
 err_up                 = [None, 0.19165904, 0.19005692, 0.20676008, 0.23357745, 0.34987856]
 
-err_down               = [None, 0.35139073, 0.34584234, 0.40866387, 0.5410458, 100]
+err_down               = [None, 0.35139073, 0.34584234, 0.40866387, 0.5410458, None]
 
 err_left               = [0.25, 0.25, 0.25, 0.5, 0.25, 0.5]
 
 err_right              = [0.25, 0.25, 0.25, 0.5, 0.25, 0.5]
 
-upper_lim              = [True, False, False, False, False, False]
+upper_lim              = [True, False, False, False, False, True]
 
 lower_lim              = False
