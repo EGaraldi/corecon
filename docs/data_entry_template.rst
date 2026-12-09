@@ -122,16 +122,7 @@ dimension using a list of grid points, i.e. ``shape(axes) = (ndim, ?)`` where th
 length. For scalar constraints, the values and error arrays have shape
 ``(len(axes[0]), len(axes[1]), len(axes[2]), ...)``.
 
-The ``range`` layout uses the same ``axes`` layout as ``points`` and requires one
-``[lower, upper]`` pair per point. For example, use ``axes = [7, 8]`` with
-``values = [[0.2, 0.4], [0.5, 0.7]]``. For a zero-dimensional entry, use
-``axes = []`` with a single pair, such as ``values = [[0.2, 0.4]]``.
-
-Both bounds must be finite, and the lower bound can equal the upper bound.
-Omit the coordinates and bounds for any point with missing data. CoReCon exposes
-range values as an array of shape ``(Npts, 2)`` with ``data_structure == "range"``
-on the loaded entry. Plots show each pair as a vertical interval.
-
-Omit ``err_up`` and ``err_down``. Other fields follow their usual format, with
-one value per point for limit flags, confidence levels, and scalar metadata.
-Horizontal errors such as ``err_left`` and ``err_right`` keep their usual layout.
+The ``range`` layout is suitable to indicate ranges where there is no central or best-fit point. Provide a list of
+``[lower, upper]`` pairs, one for each point. For example, for ``axes = [7, 8]`` you could provide
+``values = [[0.2, 0.4], [0.5, 0.7]]``. ``lower`` and ``upper`` must be finite, and the lower bound can not equal the upper bound.
+Omit ``err_up`` and ``err_down``. Other fields follow their usual format.
