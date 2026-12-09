@@ -24,7 +24,7 @@ Data
     Hover on data points to visualize their coordinates and the source. Click on a legend entry to hide it, double
     click on a legend entry to hide everything else. 
 
-    Circles indicate measurements. Upward-pointing triangles indicate lower limits and downward-pointing triangles indicate upper limits.
+    Circles indicate measurements. Upward-pointing triangles indicate lower limits and downward-pointing triangles indicate upper limits. A capped vertical bar shows the bounds of a range constraint.
 
 .. raw:: html
     :file: ../plots/plots/effective_optical_depth_HeII_Lya.html

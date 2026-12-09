@@ -24,7 +24,7 @@ Data
     Hover on data points to visualize their coordinates and the source. Click on a legend entry to hide it, double
     click on a legend entry to hide everything else. 
 
-    Circles indicate measurements. Upward-pointing triangles indicate lower limits and downward-pointing triangles indicate upper limits.
+    Circles indicate measurements. Upward-pointing triangles indicate lower limits and downward-pointing triangles indicate upper limits. A capped vertical bar shows the bounds of a range constraint.
 
 .. raw:: html
     :file: ../plots/plots/IGM_temperature_mean_density.html
@@ -102,11 +102,29 @@ Data sources
 
    <a href="https://iopscience.iop.org/article/10.3847/1538-4357/aada86" target="_blank">Hiss et al. 2018</a>
 
+* |Hu et al. 2024|
+
+.. |Hu et al. 2024| raw:: html
+
+   <a href="https://arxiv.org/html/2311.17895" target="_blank">Hu et al. 2024</a>
+
+* |Hu et al. 2026|
+
+.. |Hu et al. 2026| raw:: html
+
+   <a href="https://arxiv.org/html/2606.05006" target="_blank">Hu et al. 2026</a>
+
 * |Lidz et al. 2010|
 
 .. |Lidz et al. 2010| raw:: html
 
    <a href="https://iopscience.iop.org/article/10.1088/0004-637X/718/1/199" target="_blank">Lidz et al. 2010</a>
+
+* |Ondro & Galis 2023|
+
+.. |Ondro & Galis 2023| raw:: html
+
+   <a href="https://doi.org/10.1017/pasa.2023.22" target="_blank">Ondro & Galis 2023</a>
 
 * |Rorai et al. 2018|
 
@@ -131,4 +149,16 @@ Data sources
 .. |Walther et al. 2019| raw:: html
 
    <a href="https://iopscience.iop.org/article/10.3847/1538-4357/aafad1" target="_blank">Walther et al. 2019</a>
+
+* |Yang et al. 2023 (10th percentile)|
+
+.. |Yang et al. 2023 (10th percentile)| raw:: html
+
+   <a href="https://arxiv.org/html/2302.04628" target="_blank">Yang et al. 2023 (10th percentile)</a>
+
+* |Yang et al. 2023 (parametric)|
+
+.. |Yang et al. 2023 (parametric)| raw:: html
+
+   <a href="https://arxiv.org/html/2302.04628" target="_blank">Yang et al. 2023 (parametric)</a>
 
