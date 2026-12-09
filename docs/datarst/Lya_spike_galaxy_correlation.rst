@@ -64,7 +64,7 @@ Data sources
 
 .. |Kashino et al. 2023| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2023ApJ...950...66K/abstract" target="_blank">Kashino et al. 2023</a>
+   <a href="https://doi.org/10.3847/1538-4357/acc588" target="_blank">Kashino et al. 2023</a>
 
 * |Kashino et al. 2026|
 
