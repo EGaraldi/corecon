@@ -37,10 +37,6 @@ for name in crc.get_fields():
     if len(__fields_info__[name]["required_fields"]) > 0:
         output_string = output_string[:-2] + "\n\n" #remove last ", "
 
-    range_note = ""
-    if any(getattr(entry, "data_structure", None) == "range" for entry in fdict.values()):
-        range_note = "\n    A capped vertical bar shows the bounds of a range constraint."
-
     output_string += f'''
     
 Data
@@ -50,7 +46,7 @@ Data
     Hover on data points to visualize their coordinates and the source. Click on a legend entry to hide it, double
     click on a legend entry to hide everything else. 
 
-    Circles indicate measurements. Upward-pointing triangles indicate lower limits and downward-pointing triangles indicate upper limits.{range_note}
+    Circles indicate measurements. Upward-pointing triangles indicate lower limits and downward-pointing triangles indicate upper limits. A capped vertical bar shows the bounds of a range constraint.
 
 .. raw:: html
     :file: ../plots/plots/{name}.html
