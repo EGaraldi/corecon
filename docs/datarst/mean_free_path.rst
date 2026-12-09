@@ -96,12 +96,6 @@ Data sources
 
    <a href="https://iopscience.iop.org/article/10.1088/0004-637X/705/2/L113" target="_blank">Prochaska et al. 2009</a>
 
-* |Qin et al. 2025|
-
-.. |Qin et al. 2025| raw:: html
-
-   <a href="https://www.cambridge.org/core/journals/publications-of-the-astronomical-society-of-australia/article/percentlevel-timing-of-reionisation-selfconsistent-implicitlikelihood-inference-from-xqr30-ly-forest-data/DA9599F9EE05E8E1B48DAADFC95BC603" target="_blank">Qin et al. 2025</a>
-
 * |Romano et al. 2019|
 
 .. |Romano et al. 2019| raw:: html

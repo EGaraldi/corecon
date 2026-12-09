@@ -120,12 +120,6 @@ Data sources
 
    <a href="https://ui.adsabs.harvard.edu/abs/2014ApJ...789L..32K/abstract" target="_blank">Kollmeier et al. 2014</a>
 
-* |Qin et al. 2025|
-
-.. |Qin et al. 2025| raw:: html
-
-   <a href="https://www.cambridge.org/core/journals/publications-of-the-astronomical-society-of-australia/article/percentlevel-timing-of-reionisation-selfconsistent-implicitlikelihood-inference-from-xqr30-ly-forest-data/DA9599F9EE05E8E1B48DAADFC95BC603" target="_blank">Qin et al. 2025</a>
-
 * |Viel et al. 2017|
 
 .. |Viel et al. 2017| raw:: html

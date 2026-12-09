@@ -88,12 +88,6 @@ Data sources
 
    <a href="https://www.aanda.org/component/article?access=doi&doi=10.1051/0004-6361/201833910" target="_blank">Planck 2018</a>
 
-* |Qin et al. 2025|
-
-.. |Qin et al. 2025| raw:: html
-
-   <a href="https://arxiv.org/html/2412.00799" target="_blank">Qin et al. 2025</a>
-
 * |Sims et al. 2025|
 
 .. |Sims et al. 2025| raw:: html

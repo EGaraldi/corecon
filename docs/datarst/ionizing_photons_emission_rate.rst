@@ -90,12 +90,6 @@ Data sources
 
    <a href="https://arxiv.org/html/2305.11225" target="_blank">Matsuoka et al. 2023 (quasars only)</a>
 
-* |Qin et al. 2025 (XQR-30+ emissivity)|
-
-.. |Qin et al. 2025 (XQR-30+ emissivity)| raw:: html
-
-   <a href="https://www.cambridge.org/core/journals/publications-of-the-astronomical-society-of-australia/article/percentlevel-timing-of-reionisation-selfconsistent-implicitlikelihood-inference-from-xqr30-ly-forest-data/DA9599F9EE05E8E1B48DAADFC95BC603" target="_blank">Qin et al. 2025 (XQR-30+ emissivity)</a>
-
 * |Schindler et al. 2023 (quasars only)|
 
 .. |Schindler et al. 2023 (quasars only)| raw:: html
