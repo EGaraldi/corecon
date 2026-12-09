@@ -52,6 +52,12 @@ Data sources
 
    <a href="https://arxiv.org/html/2510.00107" target="_blank">Garcia-Gallego et al. 2026</a>
 
+* |Genesini et al. 2026|
+
+.. |Genesini et al. 2026| raw:: html
+
+   <a href="https://arxiv.org/html/2603.22454v1" target="_blank">Genesini et al. 2026</a>
+
 * |Giare et al. 2024|
 
 .. |Giare et al. 2024| raw:: html
