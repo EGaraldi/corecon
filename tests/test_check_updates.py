@@ -62,13 +62,12 @@ def test_skip_update_loads_local_data_even_with_cached_archive(tmp_path, monkeyp
     assert snapshot.is_file()
 
 
-def test_legacy_cache_does_not_hide_bundled_ranges(tmp_path, monkeypatch):
+def test_load_cached_data_ignores_legacy_archive(tmp_path, monkeypatch):
     updates = corecon._check_data_updates.__module__
     monkeypatch.setattr(f"{updates}.__file__", str(tmp_path / "check_updates.py"))
     (tmp_path / "updated_data.zip").touch()
 
-    catalog = corecon._load_cached_data(corecon._load_catalog)
-    assert catalog["HII_fraction"]["Jones et al. 2024"].values.tolist() == [[0.30, 0.80]]
+    assert corecon._load_cached_data(lambda archive=None: archive) is None
 
 
 def test_range_archive_matches_bundled_datasets():

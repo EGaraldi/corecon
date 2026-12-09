@@ -25,7 +25,6 @@ Data
     click on a legend entry to hide everything else. 
 
     Circles indicate measurements. Upward-pointing triangles indicate lower limits and downward-pointing triangles indicate upper limits.
-    A capped vertical bar shows the bounds of a range constraint.
 
 .. raw:: html
     :file: ../plots/plots/HII_fraction.html
@@ -150,12 +149,6 @@ Data sources
 .. |Jensen et al. 2013| raw:: html
 
    <a href="https://academic.oup.com/mnras/article/428/2/1366/1004492" target="_blank">Jensen et al. 2013</a>
-
-* |Jones et al. 2024|
-
-.. |Jones et al. 2024| raw:: html
-
-   <a href="https://arxiv.org/html/2306.02471" target="_blank">Jones et al. 2024</a>
 
 * |Jung et al. 2020|
 
