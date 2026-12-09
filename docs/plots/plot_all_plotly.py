@@ -220,6 +220,8 @@ def plot_1d(param, xlab=None, ylab=None, xlog=False, ylog=False, x_descriptor="r
     else:
         f.update_yaxes(title=entries.field_symbol)
 
+    if len(f.data) == 1:
+        f.update_layout(showlegend=True)
     f.write_html(f"plots/{param}.html", include_plotlyjs=PLOTLY_SCRIPT)
 
 
