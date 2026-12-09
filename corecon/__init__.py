@@ -1,5 +1,5 @@
 """
-.. moduleauthor:: Enrico Garaldi <egaraldi@mpa-garching.mpg.de>
+.. moduleauthor:: Enrico Garaldi <egaraldi@ipmu.jp>
 """
 
 __author__ = "Enrico Garaldi"
