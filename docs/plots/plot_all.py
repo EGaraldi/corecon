@@ -7,6 +7,16 @@ import numpy as np
 
 markers = ['o', '^', 's', 'v', '*']
 
+
+def plot_range(ax, entry, x, color, label):
+    lower, upper = entry.values.T
+    midpoint = lower / 2 + upper / 2
+    ax.errorbar(x, midpoint, yerr=(midpoint - lower, upper - midpoint),
+                fmt='none', ecolor=color, capsize=3, label=label)
+    for bounds, flags, marker in ((lower, entry.lower_lim, '^'), (upper, entry.upper_lim, 'v')):
+        ax.plot(x[flags], bounds[flags], marker, color=color)
+
+
 def plot_0d(param, xlab=None, ylab=None, xlog=False, ylog=False, legend_on_side=False, legend_ncol=1):
     
     print("plotting ", param)
@@ -23,25 +33,35 @@ def plot_0d(param, xlab=None, ylab=None, xlog=False, ylog=False, legend_on_side=
         #if k=="description": continue
 
         print("  ", k)
+        entry = entries[k]
+        if getattr(entry, "data_structure", None) == "range":
+            if len(entry.values):
+                x = ik + 0.1 * np.arange(len(entry.values))
+                plot_range(ax, entry, x, f'C{lcounter % 10}', k)
+                ymin = min(ymin, entry.values.min())
+                ymax = max(ymax, entry.values.max())
+                lcounter += 1
+            continue
             
         #entries[k].values  [entries[k].values  ==None] = np.nan
         #entries[k].err_up  [entries[k].err_up  ==None] = 0.0
         #entries[k].err_down[entries[k].err_down==None] = 0.0
 
+        style = f'C{lcounter % 10}{markers[(lcounter // 10) % len(markers)]}'
         pts = (~entries[k].upper_lim) & (~entries[k].lower_lim)
-        ax.errorbar( ik+0.1*np.arange(len(entries[k].values[pts])), entries[k].values[pts], yerr=[ entries[k].err_down[pts], entries[k].err_up[pts] ], fmt='C%i%s'%(lcounter%10, markers[lcounter//10]), label=k)
+        ax.errorbar( ik+0.1*np.arange(len(entries[k].values[pts])), entries[k].values[pts], yerr=[ entries[k].err_down[pts], entries[k].err_up[pts] ], fmt=style, label=k)
         if any(pts):
             ymin = min(ymin, entries[k].values[pts].min())
             ymax = max(ymax, entries[k].values[pts].max())
         
         ul = (entries[k].upper_lim)
-        ax.errorbar( ik+0.1*np.arange(len(entries[k].values[ul])), entries[k].values[ul], yerr=[ 0.1*np.ones_like(entries[k].values[ul]), 0.1*np.ones_like(entries[k].values[ul]) ], fmt='C%i%s'%(lcounter%10, markers[lcounter//10]), label=k, uplims=True)
+        ax.errorbar( ik+0.1*np.arange(len(entries[k].values[ul])), entries[k].values[ul], yerr=[ 0.1*np.ones_like(entries[k].values[ul]), 0.1*np.ones_like(entries[k].values[ul]) ], fmt=style, label=k, uplims=True)
         if any(ul):
             ymin = min(ymin, entries[k].values[ul].min())
             ymax = max(ymax, entries[k].values[ul].max())
         
         ll = (entries[k].lower_lim)
-        ax.errorbar( ik+0.1*np.arange(len(entries[k].values[ll])), entries[k].values[ll], yerr=[ 0.1*np.ones_like(entries[k].values[ll]), 0.1*np.ones_like(entries[k].values[ll])  ], fmt='C%i%s'%(lcounter%10, markers[lcounter//10]), label=k, lolims=True)
+        ax.errorbar( ik+0.1*np.arange(len(entries[k].values[ll])), entries[k].values[ll], yerr=[ 0.1*np.ones_like(entries[k].values[ll]), 0.1*np.ones_like(entries[k].values[ll])  ], fmt=style, label=k, lolims=True)
         if any(ll):
             ymin = min(ymin, entries[k].values[ll].min())
             ymax = max(ymax, entries[k].values[ll].max())
@@ -64,7 +84,8 @@ def plot_0d(param, xlab=None, ylab=None, xlog=False, ylog=False, legend_on_side=
    
     factor_low  = 0.9 if ymin>=0 else 1.1
     factor_high = 1.1 if ymax>=0 else 0.9
-    ax.set_ylim([factor_low*ymin, factor_high*ymax])
+    if ymin <= ymax:
+        ax.set_ylim([factor_low*ymin, factor_high*ymax])
     
     ax.tick_params(axis='both', labelsize=13)
 
@@ -101,28 +122,38 @@ def plot_1d(param, xlab=None, ylab=None, xlog=False, ylog=False, legend_on_side=
         #entries[k].err_up  [entries[k].err_up  ==None] = 0.0
         #entries[k].err_down[entries[k].err_down==None] = 0.0
 
-        entries[k].axes = np.expand_dims(entries[k].axes, axis=entries[k].ndim)
+        if entries[k].ndim == 1:
+            entries[k].axes = np.expand_dims(entries[k].axes, axis=1)
         
         w = entries[k].dimensions_descriptors == x_descriptor
         if not any(w):
             print("ERROR: missing %s dimension for entry %s in %s. I won't plot this."%(x_descriptor, k, param))
             return
         zdim = np.where(w)[0][0]
+        entry = entries[k]
+        if getattr(entry, "data_structure", None) == "range":
+            if len(entry.values):
+                plot_range(ax, entry, entry.axes[:, zdim], f'C{lcounter % 10}', k)
+                ymin = min(ymin, entry.values.min())
+                ymax = max(ymax, entry.values.max())
+                lcounter += 1
+            continue
     
+        style = f'C{lcounter % 10}{markers[(lcounter // 10) % len(markers)]}'
         pts = (~entries[k].upper_lim) & (~entries[k].lower_lim)
-        ax.errorbar( entries[k].axes[pts, zdim], entries[k].values[pts], yerr=[ entries[k].err_down[pts], entries[k].err_up[pts] ], fmt='C%i%s'%(lcounter%10, markers[lcounter//10]), label=k)
+        ax.errorbar( entries[k].axes[pts, zdim], entries[k].values[pts], yerr=[ entries[k].err_down[pts], entries[k].err_up[pts] ], fmt=style, label=k)
         if any(pts):
             ymin = min(ymin, entries[k].values[pts].min())
             ymax = max(ymax, entries[k].values[pts].max())
         
         ul = (entries[k].upper_lim)
-        ax.errorbar( entries[k].axes[ul, zdim], entries[k].values[ul], yerr=[ 0.1*np.ones_like(entries[k].values[ul]), 0.1*np.ones_like(entries[k].values[ul]) ], fmt='C%i%s'%(lcounter%10, markers[lcounter//10]), label=k, uplims=True)
+        ax.errorbar( entries[k].axes[ul, zdim], entries[k].values[ul], yerr=[ 0.1*np.ones_like(entries[k].values[ul]), 0.1*np.ones_like(entries[k].values[ul]) ], fmt=style, label=k, uplims=True)
         if any(ul):
             ymin = min(ymin, entries[k].values[ul].min())
             ymax = max(ymax, entries[k].values[ul].max())
         
         ll = (entries[k].lower_lim)
-        ax.errorbar( entries[k].axes[ll, zdim], entries[k].values[ll], yerr=[ 0.1*np.ones_like(entries[k].values[ll]), 0.1*np.ones_like(entries[k].values[ll])  ], fmt='C%i%s'%(lcounter%10, markers[lcounter//10]), label=k, lolims=True)
+        ax.errorbar( entries[k].axes[ll, zdim], entries[k].values[ll], yerr=[ 0.1*np.ones_like(entries[k].values[ll]), 0.1*np.ones_like(entries[k].values[ll])  ], fmt=style, label=k, lolims=True)
         if any(ll):
             ymin = min(ymin, entries[k].values[ll].min())
             ymax = max(ymax, entries[k].values[ll].max())
@@ -147,7 +178,8 @@ def plot_1d(param, xlab=None, ylab=None, xlog=False, ylog=False, legend_on_side=
    
     factor_low  = 0.9 if ymin>=0 else 1.1
     factor_high = 1.1 if ymax>=0 else 0.9
-    ax.set_ylim([factor_low*ymin, factor_high*ymax])
+    if ymin <= ymax:
+        ax.set_ylim([factor_low*ymin, factor_high*ymax])
     
     ax.tick_params(axis='both', labelsize=13)
 
@@ -193,21 +225,30 @@ def plot_2d(param, xlab=None, ylab=None, xlog=False, ylog=False, legend_on_side=
         
         #dimension to plot on x axis
         pdim = 0 if zdim > 0 else 1
+        entry = entries[k]
+        if getattr(entry, "data_structure", None) == "range":
+            if len(entry.values):
+                plot_range(ax, entry, entry.axes[:, pdim], f'C{lcounter % 10}', k)
+                ymin = min(ymin, entry.values.min())
+                ymax = max(ymax, entry.values.max())
+                lcounter += 1
+            continue
         
+        style = f'C{lcounter % 10}{markers[(lcounter // 10) % len(markers)]}'
         pts = (~entries[k].upper_lim) & (~entries[k].lower_lim)
-        ax.errorbar( entries[k].axes[pts, pdim], entries[k].values[pts], yerr=[ entries[k].err_down[pts], entries[k].err_up[pts] ], fmt='C%i%s'%(lcounter%10, markers[lcounter//10]), label=k)
+        ax.errorbar( entries[k].axes[pts, pdim], entries[k].values[pts], yerr=[ entries[k].err_down[pts], entries[k].err_up[pts] ], fmt=style, label=k)
         if any(pts):
             ymin = min(ymin, entries[k].values[pts].min())
             ymax = max(ymax, entries[k].values[pts].max())
         
         ul = (entries[k].upper_lim)
-        ax.errorbar( entries[k].axes[ul, pdim], entries[k].values[ul], yerr=[ 0.1*np.ones_like(entries[k].values[ul]), 0.1*np.ones_like(entries[k].values[ul]) ], fmt='C%i%s'%(lcounter%10, markers[lcounter//10]), label=k, uplims=True)
+        ax.errorbar( entries[k].axes[ul, pdim], entries[k].values[ul], yerr=[ 0.1*np.ones_like(entries[k].values[ul]), 0.1*np.ones_like(entries[k].values[ul]) ], fmt=style, label=k, uplims=True)
         if any(ul):
             ymin = min(ymin, entries[k].values[ul].min())
             ymax = max(ymax, entries[k].values[ul].max())
         
         ll = (entries[k].lower_lim)
-        ax.errorbar( entries[k].axes[ll, pdim], entries[k].values[ll], yerr=[ 0.1*np.ones_like(entries[k].values[ll]), 0.1*np.ones_like(entries[k].values[ll])  ], fmt='C%i%s'%(lcounter%10, markers[lcounter//10]), label=k, lolims=True)
+        ax.errorbar( entries[k].axes[ll, pdim], entries[k].values[ll], yerr=[ 0.1*np.ones_like(entries[k].values[ll]), 0.1*np.ones_like(entries[k].values[ll])  ], fmt=style, label=k, lolims=True)
         if any(ll):
             ymin = min(ymin, entries[k].values[ll].min())
             ymax = max(ymax, entries[k].values[ll].max())
@@ -230,7 +271,8 @@ def plot_2d(param, xlab=None, ylab=None, xlog=False, ylog=False, legend_on_side=
    
     factor_low  = 0.9 if ymin>=0 else 1.1
     factor_high = 1.1 if ymax>=0 else 0.9
-    ax.set_ylim([factor_low*ymin, factor_high*ymax])
+    if ymin <= ymax:
+        ax.set_ylim([factor_low*ymin, factor_high*ymax])
     
     ax.tick_params(axis='both', labelsize=13)
 

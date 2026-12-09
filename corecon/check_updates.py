@@ -5,9 +5,13 @@ from time import time
 from urllib.request import urlretrieve
 
 
+_CATALOG_ARCHIVE = "data-v2.zip"
+_CATALOG_CACHE = "updated_data-v2.zip"
+
+
 def _check_data_updates(load_catalog, force=False, silent=False):
     basepath = Path(__file__).parent
-    snapshot = basepath / "updated_data.zip"
+    snapshot = basepath / _CATALOG_CACHE
     if (basepath / "skip_update").is_file():
         return None
 
@@ -17,11 +21,11 @@ def _check_data_updates(load_catalog, force=False, silent=False):
 
         if not silent:
             print("Updating available data...")
-        url = "https://raw.githubusercontent.com/EGaraldi/corecon/master/corecon/data/data.zip"
+        url = f"https://raw.githubusercontent.com/EGaraldi/corecon/master/corecon/data/{_CATALOG_ARCHIVE}"
 
         # Stage the replacement beside its destination so activation is atomic.
         with TemporaryDirectory(dir=basepath) as staging:
-            archive = Path(staging) / "data.zip"
+            archive = Path(staging) / _CATALOG_ARCHIVE
             urlretrieve(url, archive)
             catalog = load_catalog(archive)
             os.replace(archive, snapshot)
@@ -33,8 +37,8 @@ def _check_data_updates(load_catalog, force=False, silent=False):
 
 
 def _load_cached_data(load_catalog):
-    snapshot = Path(__file__).with_name("updated_data.zip")
-    if snapshot.is_file():
+    snapshot = Path(__file__).with_name(_CATALOG_CACHE)
+    if snapshot.is_file() and not snapshot.with_name("skip_update").is_file():
         try:
             return load_catalog(snapshot)
         except Exception as exc:

@@ -16,6 +16,16 @@ Tutorial
 """"""""
 For an introduction on how to use CoReCon, check :ref:`Tutorial`.
 
+Catalog updates
+"""""""""""""""
+
+CoReCon releases with range support download the catalog from ``data-v2.zip``.
+Earlier releases use the last scalar catalog at ``data.zip``.
+
+To use datasets from the local installation, create an empty file named
+``skip_update`` next to CoReCon's ``__init__.py`` and restart Python. CoReCon
+then reads the local ``data`` directory. Remove the file to resume automatic
+updates.
 
 Known issues
 """"""""""""
@@ -27,12 +37,9 @@ constraints when imported. For some users this results in the import statement h
 
 .. _reported: https://github.com/orgs/community/discussions/42655
 
-In order to circumvent this, create an empty file named exactly ``skip_update`` in the filder where CoReCon is installed (i.e. where its ``__init__.py`` file is located). 
-This will prevent CoReCon from trying to update the constraint at startup. Therefore, to update the available constraints you will have to manually download the `data directory`_ 
-from the GitHub repository and replace the local data directory. 
+Use the ``skip_update`` file described above to avoid the network check. You can
+refresh the local catalog by downloading the `data directory`_ from the GitHub
+repository and replacing your local copy.
 
 .. _data directory: https://github.com/EGaraldi/corecon/tree/master/corecon/data
-
-To restart automatic updates, simply remove the ``skip_update`` file. 
-
 

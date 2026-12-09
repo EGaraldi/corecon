@@ -32,12 +32,13 @@ def _LoadDataIntoDictionaryPy(filepath, dictionary, parent_field):
     url = variables.pop("url")
     description = variables.pop("description")
     data_structure = variables.pop("data_structure")
+    is_range = data_structure == "range"
     extracted = variables.pop("extracted")
     ndim = int(variables.pop("ndim"))
     dimensions_descriptors = np.asarray(variables.pop("dimensions_descriptors"))
     check_shape("dimensions_descriptors", dimensions_descriptors, (ndim,))
-    if data_structure not in ("grid", "points"):
-        raise ValueError(f"{filepath}: data_structure must be 'grid' or 'points', got {data_structure!r}")
+    if data_structure not in ("grid", "points", "range"):
+        raise ValueError(f"{filepath}: data_structure must be 'grid', 'points', or 'range', got {data_structure!r}")
 
     raw_axes = variables.pop("axes")
     is_grid = ndim > 1 and data_structure == "grid"
@@ -59,10 +60,10 @@ def _LoadDataIntoDictionaryPy(filepath, dictionary, parent_field):
             point_shape = (1,)
         elif ndim == 1:
             if axes.ndim == 2:
-                if data_structure == "points" and axes.shape[1] == 1:
-                    axes = axes[:, 0]
-                elif data_structure == "grid" and axes.shape[0] == 1:
+                if data_structure == "grid" and axes.shape[0] == 1:
                     axes = axes[0]
+                elif data_structure != "grid" and axes.shape[1] == 1:
+                    axes = axes[:, 0]
             if axes.ndim != 1:
                 raise ValueError(f"{filepath}: axes has shape {axes.shape}, expected a 1D axis")
             point_shape = axes.shape
@@ -71,11 +72,12 @@ def _LoadDataIntoDictionaryPy(filepath, dictionary, parent_field):
                 raise ValueError(f"{filepath}: axes has shape {axes.shape}, expected (Npts, {ndim})")
             point_shape = axes.shape[:1]
 
-    def read_array(name, data, dtype, expand=False, preserve_rows=False):
+    def read_array(name, data, dtype, expand=False, preserve_rows=False, trailing_shape=()):
+        shape = point_shape + trailing_shape
         try:
             array = np.asarray(data, dtype=dtype)
         except (TypeError, ValueError) as exc:
-            raise ValueError(f"{filepath}: {name} must have shape {point_shape}: {exc}") from exc
+            raise ValueError(f"{filepath}: {name} must have shape {shape}: {exc}") from exc
         if expand and array.size == 1:
             array = np.full(point_shape, array.item(), dtype=array.dtype)
         if preserve_rows and array.ndim > 1:
@@ -84,18 +86,23 @@ def _LoadDataIntoDictionaryPy(filepath, dictionary, parent_field):
                     f"{filepath}: {name} has shape {array.shape}, expected {point_shape[0]} rows"
                 )
             return array
-        check_shape(name, array, point_shape)
+        check_shape(name, array, shape)
+        if trailing_shape:
+            return array.reshape(-1, *trailing_shape)
         return array.ravel()
 
-    values = read_array("values", variables.pop("values"), float)
+    values = read_array(
+        "values", variables.pop("values"), float, trailing_shape=(2,) if is_range else ()
+    )
     arrays = {}
-    for name, dtype in (
-        ("err_up", float),
-        ("err_down", float),
-        ("upper_lim", bool),
-        ("lower_lim", bool),
-    ):
-        arrays[name] = read_array(name, variables.pop(name), dtype, expand=True)
+    for name in ("err_up", "err_down"):
+        if is_range:
+            if name in variables:
+                raise ValueError(f"{filepath}: {name} is not allowed for range constraints")
+        else:
+            arrays[name] = read_array(name, variables.pop(name), float, expand=True)
+    for name in ("upper_lim", "lower_lim"):
+        arrays[name] = read_array(name, variables.pop(name), bool, expand=True)
     confidence = variables.pop("limit_confidence_level", np.nan)
     arrays["limit_confidence_level"] = read_array(
         "limit_confidence_level", confidence, float, expand=True
@@ -112,24 +119,28 @@ def _LoadDataIntoDictionaryPy(filepath, dictionary, parent_field):
         extra_data[name] = array
 
     if is_grid:
-        axes = np.empty((values.size, ndim), dtype=object)
+        axes = np.empty((len(values), ndim), dtype=object)
         for index, point in enumerate(itertools.product(*grid_axes)):
             axes[index] = point
 
-    valid = ~np.isnan(values)
-    dictionary[dictionary_tag] = DataEntry(
-        reference=reference,
-        parent_field=parent_field,
-        description=description,
-        url=url,
-        ndim=ndim,
-        dimensions_descriptors=dimensions_descriptors,
-        extracted=extracted,
-        axes=axes[valid] if ndim > 0 else axes,
-        values=values[valid],
-        extra_data={name: array[valid] for name, array in extra_data.items()},
-        **{name: array[valid] for name, array in arrays.items()},
-    )
+    valid = slice(None) if is_range else ~np.isnan(values)
+    try:
+        dictionary[dictionary_tag] = DataEntry(
+            reference=reference,
+            parent_field=parent_field,
+            description=description,
+            url=url,
+            ndim=ndim,
+            dimensions_descriptors=dimensions_descriptors,
+            extracted=extracted,
+            axes=axes[valid] if ndim > 0 else axes,
+            values=values[valid],
+            data_structure=data_structure if is_range else None,
+            extra_data={name: array[valid] for name, array in extra_data.items()},
+            **{name: array[valid] for name, array in arrays.items()},
+        )
+    except ValueError as exc:
+        raise ValueError(f"{filepath}: {exc}") from exc
 
 
 def _LoadDataIntoDictionaryECSV(filepath, dictionary, parent_field):
