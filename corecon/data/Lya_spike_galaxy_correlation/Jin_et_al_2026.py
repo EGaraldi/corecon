@@ -1,4 +1,4 @@
-dictionary_tag = 'Jin et al. 2026 (J0226 galaxy cross-correlation)'
+dictionary_tag = 'Jin et al. 2026'
 reference = "Jin, Yang, Wang, Kakiichi, Fan, Garaldi, et al.; ApJ 1011, 7 (2026)"
 url = 'https://arxiv.org/html/2606.14959'
 description = (
