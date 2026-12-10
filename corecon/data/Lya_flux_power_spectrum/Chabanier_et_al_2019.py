@@ -1,4 +1,4 @@
-dictionary_tag = 'Chabanier et al. 2019 (eBOSS DR14 FFT)'
+dictionary_tag = 'Chabanier et al. 2019'
 reference = "Chabanier, Palanque-Delabrouille, Y\\`{e}che, Le Goff, Armengaud, Bautista, et al.; JCAP 07, 017 (2019)"
 url = 'https://arxiv.org/html/1812.03554'
 description = (

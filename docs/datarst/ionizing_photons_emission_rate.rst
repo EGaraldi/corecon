@@ -72,27 +72,27 @@ Data sources
 
    <a href="https://ui.adsabs.harvard.edu/abs/2023arXiv230402038G/abstract" target="_blank">Gaikwad et al. 2023</a>
 
-* |Lopez et al. 2026 (Gamma HI + CMB emissivity)|
+* |Lopez et al. 2026|
 
-.. |Lopez et al. 2026 (Gamma HI + CMB emissivity)| raw:: html
+.. |Lopez et al. 2026| raw:: html
 
-   <a href="https://arxiv.org/html/2610.28765" target="_blank">Lopez et al. 2026 (Gamma HI + CMB emissivity)</a>
+   <a href="https://arxiv.org/html/2610.28765" target="_blank">Lopez et al. 2026</a>
 
-* |Matsuoka et al. 2018 (quasars only)|
+* |Matsuoka et al. 2018|
 
-.. |Matsuoka et al. 2018 (quasars only)| raw:: html
+.. |Matsuoka et al. 2018| raw:: html
 
-   <a href="https://arxiv.org/html/1811.01963" target="_blank">Matsuoka et al. 2018 (quasars only)</a>
+   <a href="https://arxiv.org/html/1811.01963" target="_blank">Matsuoka et al. 2018</a>
 
-* |Matsuoka et al. 2023 (quasars only)|
+* |Matsuoka et al. 2023|
 
-.. |Matsuoka et al. 2023 (quasars only)| raw:: html
+.. |Matsuoka et al. 2023| raw:: html
 
-   <a href="https://arxiv.org/html/2305.11225" target="_blank">Matsuoka et al. 2023 (quasars only)</a>
+   <a href="https://arxiv.org/html/2305.11225" target="_blank">Matsuoka et al. 2023</a>
 
-* |Schindler et al. 2023 (quasars only)|
+* |Schindler et al. 2023|
 
-.. |Schindler et al. 2023 (quasars only)| raw:: html
+.. |Schindler et al. 2023| raw:: html
 
-   <a href="https://arxiv.org/html/2212.04179" target="_blank">Schindler et al. 2023 (quasars only)</a>
+   <a href="https://arxiv.org/html/2212.04179" target="_blank">Schindler et al. 2023</a>
 

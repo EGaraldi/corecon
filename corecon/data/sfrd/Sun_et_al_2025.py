@@ -1,4 +1,4 @@
-dictionary_tag = 'Sun et al. 2025 (ASPIRE obscured)'
+dictionary_tag = 'Sun et al. 2025'
 reference = "Sun, Wang, Yang, Champagne, Decarli, Fan, et al.; ApJ 980, 12 (2025)"
 url = 'https://arxiv.org/html/2412.06894'
 description = (

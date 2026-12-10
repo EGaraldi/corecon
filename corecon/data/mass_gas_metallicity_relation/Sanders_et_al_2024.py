@@ -1,4 +1,4 @@
-dictionary_tag = 'Sanders et al. (2024), CEERS direct oxygen abundances'
+dictionary_tag = 'Sanders et al. 2024'
 reference = "Sanders, Shapley, Topping, Reddy, Brammer; ApJ 962, 24 (2024)"
 url = 'https://arxiv.org/pdf/2303.08149'
 description = (

@@ -1,4 +1,4 @@
-dictionary_tag = 'Cataldi et al. 2025 (MARTA)'
+dictionary_tag = 'Cataldi et al. 2025'
 reference = "Cataldi, Belfiore, Curti, Moreschini, Mannucci, D'Amato, et al.; A\\&A 703, A208 (2025)"
 url = 'https://arxiv.org/html/2504.03839'
 description = (

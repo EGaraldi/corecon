@@ -42,17 +42,17 @@ Data sources
     
     Cannot find your favorite constraint? Consider :ref:`AddYourConstraint`!
 
-* |Boera et al. 2019 (resolution-corrected forest power)|
+* |Boera et al. 2019|
 
-.. |Boera et al. 2019 (resolution-corrected forest power)| raw:: html
+.. |Boera et al. 2019| raw:: html
 
-   <a href="https://arxiv.org/html/1809.06980" target="_blank">Boera et al. 2019 (resolution-corrected forest power)</a>
+   <a href="https://arxiv.org/html/1809.06980" target="_blank">Boera et al. 2019</a>
 
-* |Chabanier et al. 2019 (eBOSS DR14 FFT)|
+* |Chabanier et al. 2019|
 
-.. |Chabanier et al. 2019 (eBOSS DR14 FFT)| raw:: html
+.. |Chabanier et al. 2019| raw:: html
 
-   <a href="https://arxiv.org/html/1812.03554" target="_blank">Chabanier et al. 2019 (eBOSS DR14 FFT)</a>
+   <a href="https://arxiv.org/html/1812.03554" target="_blank">Chabanier et al. 2019</a>
 
 * |Croft et al. 2002|
 
@@ -66,41 +66,41 @@ Data sources
 
    <a href="https://academic.oup.com/mnras/article-abstract/473/1/560/4159371" target="_blank">D'Aloisio et al. 2018</a>
 
-* |Day, Tytler & Kambalur 2019 (HIRES corrected P1D)|
+* |Day et al. 2019|
 
-.. |Day, Tytler & Kambalur 2019 (HIRES corrected P1D)| raw:: html
+.. |Day et al. 2019| raw:: html
 
-   <a href="https://doi.org/10.1093/mnras/stz2214" target="_blank">Day, Tytler & Kambalur 2019 (HIRES corrected P1D)</a>
+   <a href="https://doi.org/10.1093/mnras/stz2214" target="_blank">Day et al. 2019</a>
 
-* |Irsic et al. 2017 (XQ-100 FFT)|
+* |Irsic et al. 2017|
 
-.. |Irsic et al. 2017 (XQ-100 FFT)| raw:: html
+.. |Irsic et al. 2017| raw:: html
 
-   <a href="https://arxiv.org/abs/1702.01761" target="_blank">Irsic et al. 2017 (XQ-100 FFT)</a>
+   <a href="https://arxiv.org/abs/1702.01761" target="_blank">Irsic et al. 2017</a>
 
-* |Karacayli et al. 2022 (KODIAQ SQUAD XQ-100 conservative)|
+* |Karacayli et al. 2022|
 
-.. |Karacayli et al. 2022 (KODIAQ SQUAD XQ-100 conservative)| raw:: html
+.. |Karacayli et al. 2022| raw:: html
 
-   <a href="https://arxiv.org/html/2108.10870" target="_blank">Karacayli et al. 2022 (KODIAQ SQUAD XQ-100 conservative)</a>
+   <a href="https://arxiv.org/html/2108.10870" target="_blank">Karacayli et al. 2022</a>
 
-* |Karacayli et al. 2024 (DESI early QMLE)|
+* |Karacayli et al. 2024|
 
-.. |Karacayli et al. 2024 (DESI early QMLE)| raw:: html
+.. |Karacayli et al. 2024| raw:: html
 
-   <a href="https://doi.org/10.5281/zenodo.8007370" target="_blank">Karacayli et al. 2024 (DESI early QMLE)</a>
+   <a href="https://doi.org/10.5281/zenodo.8007370" target="_blank">Karacayli et al. 2024</a>
 
-* |Karacayli et al. 2025 (DESI DR1 QMLE)|
+* |Karacayli et al. 2025|
 
-.. |Karacayli et al. 2025 (DESI DR1 QMLE)| raw:: html
+.. |Karacayli et al. 2025| raw:: html
 
-   <a href="https://zenodo.org/records/16943723" target="_blank">Karacayli et al. 2025 (DESI DR1 QMLE)</a>
+   <a href="https://zenodo.org/records/16943723" target="_blank">Karacayli et al. 2025</a>
 
-* |Khaire et al. 2019 (HST COS)|
+* |Khaire et al. 2019|
 
-.. |Khaire et al. 2019 (HST COS)| raw:: html
+.. |Khaire et al. 2019| raw:: html
 
-   <a href="https://arxiv.org/html/1808.05605" target="_blank">Khaire et al. 2019 (HST COS)</a>
+   <a href="https://arxiv.org/html/1808.05605" target="_blank">Khaire et al. 2019</a>
 
 * |McDonald et al. 2006|
 
@@ -108,29 +108,29 @@ Data sources
 
    <a href="https://iopscience.iop.org/article/10.1086/444361" target="_blank">McDonald et al. 2006</a>
 
-* |Palanque-Delabrouille et al. 2013 (Fourier transform method)|
+* |Palanque-Delabrouille et al. 2013 (Fourier)|
 
-.. |Palanque-Delabrouille et al. 2013 (Fourier transform method)| raw:: html
+.. |Palanque-Delabrouille et al. 2013 (Fourier)| raw:: html
 
-   <a href="https://www.aanda.org/articles/aa/abs/2013/11/aa22130-13/aa22130-13.html" target="_blank">Palanque-Delabrouille et al. 2013 (Fourier transform method)</a>
+   <a href="https://www.aanda.org/articles/aa/abs/2013/11/aa22130-13/aa22130-13.html" target="_blank">Palanque-Delabrouille et al. 2013 (Fourier)</a>
 
-* |Palanque-Delabrouille et al. 2013 (likelihood method)|
+* |Palanque-Delabrouille et al. 2013 (likelihood)|
 
-.. |Palanque-Delabrouille et al. 2013 (likelihood method)| raw:: html
+.. |Palanque-Delabrouille et al. 2013 (likelihood)| raw:: html
 
-   <a href="https://www.aanda.org/articles/aa/abs/2013/11/aa22130-13/aa22130-13.html" target="_blank">Palanque-Delabrouille et al. 2013 (likelihood method)</a>
+   <a href="https://www.aanda.org/articles/aa/abs/2013/11/aa22130-13/aa22130-13.html" target="_blank">Palanque-Delabrouille et al. 2013 (likelihood)</a>
 
-* |Ravoux 2024 (DESI early FFT)|
+* |Ravoux 2024|
 
-.. |Ravoux 2024 (DESI early FFT)| raw:: html
+.. |Ravoux 2024| raw:: html
 
-   <a href="https://zenodo.org/records/8020269" target="_blank">Ravoux 2024 (DESI early FFT)</a>
+   <a href="https://zenodo.org/records/8020269" target="_blank">Ravoux 2024</a>
 
-* |Ravoux et al. 2025 (DESI DR1 FFT)|
+* |Ravoux et al. 2025|
 
-.. |Ravoux et al. 2025 (DESI DR1 FFT)| raw:: html
+.. |Ravoux et al. 2025| raw:: html
 
-   <a href="https://zenodo.org/records/17100309" target="_blank">Ravoux et al. 2025 (DESI DR1 FFT)</a>
+   <a href="https://zenodo.org/records/17100309" target="_blank">Ravoux et al. 2025</a>
 
 * |Walther et al. 2018|
 

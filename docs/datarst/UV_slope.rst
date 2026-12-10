@@ -48,11 +48,11 @@ Data sources
 
    <a href="https://academic.oup.com/mnras/article/519/1/1201/6835523" target="_blank">Atek et al. 2023</a>
 
-* |Austin et al. 2023 (subm.)|
+* |Austin et al. 2023|
 
-.. |Austin et al. 2023 (subm.)| raw:: html
+.. |Austin et al. 2023| raw:: html
 
-   <a href="https://arxiv.org/pdf/2302.04270.pdf" target="_blank">Austin et al. 2023 (subm.)</a>
+   <a href="https://arxiv.org/pdf/2302.04270.pdf" target="_blank">Austin et al. 2023</a>
 
 * |Austin et al. 2025|
 
@@ -90,11 +90,11 @@ Data sources
 
    <a href="https://arxiv.org/html/2311.06209" target="_blank">Cullen et al. 2024</a>
 
-* |Curtis-Lake et al. 2022 (subm.)|
+* |Curtis-Lake et al. 2022|
 
-.. |Curtis-Lake et al. 2022 (subm.)| raw:: html
+.. |Curtis-Lake et al. 2022| raw:: html
 
-   <a href="https://arxiv.org/pdf/2212.04568.pdf" target="_blank">Curtis-Lake et al. 2022 (subm.)</a>
+   <a href="https://arxiv.org/pdf/2212.04568.pdf" target="_blank">Curtis-Lake et al. 2022</a>
 
 * |Donnan et al. 2023|
 
@@ -102,11 +102,11 @@ Data sources
 
    <a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.520.4554D/abstract" target="_blank">Donnan et al. 2023</a>
 
-* |Dottorini et al. 2025 (JWST spectroscopic UV slopes)|
+* |Dottorini et al. 2025|
 
-.. |Dottorini et al. 2025 (JWST spectroscopic UV slopes)| raw:: html
+.. |Dottorini et al. 2025| raw:: html
 
-   <a href="https://doi.org/10.1051/0004-6361/202453267" target="_blank">Dottorini et al. 2025 (JWST spectroscopic UV slopes)</a>
+   <a href="https://doi.org/10.1051/0004-6361/202453267" target="_blank">Dottorini et al. 2025</a>
 
 * |Endsley et al. 2022|
 
@@ -114,17 +114,17 @@ Data sources
 
    <a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.tmp.1872E/abstract" target="_blank">Endsley et al. 2022</a>
 
-* |Felicioni et al. 2026 (cluster fields, magnitude bins)|
+* |Felicioni et al. 2026 (magnitude bins)|
 
-.. |Felicioni et al. 2026 (cluster fields, magnitude bins)| raw:: html
+.. |Felicioni et al. 2026 (magnitude bins)| raw:: html
 
-   <a href="https://arxiv.org/html/2602.17499" target="_blank">Felicioni et al. 2026 (cluster fields, magnitude bins)</a>
+   <a href="https://arxiv.org/html/2602.17499" target="_blank">Felicioni et al. 2026 (magnitude bins)</a>
 
-* |Felicioni et al. 2026 (cluster fields, redshift bins)|
+* |Felicioni et al. 2026 (redshift bins)|
 
-.. |Felicioni et al. 2026 (cluster fields, redshift bins)| raw:: html
+.. |Felicioni et al. 2026 (redshift bins)| raw:: html
 
-   <a href="https://arxiv.org/html/2602.17499" target="_blank">Felicioni et al. 2026 (cluster fields, redshift bins)</a>
+   <a href="https://arxiv.org/html/2602.17499" target="_blank">Felicioni et al. 2026 (redshift bins)</a>
 
 * |Finkelstein et al. 2012|
 
@@ -138,11 +138,11 @@ Data sources
 
    <a href="https://ui.adsabs.harvard.edu/abs/2023arXiv230800751F/abstract" target="_blank">Franco et al. 2023</a>
 
-* |Hainline et al. 2026 (JADES DR5 photometry)|
+* |Hainline et al. 2026|
 
-.. |Hainline et al. 2026 (JADES DR5 photometry)| raw:: html
+.. |Hainline et al. 2026| raw:: html
 
-   <a href="https://arxiv.org/html/2601.15959" target="_blank">Hainline et al. 2026 (JADES DR5 photometry)</a>
+   <a href="https://arxiv.org/html/2601.15959" target="_blank">Hainline et al. 2026</a>
 
 * |Heintz et al. 2025|
 
@@ -156,17 +156,17 @@ Data sources
 
    <a href="https://doi.org/10.1093/mnras/stag808" target="_blank">Saxena et al. 2026 (extreme blue galaxies)</a>
 
-* |Saxena et al. 2026 (spectroscopic magnitude quartiles)|
+* |Saxena et al. 2026 (magnitude quartiles)|
 
-.. |Saxena et al. 2026 (spectroscopic magnitude quartiles)| raw:: html
+.. |Saxena et al. 2026 (magnitude quartiles)| raw:: html
 
-   <a href="https://doi.org/10.1093/mnras/stag808" target="_blank">Saxena et al. 2026 (spectroscopic magnitude quartiles)</a>
+   <a href="https://doi.org/10.1093/mnras/stag808" target="_blank">Saxena et al. 2026 (magnitude quartiles)</a>
 
-* |Saxena et al. 2026 (spectroscopic redshift bins)|
+* |Saxena et al. 2026 (redshift bins)|
 
-.. |Saxena et al. 2026 (spectroscopic redshift bins)| raw:: html
+.. |Saxena et al. 2026 (redshift bins)| raw:: html
 
-   <a href="https://doi.org/10.1093/mnras/stag808" target="_blank">Saxena et al. 2026 (spectroscopic redshift bins)</a>
+   <a href="https://doi.org/10.1093/mnras/stag808" target="_blank">Saxena et al. 2026 (redshift bins)</a>
 
 * |Simmonds et al. 2023|
 
@@ -192,27 +192,27 @@ Data sources
 
    <a href="https://iopscience.iop.org/article/10.3847/1538-4357/aca522/pdf" target="_blank">Topping et al. 2022</a>
 
-* |Topping et al. 2024|
+* |Topping et al. 2024 (dropout samples)|
 
-.. |Topping et al. 2024| raw:: html
+.. |Topping et al. 2024 (dropout samples)| raw:: html
 
-   <a href="https://arxiv.org/html/2307.08835" target="_blank">Topping et al. 2024</a>
+   <a href="https://arxiv.org/html/2307.08835" target="_blank">Topping et al. 2024 (dropout samples)</a>
 
-* |Topping et al. 2024 (luminosity bins)|
+* |Topping et al. 2024 (magnitude bins)|
 
-.. |Topping et al. 2024 (luminosity bins)| raw:: html
+.. |Topping et al. 2024 (magnitude bins)| raw:: html
 
-   <a href="https://arxiv.org/html/2307.08835" target="_blank">Topping et al. 2024 (luminosity bins)</a>
+   <a href="https://arxiv.org/html/2307.08835" target="_blank">Topping et al. 2024 (magnitude bins)</a>
 
-* |Whitler et al. 2022a (subm.)|
+* |Whitler et al. 2022|
 
-.. |Whitler et al. 2022a (subm.)| raw:: html
+.. |Whitler et al. 2022| raw:: html
 
-   <a href="https://arxiv.org/pdf/2206.05315.pdf" target="_blank">Whitler et al. 2022a (subm.)</a>
+   <a href="https://academic.oup.com/mnras/article/519/1/157/6873842" target="_blank">Whitler et al. 2022</a>
 
-* |Whitler et al. 2022b|
+* |Whitler et al. 2023|
 
-.. |Whitler et al. 2022b| raw:: html
+.. |Whitler et al. 2023| raw:: html
 
-   <a href="https://academic.oup.com/mnras/article/519/1/157/6873842" target="_blank">Whitler et al. 2022b</a>
+   <a href="https://arxiv.org/pdf/2206.05315.pdf" target="_blank">Whitler et al. 2023</a>
 

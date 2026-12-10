@@ -1,4 +1,4 @@
-dictionary_tag = 'Pahl et al. 2025 (JADES and CEERS)'
+dictionary_tag = 'Pahl et al. 2025 (c)'
 reference = "Pahl, Topping, Shapley, Sanders, Reddy, Clarke, et al.; ApJ 981, 134 (2025)"
 url = 'https://arxiv.org/html/2407.03399'
 description = (

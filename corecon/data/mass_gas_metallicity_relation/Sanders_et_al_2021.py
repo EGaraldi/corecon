@@ -1,4 +1,4 @@
-dictionary_tag = 'Sanders et al. 2021 (MOSDEF high-redshift fits)'
+dictionary_tag = 'Sanders et al. 2021'
 reference = "Sanders, Shapley, Jones, Reddy, Kriek, Siana, et al.; ApJ 914, 19 (2021)"
 url = 'https://arxiv.org/html/2009.07292'
 description = (

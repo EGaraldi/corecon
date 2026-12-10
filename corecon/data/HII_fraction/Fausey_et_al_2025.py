@@ -1,4 +1,4 @@
-dictionary_tag = "Fausey et al. 2024"
+dictionary_tag = "Fausey et al. 2025"
 
 reference = "Fausey, H. M., Vejlgaard, S., van der Horst, A. J., Heintz, K. E., Izzo, L., Malesani, D. B., et al., MNRAS 536 2839 (2024)"
 

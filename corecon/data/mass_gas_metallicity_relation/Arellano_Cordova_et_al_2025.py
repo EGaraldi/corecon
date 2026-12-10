@@ -1,4 +1,4 @@
-dictionary_tag = 'Arellano-Cordova et al. 2025 (EXCELS direct abundances)'
+dictionary_tag = 'Arellano-Cordova et al. 2025'
 reference = "Arellano-C\\'{o}rdova, Cullen, Carnall, Scholte, Stanton, Kobayashi, et al.; MNRAS 540, 2991 (2025)"
 url = 'https://arxiv.org/html/2412.10557'
 description = (

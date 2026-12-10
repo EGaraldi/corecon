@@ -1,4 +1,4 @@
-dictionary_tag = 'Weibel et al. 2026 (PANORAMIC UV-derived SFR density)'
+dictionary_tag = 'Weibel et al. 2026'
 reference = "Weibel, Oesch, Williams, Jespersen, Shuntov, Whitaker, et al.; ApJ 1002, 136 (2026)"
 url = 'https://arxiv.org/html/2507.06292'
 description = (

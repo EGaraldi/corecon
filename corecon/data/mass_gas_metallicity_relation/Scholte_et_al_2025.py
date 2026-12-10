@@ -1,4 +1,4 @@
-dictionary_tag = 'Scholte et al. 2025 (EXCELS)'
+dictionary_tag = 'Scholte et al. 2025'
 reference = "Scholte, Cullen, Carnall, Arellano-C\\'{o}rdova, Stanton, Barrufet, et al.; MNRAS 540, 1800 (2025)"
 url = 'https://arxiv.org/html/2502.10499'
 description = (

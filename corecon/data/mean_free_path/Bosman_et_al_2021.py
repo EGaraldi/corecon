@@ -1,4 +1,4 @@
-dictionary_tag = 'Bosman et al. 2021 (subm.)'
+dictionary_tag = 'Bosman et al. 2021'
 
 reference   = "Bosman, subm, (2021)"
 

@@ -1,4 +1,4 @@
-dictionary_tag = 'Robertson et al. 2024 (JADES Origins Field UV luminosity density)'
+dictionary_tag = 'Robertson et al. 2024'
 reference = "Robertson, Johnson, Tacchella, Eisenstein, Hainline, Arribas, et al.; ApJ 970, 31 (2024)"
 url = 'https://arxiv.org/html/2312.10033'
 description = (

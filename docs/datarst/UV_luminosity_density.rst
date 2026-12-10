@@ -42,11 +42,11 @@ Data sources
     
     Cannot find your favorite constraint? Consider :ref:`AddYourConstraint`!
 
-* |Adams et al. 2023b|
+* |Adams et al. 2023|
 
-.. |Adams et al. 2023b| raw:: html
+.. |Adams et al. 2023| raw:: html
 
-   <a href="https://arxiv.org/abs/2304.13721" target="_blank">Adams et al. 2023b</a>
+   <a href="https://arxiv.org/abs/2304.13721" target="_blank">Adams et al. 2023</a>
 
 * |Bhatawdekar et al. 2019|
 
@@ -54,11 +54,11 @@ Data sources
 
    <a href="https://arxiv.org/html/1807.07580" target="_blank">Bhatawdekar et al. 2019</a>
 
-* |Bouwens et al. 2021 (UV density integrated from Schechter fits)|
+* |Bouwens et al. 2021|
 
-.. |Bouwens et al. 2021 (UV density integrated from Schechter fits)| raw:: html
+.. |Bouwens et al. 2021| raw:: html
 
-   <a href="https://arxiv.org/html/2102.07775" target="_blank">Bouwens et al. 2021 (UV density integrated from Schechter fits)</a>
+   <a href="https://arxiv.org/html/2102.07775" target="_blank">Bouwens et al. 2021</a>
 
 * |Bouwens et al. 2022|
 
@@ -84,11 +84,11 @@ Data sources
 
    <a href="http://arxiv.org/abs/2311.04279" target="_blank">Finkelstein et al. 2023</a>
 
-* |Harikane et al. 2023b|
+* |Harikane et al. 2023|
 
-.. |Harikane et al. 2023b| raw:: html
+.. |Harikane et al. 2023| raw:: html
 
-   <a href="https://iopscience.iop.org/article/10.3847/1538-4365/acaaa9" target="_blank">Harikane et al. 2023b</a>
+   <a href="https://iopscience.iop.org/article/10.3847/1538-4365/acaaa9" target="_blank">Harikane et al. 2023</a>
 
 * |McLeod et al. 2023|
 
@@ -102,11 +102,11 @@ Data sources
 
    <a href="https://iopscience.iop.org/article/10.3847/2041-8213/acd9d0" target="_blank">Perez-Gonzalez et al. 2023</a>
 
-* |Robertson et al. 2024 (JADES Origins Field UV luminosity density)|
+* |Robertson et al. 2024|
 
-.. |Robertson et al. 2024 (JADES Origins Field UV luminosity density)| raw:: html
+.. |Robertson et al. 2024| raw:: html
 
-   <a href="https://arxiv.org/html/2312.10033" target="_blank">Robertson et al. 2024 (JADES Origins Field UV luminosity density)</a>
+   <a href="https://arxiv.org/html/2312.10033" target="_blank">Robertson et al. 2024</a>
 
 * |Whitler et al. 2025|
 

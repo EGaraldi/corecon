@@ -48,11 +48,11 @@ Data sources
 
    <a href="https://arxiv.org/html/1704.05996" target="_blank">Akiyama et al. 2018</a>
 
-* |Boutsia et al. 2021 (QUBRICS bright quasars)|
+* |Boutsia et al. 2021|
 
-.. |Boutsia et al. 2021 (QUBRICS bright quasars)| raw:: html
+.. |Boutsia et al. 2021| raw:: html
 
-   <a href="https://doi.org/10.3847/1538-4357/abedb5" target="_blank">Boutsia et al. 2021 (QUBRICS bright quasars)</a>
+   <a href="https://doi.org/10.3847/1538-4357/abedb5" target="_blank">Boutsia et al. 2021</a>
 
 * |Giallongo et al. 2015|
 
@@ -132,11 +132,11 @@ Data sources
 
    <a href="https://arxiv.org/html/2010.00481" target="_blank">Niida et al. 2020</a>
 
-* |Onken et al. 2022 (SkyMapper bright-end QLF)|
+* |Onken et al. 2022|
 
-.. |Onken et al. 2022 (SkyMapper bright-end QLF)| raw:: html
+.. |Onken et al. 2022| raw:: html
 
-   <a href="https://arxiv.org/html/2105.12215" target="_blank">Onken et al. 2022 (SkyMapper bright-end QLF)</a>
+   <a href="https://arxiv.org/html/2105.12215" target="_blank">Onken et al. 2022</a>
 
 * |Ross et al. 2013|
 

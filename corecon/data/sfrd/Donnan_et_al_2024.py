@@ -1,4 +1,4 @@
-dictionary_tag = 'Donnan et al. 2024 (PRIMER UV-derived SFR density)'
+dictionary_tag = 'Donnan et al. 2024'
 reference = "Donnan, McLure, Dunlop, McLeod, Magee, Arellano-C\\'{o}rdova, et al.; MNRAS 533, 3222 (2024)"
 url = 'https://arxiv.org/html/2403.03171'
 description = (

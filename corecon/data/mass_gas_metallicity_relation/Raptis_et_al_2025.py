@@ -1,4 +1,4 @@
-dictionary_tag = 'Raptis et al. 2025 (CECILIA Faint)'
+dictionary_tag = 'Raptis et al. 2025'
 reference = "Raptis, Rudie, Trainor, Rogers, Strom, Korhonen Cuestas, et al.; ApJL 1004, L31 (2026)"
 url = 'https://arxiv.org/html/2512.00162'
 description = (

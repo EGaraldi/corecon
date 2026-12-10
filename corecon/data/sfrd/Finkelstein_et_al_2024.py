@@ -1,4 +1,4 @@
-dictionary_tag = 'Finkelstein et al. 2024 (CEERS UV-derived SFR density)'
+dictionary_tag = 'Finkelstein et al. 2024'
 reference = "Finkelstein, Leung, Bagley, Dickinson, Ferguson, Papovich, et al.; ApJL 969, L2 (2024)"
 url = 'https://arxiv.org/html/2311.04279'
 description = (

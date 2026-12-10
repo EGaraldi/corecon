@@ -1,4 +1,4 @@
-dictionary_tag         = "Whitler et al. 2022b"
+dictionary_tag         = "Whitler et al. 2022"
 
 reference              = "Whitler, Endsley, Stark, Topping, Chen, Charlot, MNRAS 519, 157 (2022)"
 

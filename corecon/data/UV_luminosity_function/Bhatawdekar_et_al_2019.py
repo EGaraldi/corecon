@@ -1,4 +1,4 @@
-dictionary_tag = 'Bhatawdekar et al. 2019 (MACS0416 UVLF)'
+dictionary_tag = 'Bhatawdekar et al. 2019'
 reference = "Bhatawdekar, Conselice, Margalef-Bentabol, Duncan; MNRAS 486, 3805 (2019)"
 url = 'https://arxiv.org/html/1807.07580'
 description = (

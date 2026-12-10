@@ -1,4 +1,4 @@
-dictionary_tag         = "Curtis-Lake et al. 2022 (subm.)"
+dictionary_tag         = "Curtis-Lake et al. 2022"
 
 reference              = "Curtis-Lake E., Carniani S., Cameron A., Charlot S., Jakobsen P., Maiolino R. et al., arxiv (2022)"
 

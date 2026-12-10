@@ -1,4 +1,4 @@
-dictionary_tag = 'Sanchez et al. 2019 (SAMI Marino O3N2)'
+dictionary_tag = 'Sanchez et al. 2019'
 reference = "S\\'{a}nchez, Barrera-Ballesteros, L\\'{o}pez-Cob\\'{a}, Brough, Bryant, Bland-Hawthorn, et al.; MNRAS 484, 3042 (2019)"
 url = 'https://arxiv.org/html/1812.11263'
 description = (

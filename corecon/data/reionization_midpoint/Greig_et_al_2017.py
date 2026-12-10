@@ -1,4 +1,4 @@
-dictionary_tag = 'Greig and Mesinger 2017'
+dictionary_tag = 'Greig & Mesinger 2017'
 reference = 'Greig, Mesinger; MNRAS 465, 4838 (2017)'
 url = 'https://doi.org/10.1093/mnras/stw3026'
 description = (

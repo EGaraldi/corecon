@@ -48,17 +48,17 @@ Data sources
 
    <a href="https://arxiv.org/html/2309.06319" target="_blank">Alvarez-Marquez et al. 2024</a>
 
-* |Begley et al. 2025 (EXCELS)|
+* |Begley et al. 2025 (a)|
 
-.. |Begley et al. 2025 (EXCELS)| raw:: html
+.. |Begley et al. 2025 (a)| raw:: html
 
-   <a href="https://arxiv.org/html/2509.26591" target="_blank">Begley et al. 2025 (EXCELS)</a>
+   <a href="https://arxiv.org/html/2509.26591" target="_blank">Begley et al. 2025 (a)</a>
 
-* |Begley et al. 2025 (VANDELS and PRIMER+JADES)|
+* |Begley et al. 2025 (b)|
 
-.. |Begley et al. 2025 (VANDELS and PRIMER+JADES)| raw:: html
+.. |Begley et al. 2025 (b)| raw:: html
 
-   <a href="https://arxiv.org/html/2410.10988" target="_blank">Begley et al. 2025 (VANDELS and PRIMER+JADES)</a>
+   <a href="https://arxiv.org/html/2410.10988" target="_blank">Begley et al. 2025 (b)</a>
 
 * |Bouwens et al. 2016|
 
@@ -66,11 +66,17 @@ Data sources
 
    <a href="https://ui.adsabs.harvard.edu/abs/2016ApJ...831..176B/abstract" target="_blank">Bouwens et al. 2016</a>
 
-* |Castellano et al. 2023 (VANDELS massive galaxies)|
+* |Bunker et al. 2023|
 
-.. |Castellano et al. 2023 (VANDELS massive galaxies)| raw:: html
+.. |Bunker et al. 2023| raw:: html
 
-   <a href="https://arxiv.org/html/2305.13364" target="_blank">Castellano et al. 2023 (VANDELS massive galaxies)</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2023arXiv230207256B/abstract" target="_blank">Bunker et al. 2023</a>
+
+* |Castellano et al. 2023|
+
+.. |Castellano et al. 2023| raw:: html
+
+   <a href="https://arxiv.org/html/2305.13364" target="_blank">Castellano et al. 2023</a>
 
 * |Chen et al. 2024|
 
@@ -78,11 +84,11 @@ Data sources
 
    <a href="https://arxiv.org/html/2404.10998" target="_blank">Chen et al. 2024</a>
 
-* |Endsley et al. 2022|
+* |Endsley & Stark 2022|
 
-.. |Endsley et al. 2022| raw:: html
+.. |Endsley & Stark 2022| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2022MNRAS.511.6042E/abstract" target="_blank">Endsley et al. 2022</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2022MNRAS.511.6042E/abstract" target="_blank">Endsley & Stark 2022</a>
 
 * |Harikane et al. 2018|
 
@@ -96,41 +102,41 @@ Data sources
 
    <a href="https://arxiv.org/html/2512.19695" target="_blank">Helton et al. 2026</a>
 
-* |Jaiswar et al. 2026 (OutThere by Halpha EW [angstrom])|
+* |Jaiswar et al. 2026 (Halpha EW bins)|
 
-.. |Jaiswar et al. 2026 (OutThere by Halpha EW [angstrom])| raw:: html
+.. |Jaiswar et al. 2026 (Halpha EW bins)| raw:: html
 
-   <a href="https://arxiv.org/html/2608.19687" target="_blank">Jaiswar et al. 2026 (OutThere by Halpha EW [angstrom])</a>
+   <a href="https://arxiv.org/html/2608.19687" target="_blank">Jaiswar et al. 2026 (Halpha EW bins)</a>
 
-* |Jaiswar et al. 2026 (OutThere by M_UV)|
+* |Jaiswar et al. 2026 (OIII 5007 EW bins)|
 
-.. |Jaiswar et al. 2026 (OutThere by M_UV)| raw:: html
+.. |Jaiswar et al. 2026 (OIII 5007 EW bins)| raw:: html
 
-   <a href="https://arxiv.org/html/2608.19687" target="_blank">Jaiswar et al. 2026 (OutThere by M_UV)</a>
+   <a href="https://arxiv.org/html/2608.19687" target="_blank">Jaiswar et al. 2026 (OIII 5007 EW bins)</a>
 
-* |Jaiswar et al. 2026 (OutThere by UV slope)|
+* |Jaiswar et al. 2026 (UV magnitude bins)|
 
-.. |Jaiswar et al. 2026 (OutThere by UV slope)| raw:: html
+.. |Jaiswar et al. 2026 (UV magnitude bins)| raw:: html
 
-   <a href="https://arxiv.org/html/2608.19687" target="_blank">Jaiswar et al. 2026 (OutThere by UV slope)</a>
+   <a href="https://arxiv.org/html/2608.19687" target="_blank">Jaiswar et al. 2026 (UV magnitude bins)</a>
 
-* |Jaiswar et al. 2026 (OutThere by [OIII]5007 EW [angstrom])|
+* |Jaiswar et al. 2026 (UV slope bins)|
 
-.. |Jaiswar et al. 2026 (OutThere by [OIII]5007 EW [angstrom])| raw:: html
+.. |Jaiswar et al. 2026 (UV slope bins)| raw:: html
 
-   <a href="https://arxiv.org/html/2608.19687" target="_blank">Jaiswar et al. 2026 (OutThere by [OIII]5007 EW [angstrom])</a>
+   <a href="https://arxiv.org/html/2608.19687" target="_blank">Jaiswar et al. 2026 (UV slope bins)</a>
 
-* |Jaiswar et al. 2026 (OutThere by log sSFR [yr^-1])|
+* |Jaiswar et al. 2026 (sSFR bins)|
 
-.. |Jaiswar et al. 2026 (OutThere by log sSFR [yr^-1])| raw:: html
+.. |Jaiswar et al. 2026 (sSFR bins)| raw:: html
 
-   <a href="https://arxiv.org/html/2608.19687" target="_blank">Jaiswar et al. 2026 (OutThere by log sSFR [yr^-1])</a>
+   <a href="https://arxiv.org/html/2608.19687" target="_blank">Jaiswar et al. 2026 (sSFR bins)</a>
 
-* |Jaiswar et al. 2026 (OutThere by log stellar mass [Msun])|
+* |Jaiswar et al. 2026 (stellar mass bins)|
 
-.. |Jaiswar et al. 2026 (OutThere by log stellar mass [Msun])| raw:: html
+.. |Jaiswar et al. 2026 (stellar mass bins)| raw:: html
 
-   <a href="https://arxiv.org/html/2608.19687" target="_blank">Jaiswar et al. 2026 (OutThere by log stellar mass [Msun])</a>
+   <a href="https://arxiv.org/html/2608.19687" target="_blank">Jaiswar et al. 2026 (stellar mass bins)</a>
 
 * |Jung et al. 2023|
 
@@ -168,11 +174,11 @@ Data sources
 
    <a href="https://arxiv.org/pdf/2001.02693" target="_blank">Nanayakkara et al. 2020</a>
 
-* |Pahl et al. 2025 (JADES and CEERS)|
+* |Pahl et al. 2025 (c)|
 
-.. |Pahl et al. 2025 (JADES and CEERS)| raw:: html
+.. |Pahl et al. 2025 (c)| raw:: html
 
-   <a href="https://arxiv.org/html/2407.03399" target="_blank">Pahl et al. 2025 (JADES and CEERS)</a>
+   <a href="https://arxiv.org/html/2407.03399" target="_blank">Pahl et al. 2025 (c)</a>
 
 * |Pahl et al. 2026|
 
@@ -210,15 +216,9 @@ Data sources
 
    <a href="https://ui.adsabs.harvard.edu/abs/20223MNRAS.tmp.1726S/abstract" target="_blank">Simmonds et al. 2023</a>
 
-* |Simmonds et al. 2024 (JADES Table 2)|
+* |Simmonds et al. 2024|
 
-.. |Simmonds et al. 2024 (JADES Table 2)| raw:: html
+.. |Simmonds et al. 2024| raw:: html
 
-   <a href="https://arxiv.org/html/2409.01286" target="_blank">Simmonds et al. 2024 (JADES Table 2)</a>
-
-* |bunker et al. 2023 (subm)|
-
-.. |bunker et al. 2023 (subm)| raw:: html
-
-   <a href="https://ui.adsabs.harvard.edu/abs/2023arXiv230207256B/abstract" target="_blank">bunker et al. 2023 (subm)</a>
+   <a href="https://arxiv.org/html/2409.01286" target="_blank">Simmonds et al. 2024</a>
 

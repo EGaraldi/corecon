@@ -1,4 +1,4 @@
-dictionary_tag = "Palanque-Delabrouille et al. 2013 (likelihood method)"
+dictionary_tag = "Palanque-Delabrouille et al. 2013 (likelihood)"
 
 reference   = "Palanque-Delabrouille, Yeche, Borde, Le Goff, Rossi, Viel, et al.; A&A 559, A85 (2013)"
 

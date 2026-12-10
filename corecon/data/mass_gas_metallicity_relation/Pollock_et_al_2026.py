@@ -1,4 +1,4 @@
-dictionary_tag = 'Pollock et al. 2026 (PRIMAL auroral oxygen abundances)'
+dictionary_tag = 'Pollock et al. 2026'
 reference = "Pollock, Gottumukkala, Heintz, Brammer, Roberts-Borsani, Oesch, et al.; A\\&A 708, A203 (2026)"
 url = 'https://arxiv.org/html/2506.15779'
 description = (

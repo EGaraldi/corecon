@@ -1,4 +1,4 @@
-dictionary_tag = 'Traina et al. 2024 (A3COSMOS obscured)'
+dictionary_tag = 'Traina et al. 2024'
 reference = "Traina, Gruppioni, Delvecchio, Calura, Bisigello, Feltre, et al.; A\\&A 681, A118 (2024)"
 url = 'https://arxiv.org/html/2309.15150'
 description = (

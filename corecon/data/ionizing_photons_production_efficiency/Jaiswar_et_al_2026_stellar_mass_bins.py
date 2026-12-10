@@ -1,4 +1,4 @@
-dictionary_tag = 'Jaiswar et al. 2026 (OutThere by log stellar mass [Msun])'
+dictionary_tag = 'Jaiswar et al. 2026 (stellar mass bins)'
 reference = "Jaiswar, Gupta, Da Cunha, Trott, Battisti, P\\'{e}rez, et al.; PASA 43, e117 (2026)"
 url = 'https://arxiv.org/html/2608.19687'
 description = (

@@ -60,11 +60,11 @@ Data sources
 
    <a href="https://ui.adsabs.harvard.edu/abs/2022MNRAS.514...55B/abstract" target="_blank">Bosman et al. 2022</a>
 
-* |Ding et al. 2024 (eBOSS DR14 spline)|
+* |Ding et al. 2024|
 
-.. |Ding et al. 2024 (eBOSS DR14 spline)| raw:: html
+.. |Ding et al. 2024| raw:: html
 
-   <a href="https://arxiv.org/html/2310.00524" target="_blank">Ding et al. 2024 (eBOSS DR14 spline)</a>
+   <a href="https://arxiv.org/html/2310.00524" target="_blank">Ding et al. 2024</a>
 
 * |Eilers et al. 2018|
 
@@ -96,11 +96,11 @@ Data sources
 
    <a href="https://ui.adsabs.harvard.edu/abs/2021MNRAS.502.3510L/abstract" target="_blank">Liu & Bordoloi 2021</a>
 
-* |Lu et al. 2022 (SHELLQs sightline means)|
+* |Lu et al. 2022|
 
-.. |Lu et al. 2022 (SHELLQs sightline means)| raw:: html
+.. |Lu et al. 2022| raw:: html
 
-   <a href="https://doi.org/10.1093/mnras/stac2681" target="_blank">Lu et al. 2022 (SHELLQs sightline means)</a>
+   <a href="https://doi.org/10.1093/mnras/stac2681" target="_blank">Lu et al. 2022</a>
 
 * |Meyer et al. 2025|
 
@@ -108,17 +108,17 @@ Data sources
 
    <a href="https://arxiv.org/html/2504.02683" target="_blank">Meyer et al. 2025</a>
 
-* |Turner et al. 2024 (DESI Y1 LyCAN)|
+* |Turner et al. 2024|
 
-.. |Turner et al. 2024 (DESI Y1 LyCAN)| raw:: html
+.. |Turner et al. 2024| raw:: html
 
-   <a href="https://arxiv.org/html/2405.06743" target="_blank">Turner et al. 2024 (DESI Y1 LyCAN)</a>
+   <a href="https://arxiv.org/html/2405.06743" target="_blank">Turner et al. 2024</a>
 
-* |Wolfson et al. 2024 (XQR-30 alternative)|
+* |Wolfson et al. 2024|
 
-.. |Wolfson et al. 2024 (XQR-30 alternative)| raw:: html
+.. |Wolfson et al. 2024| raw:: html
 
-   <a href="https://arxiv.org/html/2309.03341" target="_blank">Wolfson et al. 2024 (XQR-30 alternative)</a>
+   <a href="https://arxiv.org/html/2309.03341" target="_blank">Wolfson et al. 2024</a>
 
 * |Yang et al. 2020|
 

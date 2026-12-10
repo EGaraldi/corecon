@@ -1,4 +1,4 @@
-dictionary_tag = 'Driver et al. 2018 (GAMA G10-COSMOS 3D-HST)'
+dictionary_tag = 'Driver et al. 2018'
 reference = "Driver, Andrews, da Cunha, Davies, Lagos, Robotham, et al.; MNRAS 475, 2891 (2018)"
 url = 'https://arxiv.org/html/1710.06628'
 description = (

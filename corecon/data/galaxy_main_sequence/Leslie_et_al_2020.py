@@ -1,4 +1,4 @@
-dictionary_tag = 'Leslie et al. 2020 (VLA-COSMOS star-forming stacks)'
+dictionary_tag = 'Leslie et al. 2020'
 reference = "Leslie, Schinnerer, Liu, Magnelli, Algera, Karim, et al.; ApJ 899, 58 (2020)"
 url = 'https://arxiv.org/html/2006.13937'
 description = (

@@ -1,4 +1,4 @@
-dictionary_tag = 'Topping et al. 2024 (luminosity bins)'
+dictionary_tag = 'Topping et al. 2024 (magnitude bins)'
 reference = "Topping, Stark, Endsley, Whitler, Hainline, Johnson, et al.; MNRAS 529, 4087 (2024)"
 url = 'https://arxiv.org/html/2307.08835'
 description = (

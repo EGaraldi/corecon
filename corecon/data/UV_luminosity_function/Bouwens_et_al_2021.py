@@ -1,4 +1,4 @@
-dictionary_tag = 'Bouwens et al. 2021 (HST blank and parallel fields)'
+dictionary_tag = 'Bouwens et al. 2021'
 reference = "Bouwens, Oesch, Stefanon, Illingworth, Labb\\'{e}, Reddy, et al.; AJ 162, 47 (2021)"
 url = 'https://arxiv.org/html/2102.07775'
 description = (

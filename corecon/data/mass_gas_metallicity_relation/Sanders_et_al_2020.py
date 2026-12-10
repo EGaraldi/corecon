@@ -1,4 +1,4 @@
-dictionary_tag = 'Sanders et al. 2020 (MOSDEF auroral)'
+dictionary_tag = 'Sanders et al. 2020'
 reference = "Sanders, Shapley, Reddy, Kriek, Siana, Coil, et al.; MNRAS 491, 1427 (2020)"
 url = 'https://arxiv.org/html/1907.00013'
 description = (

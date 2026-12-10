@@ -1,4 +1,4 @@
-dictionary_tag = 'Curti et al. 2020 (SDSS Te-scale MZR medians)'
+dictionary_tag = 'Curti et al. 2020'
 reference = "Curti, Mannucci, Cresci, Maiolino; MNRAS 491, 944 (2020)"
 url = 'https://arxiv.org/html/1910.00597'
 description = (

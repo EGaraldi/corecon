@@ -46,11 +46,11 @@ Data sources
 
    <a href="https://arxiv.org/html/2508.21069" target="_blank">Elbers 2026</a>
 
-* |Greig and Mesinger 2017|
+* |Greig & Mesinger 2017|
 
-.. |Greig and Mesinger 2017| raw:: html
+.. |Greig & Mesinger 2017| raw:: html
 
-   <a href="https://doi.org/10.1093/mnras/stw3026" target="_blank">Greig and Mesinger 2017</a>
+   <a href="https://doi.org/10.1093/mnras/stw3026" target="_blank">Greig & Mesinger 2017</a>
 
 * |Lopez et al. 2026|
 

@@ -84,17 +84,17 @@ Data sources
 
    <a href="https://arxiv.org/pdf/2207.12356.pdf" target="_blank">Donnan et al. 2022</a>
 
-* |Donnan et al. 2024 (PRIMER UV-derived SFR density)|
+* |Donnan et al. 2024|
 
-.. |Donnan et al. 2024 (PRIMER UV-derived SFR density)| raw:: html
+.. |Donnan et al. 2024| raw:: html
 
-   <a href="https://arxiv.org/html/2403.03171" target="_blank">Donnan et al. 2024 (PRIMER UV-derived SFR density)</a>
+   <a href="https://arxiv.org/html/2403.03171" target="_blank">Donnan et al. 2024</a>
 
-* |Driver et al. 2018 (GAMA G10-COSMOS 3D-HST)|
+* |Driver et al. 2018|
 
-.. |Driver et al. 2018 (GAMA G10-COSMOS 3D-HST)| raw:: html
+.. |Driver et al. 2018| raw:: html
 
-   <a href="https://arxiv.org/html/1710.06628" target="_blank">Driver et al. 2018 (GAMA G10-COSMOS 3D-HST)</a>
+   <a href="https://arxiv.org/html/1710.06628" target="_blank">Driver et al. 2018</a>
 
 * |Dunlop et al. 2017|
 
@@ -108,11 +108,11 @@ Data sources
 
    <a href="https://arxiv.org/html/2202.00019" target="_blank">Enia et al. 2022</a>
 
-* |Finkelstein et al. 2024 (CEERS UV-derived SFR density)|
+* |Finkelstein et al. 2024|
 
-.. |Finkelstein et al. 2024 (CEERS UV-derived SFR density)| raw:: html
+.. |Finkelstein et al. 2024| raw:: html
 
-   <a href="https://arxiv.org/html/2311.04279" target="_blank">Finkelstein et al. 2024 (CEERS UV-derived SFR density)</a>
+   <a href="https://arxiv.org/html/2311.04279" target="_blank">Finkelstein et al. 2024</a>
 
 * |Gentile et al. 2025|
 
@@ -120,11 +120,11 @@ Data sources
 
    <a href="https://arxiv.org/html/2503.00112" target="_blank">Gentile et al. 2025</a>
 
-* |Gruppioni et al. 2020 (ALPINE infrared)|
+* |Gruppioni et al. 2020|
 
-.. |Gruppioni et al. 2020 (ALPINE infrared)| raw:: html
+.. |Gruppioni et al. 2020| raw:: html
 
-   <a href="https://arxiv.org/html/2006.04974" target="_blank">Gruppioni et al. 2020 (ALPINE infrared)</a>
+   <a href="https://arxiv.org/html/2006.04974" target="_blank">Gruppioni et al. 2020</a>
 
 * |Harikane et al. 2022|
 
@@ -168,17 +168,17 @@ Data sources
 
    <a href="https://arxiv.org/html/1703.09724" target="_blank">Novak et al. 2017</a>
 
-* |Robertson et al. 2024 (JADES Origins Field star formation rate density)|
+* |Robertson et al. 2024|
 
-.. |Robertson et al. 2024 (JADES Origins Field star formation rate density)| raw:: html
+.. |Robertson et al. 2024| raw:: html
 
-   <a href="https://arxiv.org/html/2312.10033" target="_blank">Robertson et al. 2024 (JADES Origins Field star formation rate density)</a>
+   <a href="https://arxiv.org/html/2312.10033" target="_blank">Robertson et al. 2024</a>
 
-* |Sun et al. 2025 (ASPIRE obscured)|
+* |Sun et al. 2025|
 
-.. |Sun et al. 2025 (ASPIRE obscured)| raw:: html
+.. |Sun et al. 2025| raw:: html
 
-   <a href="https://arxiv.org/html/2412.06894" target="_blank">Sun et al. 2025 (ASPIRE obscured)</a>
+   <a href="https://arxiv.org/html/2412.06894" target="_blank">Sun et al. 2025</a>
 
 * |Thykkathu et al. 2026|
 
@@ -186,17 +186,17 @@ Data sources
 
    <a href="https://arxiv.org/html/2601.14913" target="_blank">Thykkathu et al. 2026</a>
 
-* |Traina et al. 2024 (A3COSMOS obscured)|
+* |Traina et al. 2024|
 
-.. |Traina et al. 2024 (A3COSMOS obscured)| raw:: html
+.. |Traina et al. 2024| raw:: html
 
-   <a href="https://arxiv.org/html/2309.15150" target="_blank">Traina et al. 2024 (A3COSMOS obscured)</a>
+   <a href="https://arxiv.org/html/2309.15150" target="_blank">Traina et al. 2024</a>
 
-* |Weibel et al. 2026 (PANORAMIC UV-derived SFR density)|
+* |Weibel et al. 2026|
 
-.. |Weibel et al. 2026 (PANORAMIC UV-derived SFR density)| raw:: html
+.. |Weibel et al. 2026| raw:: html
 
-   <a href="https://arxiv.org/html/2507.06292" target="_blank">Weibel et al. 2026 (PANORAMIC UV-derived SFR density)</a>
+   <a href="https://arxiv.org/html/2507.06292" target="_blank">Weibel et al. 2026</a>
 
 * |Zavala et al. 2021|
 

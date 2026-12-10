@@ -1,4 +1,4 @@
-dictionary_tag = 'Banados et al. 2018 (model B)'
+dictionary_tag = 'Banados et al. 2018'
 reference = "Ba\\~{n}ados, Venemans, Mazzucchelli, Farina, Walter, Wang, et al.; Nature 553, 473 (2018)"
 url = 'https://arxiv.org/html/1712.01860'
 description = (

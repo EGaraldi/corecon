@@ -42,11 +42,11 @@ Data sources
     
     Cannot find your favorite constraint? Consider :ref:`AddYourConstraint`!
 
-* |Banados et al. 2018 (model B)|
+* |Banados et al. 2018|
 
-.. |Banados et al. 2018 (model B)| raw:: html
+.. |Banados et al. 2018| raw:: html
 
-   <a href="https://arxiv.org/html/1712.01860" target="_blank">Banados et al. 2018 (model B)</a>
+   <a href="https://arxiv.org/html/1712.01860" target="_blank">Banados et al. 2018</a>
 
 * |Bolan et al. 2022|
 
@@ -114,11 +114,11 @@ Data sources
 
    <a href="https://iopscience.iop.org/article/10.1086/504836" target="_blank">Fan et al. 2006</a>
 
-* |Fausey et al. 2024|
+* |Fausey et al. 2025|
 
-.. |Fausey et al. 2024| raw:: html
+.. |Fausey et al. 2025| raw:: html
 
-   <a href="https://academic.oup.com/mnras/article/536/3/2839/7925868" target="_blank">Fausey et al. 2024</a>
+   <a href="https://academic.oup.com/mnras/article/536/3/2839/7925868" target="_blank">Fausey et al. 2025</a>
 
 * |Gaikwad et al. 2023|
 
@@ -348,11 +348,11 @@ Data sources
 
    <a href="https://academic.oup.com/pasj/article-abstract/66/3/63/1437340" target="_blank">Totani et al. 2014</a>
 
-* |Umeda et al. 2023 (subm.)|
+* |Umeda et al. 2023|
 
-.. |Umeda et al. 2023 (subm.)| raw:: html
+.. |Umeda et al. 2023| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2023arXiv230600487U/abstract" target="_blank">Umeda et al. 2023 (subm.)</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2023arXiv230600487U/abstract" target="_blank">Umeda et al. 2023</a>
 
 * |Umeda et al. 2025|
 
@@ -366,11 +366,11 @@ Data sources
 
    <a href="https://iopscience.iop.org/article/10.3847/1538-4357/ae232b" target="_blank">Umeda et al. 2026</a>
 
-* |Wang et al. 2020 (subm.)|
+* |Wang et al. 2020|
 
-.. |Wang et al. 2020 (subm.)| raw:: html
+.. |Wang et al. 2020| raw:: html
 
-   <a href="https://arxiv.org/pdf/2004.10877.pdf" target="_blank">Wang et al. 2020 (subm.)</a>
+   <a href="https://arxiv.org/pdf/2004.10877.pdf" target="_blank">Wang et al. 2020</a>
 
 * |Whitler et al. 2020|
 

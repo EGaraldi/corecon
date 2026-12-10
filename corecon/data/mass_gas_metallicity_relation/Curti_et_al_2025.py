@@ -1,4 +1,4 @@
-dictionary_tag = 'Curti et al. 2025 (JADES-GS-z9-0)'
+dictionary_tag = 'Curti et al. 2025'
 reference = "Curti, Witstok, Jakobsen, Kobayashi, Curtis-Lake, Hainline, et al.; A\\&A 697, A89 (2025)"
 url = 'https://arxiv.org/pdf/2407.02575'
 description = (

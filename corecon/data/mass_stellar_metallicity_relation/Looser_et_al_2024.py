@@ -1,4 +1,4 @@
-dictionary_tag = 'Looser et al. 2024 (MaNGA stellar FMR)'
+dictionary_tag = 'Looser et al. 2024'
 reference = "Looser, D'Eugenio, Piotrowska, Belfiore, Maiolino, Cappellari, et al.; MNRAS 532, 2832 (2024)"
 url = 'https://arxiv.org/pdf/2401.08769'
 description = (

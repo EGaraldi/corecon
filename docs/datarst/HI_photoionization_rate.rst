@@ -108,11 +108,11 @@ Data sources
 
    <a href="https://arxiv.org/html/2606.05006" target="_blank">Hu et al. 2026</a>
 
-* |Khaire et al. 2019 (HST COS)|
+* |Khaire et al. 2019|
 
-.. |Khaire et al. 2019 (HST COS)| raw:: html
+.. |Khaire et al. 2019| raw:: html
 
-   <a href="https://arxiv.org/html/1808.05605" target="_blank">Khaire et al. 2019 (HST COS)</a>
+   <a href="https://arxiv.org/html/1808.05605" target="_blank">Khaire et al. 2019</a>
 
 * |Kollmeier et al. 2014|
 

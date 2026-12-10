@@ -1,4 +1,4 @@
-dictionary_tag = 'Ravoux et al. 2025 (DESI DR1 FFT)'
+dictionary_tag = 'Ravoux et al. 2025'
 reference = "Ravoux, Abdul-Karim, Le Goff, Armengaud, Aguilar, Ahlen, et al.; JCAP 11, 079 (2025)"
 url = 'https://zenodo.org/records/17100309'
 description = (

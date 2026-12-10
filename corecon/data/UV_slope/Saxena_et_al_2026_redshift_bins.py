@@ -1,4 +1,4 @@
-dictionary_tag = 'Saxena et al. 2026 (spectroscopic redshift bins)'
+dictionary_tag = 'Saxena et al. 2026 (redshift bins)'
 reference = "Saxena, Cameron, Katz, Bunker, Chevallard, D'Eugenio, et al.; MNRAS 548, stag808 (2026)"
 url = 'https://doi.org/10.1093/mnras/stag808'
 description = (

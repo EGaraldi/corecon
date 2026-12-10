@@ -1,4 +1,4 @@
-dictionary_tag = 'Gruppioni et al. 2020 (ALPINE infrared)'
+dictionary_tag = 'Gruppioni et al. 2020'
 reference = "Gruppioni, B\\'{e}thermin, Loiacono, Le F\\`{e}vre, Capak, Cassata, et al.; A\\&A 643, A8 (2020)"
 url = 'https://arxiv.org/html/2006.04974'
 description = (

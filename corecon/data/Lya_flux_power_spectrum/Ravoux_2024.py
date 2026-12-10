@@ -1,4 +1,4 @@
-dictionary_tag = 'Ravoux 2024 (DESI early FFT)'
+dictionary_tag = 'Ravoux 2024'
 reference = "Ravoux; Proc. 58th Rencontres de Moriond, 225 (2024)"
 url = 'https://zenodo.org/records/8020269'
 description = (

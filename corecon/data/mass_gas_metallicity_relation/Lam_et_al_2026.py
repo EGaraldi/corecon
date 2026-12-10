@@ -1,4 +1,4 @@
-dictionary_tag = 'Lam et al. 2026 (JADES MZR stacks)'
+dictionary_tag = 'Lam et al. 2026'
 reference = "Lam, Clarke, Shapley, Sanders, Topping, Brammer, et al.; ApJ 1011, 250 (2026)"
 url = 'https://arxiv.org/html/2605.30513'
 description = (

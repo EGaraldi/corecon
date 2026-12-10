@@ -1,4 +1,4 @@
-dictionary_tag = 'Tang et al. 2026 (individual high-redshift galaxies)'
+dictionary_tag = 'Tang et al. 2026'
 reference = "Tang, Stark, Mason, Gelli, Chen, Topping; ApJ 1001, 38 (2026)"
 url = 'https://arxiv.org/html/2507.08245'
 description = (

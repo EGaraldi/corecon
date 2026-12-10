@@ -1,4 +1,4 @@
-dictionary_tag = 'Matsuoka et al. 2018 (quasars only)'
+dictionary_tag = 'Matsuoka et al. 2018'
 reference = "Matsuoka, Strauss, Kashikawa, Onoue, Iwasawa, Tang, et al.; ApJ 869, 150 (2018)"
 url = 'https://arxiv.org/html/1811.01963'
 description = (

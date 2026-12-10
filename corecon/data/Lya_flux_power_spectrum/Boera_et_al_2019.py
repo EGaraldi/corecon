@@ -1,4 +1,4 @@
-dictionary_tag = 'Boera et al. 2019 (resolution-corrected forest power)'
+dictionary_tag = 'Boera et al. 2019'
 reference = "Boera, Becker, Bolton, Nasir; ApJ 872, 101 (2019)"
 url = 'https://arxiv.org/html/1809.06980'
 description = (

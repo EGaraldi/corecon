@@ -1,4 +1,4 @@
-dictionary_tag = 'Simmonds et al. 2024 (JADES Table 2)'
+dictionary_tag = 'Simmonds et al. 2024'
 reference = "Simmonds, Tacchella, Hainline, Johnson, Pusk\\'{a}s, Robertson, et al.; MNRAS 535, 2998 (2024)"
 url = 'https://arxiv.org/html/2409.01286'
 description = (

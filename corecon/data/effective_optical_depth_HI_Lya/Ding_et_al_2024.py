@@ -1,4 +1,4 @@
-dictionary_tag = 'Ding et al. 2024 (eBOSS DR14 spline)'
+dictionary_tag = 'Ding et al. 2024'
 reference = "Ding, Madau, Prochaska; MNRAS 532, 2082 (2024)"
 url = 'https://arxiv.org/html/2310.00524'
 description = (

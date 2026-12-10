@@ -1,4 +1,4 @@
-dictionary_tag = 'Chartab et al. 2024 (LATIS)'
+dictionary_tag = 'Chartab et al. 2024'
 reference = "Chartab, Newman, Rudie, Blanc, Kelson; ApJ 960, 73 (2024)"
 url = 'https://arxiv.org/html/2310.12200'
 description = (

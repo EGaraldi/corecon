@@ -1,4 +1,4 @@
-dictionary_tag = 'Irsic et al. 2017 (XQ-100 FFT)'
+dictionary_tag = 'Irsic et al. 2017'
 reference = "Ir\\v{s}i\\v{c}, Viel, Berg, D'Odorico, Haehnelt, Cristiani, et al.; MNRAS 466, 4332 (2017)"
 url = 'https://arxiv.org/abs/1702.01761'
 description = (

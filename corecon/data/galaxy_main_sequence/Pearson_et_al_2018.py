@@ -1,4 +1,4 @@
-dictionary_tag = 'Pearson et al. 2018 (COSMOS deblended Herschel)'
+dictionary_tag = 'Pearson et al. 2018'
 reference = "Pearson, Wang, Hurley, Ma\\l{}ek, Buat, Burgarella, et al.; A\\&A 615, A146 (2018)"
 url = 'https://arxiv.org/html/1804.03482'
 description = (

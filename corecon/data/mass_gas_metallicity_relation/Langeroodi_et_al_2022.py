@@ -1,4 +1,4 @@
-dictionary_tag         = "Langeroodi et al. 2022 (subm.)"
+dictionary_tag         = "Langeroodi et al. 2022"
 
 reference              = "Langeroodi, Hjorth, Weniel, Kelly, Williams, et al.; subm. (2022)"
 

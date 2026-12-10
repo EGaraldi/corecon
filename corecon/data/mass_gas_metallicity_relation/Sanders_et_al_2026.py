@@ -1,4 +1,4 @@
-dictionary_tag = 'Sanders et al. 2026 (AURORA auroral)'
+dictionary_tag = 'Sanders et al. 2026'
 reference = "Sanders, Shapley, Topping, Reddy, Berg, Khostovan, et al.; ApJ 1003, 228 (2026)"
 url = 'https://arxiv.org/html/2508.10099'
 description = (

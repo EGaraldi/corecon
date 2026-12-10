@@ -42,11 +42,11 @@ Data sources
     
     Cannot find your favorite constraint? Consider :ref:`AddYourConstraint`!
 
-* |Jin et al. 2026 (J0226 galaxy cross-correlation)|
+* |Jin et al. 2026|
 
-.. |Jin et al. 2026 (J0226 galaxy cross-correlation)| raw:: html
+.. |Jin et al. 2026| raw:: html
 
-   <a href="https://arxiv.org/html/2606.14959" target="_blank">Jin et al. 2026 (J0226 galaxy cross-correlation)</a>
+   <a href="https://arxiv.org/html/2606.14959" target="_blank">Jin et al. 2026</a>
 
 * |Kakiichi et al. 2018|
 

@@ -1,4 +1,4 @@
-dictionary_tag = 'Goovaerts et al. 2024 (lensed LAE main sequence)'
+dictionary_tag = 'Goovaerts et al. 2024'
 reference = "Goovaerts, Pello, Burgarella, Thai, Richard, Claeyssens, et al.; A\\&A 683, A184 (2024)"
 url = 'https://arxiv.org/html/2401.12289'
 description = (

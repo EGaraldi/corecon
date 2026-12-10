@@ -1,4 +1,4 @@
-dictionary_tag = 'Boogaard et al. 2018 (MUSE HUDF bias-corrected main sequence)'
+dictionary_tag = 'Boogaard et al. 2018'
 reference = "Boogaard, Brinchmann, Bouch\\'{e}, Paalvast, Bacon, Bouwens, et al.; A\\&A 619, A27 (2018)"
 url = 'https://arxiv.org/pdf/1808.04900'
 description = (

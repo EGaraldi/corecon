@@ -1,4 +1,4 @@
-dictionary_tag = 'Khaire et al. 2019 (HST COS)'
+dictionary_tag = 'Khaire et al. 2019'
 reference = "Khaire, Walther, Hennawi, O\\~{n}orbe, Luki\\'{c}, Prochaska, et al.; MNRAS 486, 769 (2019)"
 url = 'https://arxiv.org/html/1808.05605'
 description = (

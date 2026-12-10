@@ -1,4 +1,4 @@
-dictionary_tag = 'Hainline et al. 2026 (JADES DR5 photometry)'
+dictionary_tag = 'Hainline et al. 2026'
 reference = "Hainline, Eisenstein, Whitler, Robertson, Johnson, Jakobsen, et al.; ApJ 1004, 161 (2026)"
 url = 'https://arxiv.org/html/2601.15959'
 description = (

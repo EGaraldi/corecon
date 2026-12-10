@@ -1,4 +1,4 @@
-dictionary_tag = 'Turner et al. 2024 (DESI Y1 LyCAN)'
+dictionary_tag = 'Turner et al. 2024'
 reference = "Turner, Martini, Kara\\c{c}ayl\\i{}, Aguilar, Ahlen, Brooks, et al.; ApJ 976, 143 (2024)"
 url = 'https://arxiv.org/html/2405.06743'
 description = (

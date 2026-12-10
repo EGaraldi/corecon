@@ -1,4 +1,4 @@
-dictionary_tag = 'Karacayli et al. 2025 (DESI DR1 QMLE)'
+dictionary_tag = 'Karacayli et al. 2025'
 reference = "Kara\\c{c}ayl\\i{}, Martini, Aguilar, Ahlen, Armengaud, Bailey, et al.; JCAP 10, 004 (2025)"
 url = 'https://zenodo.org/records/16943723'
 description = (

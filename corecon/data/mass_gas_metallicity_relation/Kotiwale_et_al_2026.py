@@ -1,4 +1,4 @@
-dictionary_tag = 'Kotiwale et al. 2026 (Hgamma)'
+dictionary_tag = 'Kotiwale et al. 2026'
 reference = "Kotiwale, Matthee, Kashino, Vijayan, Torralba, Di Cesare, et al.; A\\&A 706, A165 (2026)"
 url = 'https://arxiv.org/html/2510.19959'
 description = (

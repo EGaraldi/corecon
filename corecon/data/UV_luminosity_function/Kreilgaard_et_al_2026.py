@@ -1,4 +1,4 @@
-dictionary_tag = 'Kreilgaard et al. 2026 (BEACON DR2)'
+dictionary_tag = 'Kreilgaard et al. 2026'
 reference = "Kreilgaard, Mason, Morishita, Zhang, Gelli, Leethochawalit, et al.; ApJ 1009, 134 (2026)"
 url = 'https://arxiv.org/html/2604.17963'
 description = (

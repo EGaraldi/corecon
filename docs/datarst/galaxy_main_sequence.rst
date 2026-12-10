@@ -42,17 +42,17 @@ Data sources
     
     Cannot find your favorite constraint? Consider :ref:`AddYourConstraint`!
 
-* |Bhatawdekar and Conselice 2021|
+* |Bhatawdekar & Conselice 2021|
 
-.. |Bhatawdekar and Conselice 2021| raw:: html
+.. |Bhatawdekar & Conselice 2021| raw:: html
 
-   <a href="https://arxiv.org/html/2006.00013" target="_blank">Bhatawdekar and Conselice 2021</a>
+   <a href="https://arxiv.org/html/2006.00013" target="_blank">Bhatawdekar & Conselice 2021</a>
 
-* |Boogaard et al. 2018 (MUSE HUDF bias-corrected main sequence)|
+* |Boogaard et al. 2018|
 
-.. |Boogaard et al. 2018 (MUSE HUDF bias-corrected main sequence)| raw:: html
+.. |Boogaard et al. 2018| raw:: html
 
-   <a href="https://arxiv.org/pdf/1808.04900" target="_blank">Boogaard et al. 2018 (MUSE HUDF bias-corrected main sequence)</a>
+   <a href="https://arxiv.org/pdf/1808.04900" target="_blank">Boogaard et al. 2018</a>
 
 * |Calabro et al. 2024|
 
@@ -78,23 +78,11 @@ Data sources
 
    <a href="https://arxiv.org/html/2510.06681" target="_blank">Clarke et al. 2026</a>
 
-* |Dunlop et al. 2017 (ALMA HUDF continuum galaxies)|
+* |Goovaerts et al. 2024|
 
-.. |Dunlop et al. 2017 (ALMA HUDF continuum galaxies)| raw:: html
+.. |Goovaerts et al. 2024| raw:: html
 
-   <a href="https://arxiv.org/pdf/1606.00227" target="_blank">Dunlop et al. 2017 (ALMA HUDF continuum galaxies)</a>
-
-* |Finkelstein et al. 2022|
-
-.. |Finkelstein et al. 2022| raw:: html
-
-   <a href="https://arxiv.org/pdf/2207.12474.pdf" target="_blank">Finkelstein et al. 2022</a>
-
-* |Goovaerts et al. 2024 (lensed LAE main sequence)|
-
-.. |Goovaerts et al. 2024 (lensed LAE main sequence)| raw:: html
-
-   <a href="https://arxiv.org/html/2401.12289" target="_blank">Goovaerts et al. 2024 (lensed LAE main sequence)</a>
+   <a href="https://arxiv.org/html/2401.12289" target="_blank">Goovaerts et al. 2024</a>
 
 * |Khusanova et al. 2021|
 
@@ -120,11 +108,11 @@ Data sources
 
    <a href="https://arxiv.org/pdf/2207.11135.pdf" target="_blank">Leethochawali et al. 2022</a>
 
-* |Leslie et al. 2020 (VLA-COSMOS star-forming stacks)|
+* |Leslie et al. 2020|
 
-.. |Leslie et al. 2020 (VLA-COSMOS star-forming stacks)| raw:: html
+.. |Leslie et al. 2020| raw:: html
 
-   <a href="https://arxiv.org/html/2006.13937" target="_blank">Leslie et al. 2020 (VLA-COSMOS star-forming stacks)</a>
+   <a href="https://arxiv.org/html/2006.13937" target="_blank">Leslie et al. 2020</a>
 
 * |Merida et al. 2026|
 
@@ -132,17 +120,17 @@ Data sources
 
    <a href="https://arxiv.org/html/2509.22871" target="_blank">Merida et al. 2026</a>
 
-* |Pearson et al. 2018 (COSMOS deblended Herschel)|
+* |Pearson et al. 2018|
 
-.. |Pearson et al. 2018 (COSMOS deblended Herschel)| raw:: html
+.. |Pearson et al. 2018| raw:: html
 
-   <a href="https://arxiv.org/html/1804.03482" target="_blank">Pearson et al. 2018 (COSMOS deblended Herschel)</a>
+   <a href="https://arxiv.org/html/1804.03482" target="_blank">Pearson et al. 2018</a>
 
-* |Popesso et al. 2019 (IR main-sequence evolution)|
+* |Popesso et al. 2019|
 
-.. |Popesso et al. 2019 (IR main-sequence evolution)| raw:: html
+.. |Popesso et al. 2019| raw:: html
 
-   <a href="https://arxiv.org/html/1909.07760" target="_blank">Popesso et al. 2019 (IR main-sequence evolution)</a>
+   <a href="https://arxiv.org/html/1909.07760" target="_blank">Popesso et al. 2019</a>
 
 * |Roberts-Borsani et al. 2022|
 
@@ -174,9 +162,9 @@ Data sources
 
    <a href="https://ui.adsabs.harvard.edu/abs/2022ApJ...927..170T/abstract" target="_blank">Tacchella et al. 2022</a>
 
-* |Tang et al. 2026 (individual high-redshift galaxies)|
+* |Tang et al. 2026|
 
-.. |Tang et al. 2026 (individual high-redshift galaxies)| raw:: html
+.. |Tang et al. 2026| raw:: html
 
-   <a href="https://arxiv.org/html/2507.08245" target="_blank">Tang et al. 2026 (individual high-redshift galaxies)</a>
+   <a href="https://arxiv.org/html/2507.08245" target="_blank">Tang et al. 2026</a>
 

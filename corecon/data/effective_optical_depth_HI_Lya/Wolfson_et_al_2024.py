@@ -1,4 +1,4 @@
-dictionary_tag = 'Wolfson et al. 2024 (XQR-30 alternative)'
+dictionary_tag = 'Wolfson et al. 2024'
 reference = "Wolfson, Hennawi, Bosman, Davies, Luki\\'{c}, Becker, et al.; MNRAS 531, 3069 (2024)"
 url = 'https://arxiv.org/html/2309.03341'
 description = (

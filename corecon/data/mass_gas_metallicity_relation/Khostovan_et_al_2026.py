@@ -1,4 +1,4 @@
-dictionary_tag = 'Khostovan et al. 2026 (AURORA direct MZR)'
+dictionary_tag = 'Khostovan et al. 2026'
 reference = "Khostovan, Sanders, Shapley, Topping, Reddy, Garcia, et al.; ApJL 1003, L41 (2026)"
 url = 'https://arxiv.org/html/2512.16989'
 description = (

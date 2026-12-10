@@ -1,4 +1,4 @@
-dictionary_tag = 'Castellano et al. 2023 (VANDELS massive galaxies)'
+dictionary_tag = 'Castellano et al. 2023'
 reference = "Castellano, Belfiori, Pentericci, Calabr\\`{o}, Mascia, Napolitano, et al.; A\\&A 675, A121 (2023)"
 url = 'https://arxiv.org/html/2305.13364'
 description = (

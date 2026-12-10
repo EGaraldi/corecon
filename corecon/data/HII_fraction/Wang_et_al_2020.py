@@ -1,4 +1,4 @@
-dictionary_tag         = "Wang et al. 2020 (subm.)"
+dictionary_tag         = "Wang et al. 2020"
 
 reference              = "Wang, Davies, Yang, Hennawi, Fan, Barth, Jiang, ey al.; subm. (2020)"
 

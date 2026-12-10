@@ -1,4 +1,4 @@
-dictionary_tag = 'Onken et al. 2022 (SkyMapper bright-end QLF)'
+dictionary_tag = 'Onken et al. 2022'
 reference = "Onken, Wolf, Bian, Fan, Hon, Raithel, et al.; MNRAS 511, 572 (2022)"
 url = 'https://arxiv.org/html/2105.12215'
 description = (

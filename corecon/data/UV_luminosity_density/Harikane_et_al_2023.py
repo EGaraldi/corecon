@@ -1,4 +1,4 @@
-dictionary_tag = "Harikane et al. 2023b"
+dictionary_tag = "Harikane et al. 2023"
 
 reference = "Harikane, Ouchi, Oguri, Ono, Nakajima et al.; ApJS. 265, 5 (2023)"
 

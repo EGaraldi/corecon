@@ -1,4 +1,4 @@
-dictionary_tag = 'Curtis-Lake et al. 2026 (JADES DR4 spectroscopy)'
+dictionary_tag = 'Curtis-Lake et al. 2026'
 reference = "Curtis-Lake, Cameron, Bunker, Scholtz, Carniani, Parlanti, et al.; MNRAS 549, stag836 (2026)"
 url = 'https://arxiv.org/html/2510.01033'
 description = (

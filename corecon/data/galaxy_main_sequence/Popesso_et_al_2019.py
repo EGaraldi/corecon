@@ -1,4 +1,4 @@
-dictionary_tag = 'Popesso et al. 2019 (IR main-sequence evolution)'
+dictionary_tag = 'Popesso et al. 2019'
 reference = "Popesso, Morselli, Concas, Schreiber, Rodighiero, Cresci, et al.; MNRAS 490, 5285 (2019)"
 url = 'https://arxiv.org/html/1909.07760'
 description = (

@@ -1,4 +1,4 @@
-dictionary_tag = 'Begley et al. 2025 (EXCELS)'
+dictionary_tag = 'Begley et al. 2025 (a)'
 reference = "Begley, McLure, Cullen, Carnall, Stanton, Scholte, et al.; MNRAS 545, staf1995 (2026)"
 url = 'https://arxiv.org/html/2509.26591'
 description = (

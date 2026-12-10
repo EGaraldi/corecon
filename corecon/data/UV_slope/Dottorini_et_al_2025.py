@@ -1,4 +1,4 @@
-dictionary_tag = 'Dottorini et al. 2025 (JWST spectroscopic UV slopes)'
+dictionary_tag = 'Dottorini et al. 2025'
 reference = "Dottorini, Calabr\\`{o}, Pentericci, Mascia, Llerena, Napolitano, et al.; A\\&A 698, A234 (2025)"
 url = 'https://doi.org/10.1051/0004-6361/202453267'
 description = (

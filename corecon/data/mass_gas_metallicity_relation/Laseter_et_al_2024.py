@@ -1,4 +1,4 @@
-dictionary_tag = 'Laseter et al. (2024), JADES and ERO direct oxygen abundances'
+dictionary_tag = 'Laseter et al. 2024'
 reference = "Laseter, Maseda, Curti, Maiolino, D'Eugenio, Cameron, et al.; A\\&A 681, A70 (2024)"
 url = 'https://arxiv.org/html/2306.03120'
 description = (

@@ -1,4 +1,4 @@
-dictionary_tag = 'Lu et al. 2022 (SHELLQs sightline means)'
+dictionary_tag = 'Lu et al. 2022'
 reference = "Lu, Goto, Hashimoto, Santos, Wong, Kim, et al.; MNRAS 517, 1264 (2022)"
 url = 'https://doi.org/10.1093/mnras/stac2681'
 description = (

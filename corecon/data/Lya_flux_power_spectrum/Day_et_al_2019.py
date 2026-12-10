@@ -1,4 +1,4 @@
-dictionary_tag = 'Day, Tytler & Kambalur 2019 (HIRES corrected P1D)'
+dictionary_tag = 'Day et al. 2019'
 reference = "Day, Tytler, Kambalur; MNRAS 489, 2536 (2019)"
 url = 'https://doi.org/10.1093/mnras/stz2214'
 description = (

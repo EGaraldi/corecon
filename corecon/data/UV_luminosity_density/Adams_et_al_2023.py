@@ -1,4 +1,4 @@
-dictionary_tag = "Adams et al. 2023b"
+dictionary_tag = "Adams et al. 2023"
 
 reference = "Adams, Conselice, Austin, Harvey, Ferreira et al.; arXiv (2023)"
 

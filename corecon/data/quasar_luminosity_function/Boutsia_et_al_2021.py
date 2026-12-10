@@ -1,4 +1,4 @@
-dictionary_tag = 'Boutsia et al. 2021 (QUBRICS bright quasars)'
+dictionary_tag = 'Boutsia et al. 2021'
 reference = "Boutsia, Grazian, Fontanot, Giallongo, Menci, Calderone, et al.; ApJ 912, 111 (2021)"
 url = 'https://doi.org/10.3847/1538-4357/abedb5'
 description = (

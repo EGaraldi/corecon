@@ -1,4 +1,4 @@
-dictionary_tag         = "Boyett et al. 2023 (subm.)"
+dictionary_tag         = "Boyett et al. 2023"
 
 reference              = "Boyett, Trenti, Leethochawalit, Calabro, Metha, Roberts-Borsani"
 

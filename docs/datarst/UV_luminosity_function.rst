@@ -66,11 +66,11 @@ Data sources
 
    <a href="https://arxiv.org/html/2604.23823" target="_blank">Atek et al. 2026</a>
 
-* |Bhatawdekar et al. 2019 (MACS0416 UVLF)|
+* |Bhatawdekar et al. 2019|
 
-.. |Bhatawdekar et al. 2019 (MACS0416 UVLF)| raw:: html
+.. |Bhatawdekar et al. 2019| raw:: html
 
-   <a href="https://arxiv.org/html/1807.07580" target="_blank">Bhatawdekar et al. 2019 (MACS0416 UVLF)</a>
+   <a href="https://arxiv.org/html/1807.07580" target="_blank">Bhatawdekar et al. 2019</a>
 
 * |Bouwens et al. 2015|
 
@@ -90,11 +90,11 @@ Data sources
 
    <a href="https://iopscience.iop.org/article/10.3847/1538-4357/aa70a4" target="_blank">Bouwens et al. 2017</a>
 
-* |Bouwens et al. 2021 (HST blank and parallel fields)|
+* |Bouwens et al. 2021|
 
-.. |Bouwens et al. 2021 (HST blank and parallel fields)| raw:: html
+.. |Bouwens et al. 2021| raw:: html
 
-   <a href="https://arxiv.org/html/2102.07775" target="_blank">Bouwens et al. 2021 (HST blank and parallel fields)</a>
+   <a href="https://arxiv.org/html/2102.07775" target="_blank">Bouwens et al. 2021</a>
 
 * |Bouwens et al. 2022|
 
@@ -132,11 +132,11 @@ Data sources
 
    <a href="https://ui.adsabs.harvard.edu/abs/2023arXiv230810932C/abstract" target="_blank">Casey et al. 2023</a>
 
-* |Castellano et al. 2015|
+* |Castellano et al. 2016|
 
-.. |Castellano et al. 2015| raw:: html
+.. |Castellano et al. 2016| raw:: html
 
-   <a href="https://iopscience.iop.org/article/10.3847/2041-8205/818/1/L3" target="_blank">Castellano et al. 2015</a>
+   <a href="https://iopscience.iop.org/article/10.3847/2041-8205/818/1/L3" target="_blank">Castellano et al. 2016</a>
 
 * |Chemerynska et al. 2024|
 
@@ -150,11 +150,11 @@ Data sources
 
    <a href="https://arxiv.org/html/2509.24881" target="_blank">Chemerynska et al. 2026</a>
 
-* |Curtis-Lake et al. 2026 (JADES DR4 spectroscopy)|
+* |Curtis-Lake et al. 2026|
 
-.. |Curtis-Lake et al. 2026 (JADES DR4 spectroscopy)| raw:: html
+.. |Curtis-Lake et al. 2026| raw:: html
 
-   <a href="https://arxiv.org/html/2510.01033" target="_blank">Curtis-Lake et al. 2026 (JADES DR4 spectroscopy)</a>
+   <a href="https://arxiv.org/html/2510.01033" target="_blank">Curtis-Lake et al. 2026</a>
 
 * |Donnan et al. 2023a|
 
@@ -228,11 +228,11 @@ Data sources
 
    <a href="https://arxiv.org/pdf/2207.11740.pdf" target="_blank">Kauffmann et al. 2022</a>
 
-* |Kreilgaard et al. 2026 (BEACON DR2)|
+* |Kreilgaard et al. 2026|
 
-.. |Kreilgaard et al. 2026 (BEACON DR2)| raw:: html
+.. |Kreilgaard et al. 2026| raw:: html
 
-   <a href="https://arxiv.org/html/2604.17963" target="_blank">Kreilgaard et al. 2026 (BEACON DR2)</a>
+   <a href="https://arxiv.org/html/2604.17963" target="_blank">Kreilgaard et al. 2026</a>
 
 * |Leethochawalit et al. 2023|
 
@@ -342,11 +342,11 @@ Data sources
 
    <a href="https://arxiv.org/html/2510.00945" target="_blank">Varadaraj et al. 2026</a>
 
-* |Weibel et al. 2026 (PANORAMIC UV luminosity function)|
+* |Weibel et al. 2026|
 
-.. |Weibel et al. 2026 (PANORAMIC UV luminosity function)| raw:: html
+.. |Weibel et al. 2026| raw:: html
 
-   <a href="https://arxiv.org/html/2507.06292" target="_blank">Weibel et al. 2026 (PANORAMIC UV luminosity function)</a>
+   <a href="https://arxiv.org/html/2507.06292" target="_blank">Weibel et al. 2026</a>
 
 * |Whitler et al. 2025|
 

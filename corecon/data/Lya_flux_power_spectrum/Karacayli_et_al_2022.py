@@ -1,4 +1,4 @@
-dictionary_tag = 'Karacayli et al. 2022 (KODIAQ SQUAD XQ-100 conservative)'
+dictionary_tag = 'Karacayli et al. 2022'
 reference = "Kara\\c{c}ayl\\i{}, Padmanabhan, Font-Ribera, Ir\\v{s}i\\v{c}, Walther, Brooks, et al.; MNRAS 509, 2842 (2022)"
 url = 'https://arxiv.org/html/2108.10870'
 description = (

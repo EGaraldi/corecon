@@ -1,4 +1,4 @@
-dictionary_tag = "Umeda et al. 2023 (subm.)"
+dictionary_tag = "Umeda et al. 2023"
 
 reference   = "Umeda, Ouchi, Nakajima, Harikane, Ono, Xu, Isobe, Zhang; arXiv:2306.00487"
  

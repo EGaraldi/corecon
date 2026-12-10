@@ -1,4 +1,4 @@
-dictionary_tag         = "Castellano et al. 2015"
+dictionary_tag         = "Castellano et al. 2016"
 
 reference              = "Castellano, Dayal, Pentericci, Fontana, Hutter, et al.; ApJL. 818, L3 (2016)"
 

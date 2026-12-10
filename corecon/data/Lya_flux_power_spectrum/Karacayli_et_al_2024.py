@@ -1,4 +1,4 @@
-dictionary_tag = 'Karacayli et al. 2024 (DESI early QMLE)'
+dictionary_tag = 'Karacayli et al. 2024'
 reference = "Kara\\c{c}ayl\\i{}, Martini, Guy, Ravoux, Abdul Karim, Armengaud, et al.; MNRAS 528, 3941 (2024)"
 url = 'https://doi.org/10.5281/zenodo.8007370'
 description = (

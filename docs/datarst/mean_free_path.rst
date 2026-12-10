@@ -48,11 +48,11 @@ Data sources
 
    <a href="https://ui.adsabs.harvard.edu/abs/2021MNRAS.508.1853B/abstract" target="_blank">Becker et al. 2021</a>
 
-* |Bosman et al. 2021 (subm.)|
+* |Bosman et al. 2021|
 
-.. |Bosman et al. 2021 (subm.)| raw:: html
+.. |Bosman et al. 2021| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2021arXiv210812446B/abstract" target="_blank">Bosman et al. 2021 (subm.)</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2021arXiv210812446B/abstract" target="_blank">Bosman et al. 2021</a>
 
 * |D'Aloisio et al. 2018|
 

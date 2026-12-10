@@ -1,4 +1,4 @@
-dictionary_tag = 'Lopez et al. 2026 (Gamma HI + CMB emissivity)'
+dictionary_tag = 'Lopez et al. 2026'
 reference = "Lopez, D'Aloisio, Cain; arXiv:2610.28765 (2026)"
 url = 'https://arxiv.org/html/2610.28765'
 description = (

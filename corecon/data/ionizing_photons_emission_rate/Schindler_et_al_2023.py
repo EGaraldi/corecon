@@ -1,4 +1,4 @@
-dictionary_tag = 'Schindler et al. 2023 (quasars only)'
+dictionary_tag = 'Schindler et al. 2023'
 reference = "Schindler, Ba\\~{n}ados, Connor, Decarli, Fan, Farina, et al.; ApJ 943, 67 (2023)"
 url = 'https://arxiv.org/html/2212.04179'
 description = (

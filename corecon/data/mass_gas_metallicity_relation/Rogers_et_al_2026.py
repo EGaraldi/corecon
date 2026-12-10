@@ -1,4 +1,4 @@
-dictionary_tag = 'Rogers et al. (2026), CECILIA direct oxygen abundances'
+dictionary_tag = 'Rogers et al. 2026'
 reference = "Rogers, Strom, Rudie, Trainor, von Raesfeld, Raptis, et al.; ApJL 997, L44 (2026)"
 url = 'https://arxiv.org/html/2509.18257'
 description = (

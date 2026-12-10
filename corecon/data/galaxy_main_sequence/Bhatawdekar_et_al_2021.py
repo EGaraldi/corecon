@@ -1,4 +1,4 @@
-dictionary_tag = 'Bhatawdekar and Conselice 2021'
+dictionary_tag = 'Bhatawdekar & Conselice 2021'
 reference = 'Bhatawdekar, Conselice; ApJ 909, 144 (2021)'
 url = 'https://arxiv.org/html/2006.00013'
 description = (

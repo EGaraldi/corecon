@@ -54,17 +54,17 @@ Data sources
 
    <a href="https://arxiv.org/pdf/2203.04934" target="_blank">Calabro et al. 2022</a>
 
-* |Camps-Farina et al. 2021 (CALIFA fossil-record evolution)|
+* |Camps-Farina et al. 2021|
 
-.. |Camps-Farina et al. 2021 (CALIFA fossil-record evolution)| raw:: html
+.. |Camps-Farina et al. 2021| raw:: html
 
-   <a href="https://arxiv.org/html/2011.01229" target="_blank">Camps-Farina et al. 2021 (CALIFA fossil-record evolution)</a>
+   <a href="https://arxiv.org/html/2011.01229" target="_blank">Camps-Farina et al. 2021</a>
 
-* |Chartab et al. 2024 (LATIS)|
+* |Chartab et al. 2024|
 
-.. |Chartab et al. 2024 (LATIS)| raw:: html
+.. |Chartab et al. 2024| raw:: html
 
-   <a href="https://arxiv.org/html/2310.12200" target="_blank">Chartab et al. 2024 (LATIS)</a>
+   <a href="https://arxiv.org/html/2310.12200" target="_blank">Chartab et al. 2024</a>
 
 * |Cullen et al. 2019|
 
@@ -84,11 +84,11 @@ Data sources
 
    <a href="https://arxiv.org/html/2109.06044" target="_blank">Kashino et al. 2022</a>
 
-* |Looser et al. 2024 (MaNGA stellar FMR)|
+* |Looser et al. 2024|
 
-.. |Looser et al. 2024 (MaNGA stellar FMR)| raw:: html
+.. |Looser et al. 2024| raw:: html
 
-   <a href="https://arxiv.org/pdf/2401.08769" target="_blank">Looser et al. 2024 (MaNGA stellar FMR)</a>
+   <a href="https://arxiv.org/pdf/2401.08769" target="_blank">Looser et al. 2024</a>
 
 * |Saracco et al. 2023|
 

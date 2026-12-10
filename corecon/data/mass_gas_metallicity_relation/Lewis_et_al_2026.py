@@ -1,4 +1,4 @@
-dictionary_tag = 'Lewis et al. 2026 (RUBIES intrinsic MZR)'
+dictionary_tag = 'Lewis et al. 2026'
 reference = "Lewis, Maseda, de Graaff, Leja, Wang, Rix, et al.; ApJ 1005, 159 (2026)"
 url = 'https://arxiv.org/html/2512.03134'
 description = (

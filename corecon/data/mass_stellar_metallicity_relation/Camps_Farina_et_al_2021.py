@@ -1,4 +1,4 @@
-dictionary_tag = 'Camps-Farina et al. 2021 (CALIFA fossil-record evolution)'
+dictionary_tag = 'Camps-Farina et al. 2021'
 reference = "Camps-Fari\\~{n}a, Sanchez, Lacerda, Carigi, Garc\\'{i}a-Benito, Mast, et al.; MNRAS 504, 3478 (2021)"
 url = 'https://arxiv.org/html/2011.01229'
 description = (

@@ -1,4 +1,4 @@
-dictionary_tag = 'Felicioni et al. 2026 (cluster fields, redshift bins)'
+dictionary_tag = 'Felicioni et al. 2026 (redshift bins)'
 reference = "Felicioni, Brada\\v{c}, Asada, Martis, Sarrouh, Desprez, et al.; A\\&A 714, A220 (2026)"
 url = 'https://arxiv.org/html/2602.17499'
 description = (

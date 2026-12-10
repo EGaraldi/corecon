@@ -1,4 +1,4 @@
-dictionary_tag         = "bunker et al. 2023 (subm)"
+dictionary_tag         = "Bunker et al. 2023"
 
 reference              = "Bunker, Saxena, Cameron, Willott, Curtis-Lake, Jakobsen, et al., subm."
 

@@ -1,4 +1,4 @@
-dictionary_tag = 'Stanton et al. 2026 (EXCELS direct)'
+dictionary_tag = 'Stanton et al. 2026'
 reference = "Stanton, Cullen, Carnall, Scholte, Arellano-C\\'{o}rdova, Shapley, et al.; MNRAS 547, stag449 (2026)"
 url = 'https://arxiv.org/html/2511.00705'
 description = (
