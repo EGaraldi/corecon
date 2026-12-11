@@ -1,6 +1,6 @@
 dictionary_tag = "Pagano et al. 2020"
 
-reference = "Pagano, Delouis, Mottet, Puget, Vibert; A&A 635, 99 (2020)"
+reference = "Pagano, Delouis, Mottet, Puget, Vibert; A&A 635, A99 (2020)"
 
 url = "https://ui.adsabs.harvard.edu/abs/2020A%26A...635A..99P/abstract"
 

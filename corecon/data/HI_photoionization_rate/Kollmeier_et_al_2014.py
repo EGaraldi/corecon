@@ -5,7 +5,7 @@ reference   = "Kollmeier, Weinberg, Oppenheimer, Haardt, Katz, Davé, et al; ApJ
 url         = "https://ui.adsabs.harvard.edu/abs/2014ApJ...789L..32K/abstract"
 
 description = \
-"""Obtained by matching Ly-a forest statistics with SPH simulations
+"""Obtained by matching COS Ly-alpha forest column density distribution statistics at z=0.1 with SPH simulations (corresponding to 5 x HM12 in Figure 1 and Section 3; no uncertainty reported).
 """
 
 data_structure = "points" #grid or points
@@ -18,7 +18,7 @@ dimensions_descriptors = ["redshift"]
 
 axes        = [0.1]
 
-values      = [2.2e-13]
+values      = [1.78e-13]
 
 err_up      = [0.0]
 

@@ -6,7 +6,8 @@ description = (
     'with the fiducial AURORA dust model. The full sample and its high-redshift subset share '
     'galaxies. Error columns store the percentile spread. The full-sample redshift is the survey '
     'median, and the subset redshift is the selection-range midpoint. Data taken from the '
-    'full-sample and high-redshift medians in Section IV and the Section VII summary.'
+    'full-sample and high-redshift medians in Section 6.2 (with survey median redshift z = 2.70 '
+    'from Section 2.3 and sample selection from Section 3.2).'
 )
 data_structure = 'points'
 extracted = False

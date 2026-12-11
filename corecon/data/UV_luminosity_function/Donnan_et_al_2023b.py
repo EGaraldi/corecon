@@ -6,7 +6,8 @@ url                    = "https://ui.adsabs.harvard.edu/abs/2023MNRAS.520.4554D/
 
 description            = \
 """
-From NIRCam observations of the HUDF and GOOD-S fields, resulting in a total of 6 candidates at z>10.5
+From NIRCam observations of the HUDF and GOODS-S fields, resulting in a total of 6 candidates at z>=9.5
+(4 detected at 8sigma in F182M are used to compute the LF bin over 9.5 <= z <= 13.5 and M_UV = -19.2 +/- 0.5).
 """
 
 data_structure         = "points" #grid or points
@@ -25,9 +26,9 @@ err_up                 = [0.26362458]
 
 err_down               = [0.35007939]
 
-err_left               = [[1.5, 1.07]]
+err_left               = [[1.7, 0.5]]
 
-err_right              = [[2.3, 0.4]]
+err_right              = [[2.3, 0.5]]
 
 upper_lim              = False
 

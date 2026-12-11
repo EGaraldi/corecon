@@ -1,12 +1,15 @@
 dictionary_tag         = "Simmonds et al. 2023"
 
-reference              = "Simmonds, Tacchella, Maseda, Williams, Baker, Witte, et al. subm."
+reference              = "Simmonds, Tacchella, Maseda, Williams, Baker, Witten, et al., MNRAS 523, 5468 (2023)"
 
-url                    = "https://ui.adsabs.harvard.edu/abs/20223MNRAS.tmp.1726S/abstract"
+url                    = "https://ui.adsabs.harvard.edu/abs/2023MNRAS.523.5468S/abstract"
 
 description            = \
 """
 From LAEs at 5.4 < z < 6.6 (robustly assigned from MUSE deep fields). LAEs are part of the JEMS survey from JWST.
+Following Table 2, three galaxies marked with asterisks (IDs 9*, 25*, and 26*; 0-based indices 8, 24, and 25) are
+flagged as lower limits on L(H-alpha) and xi_ion,0 (note that Sections 2.1 and 4 of the paper text refer to ID #12
+instead of #25 alongside #9 and #26).
 """
 
 data_structure         = "points" #grid or points
@@ -35,7 +38,9 @@ err_down               = [0.11, 0.12, 0.02, 0.05, 0.1 , 0.07, 0.08, 0.09, 0.1 , 
 
 upper_lim              = False
 
-lower_lim              = False
+lower_lim              = [False, False, False, False, False, False, False, False,  True, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False,  True,  True, False, False, False, False]
 
 beta                   = [-1.6 , -1.84, -2.07, -1.95, -1.47, -1.75, -1.83, -2.24, -2.05,
 			  -2.26, -1.93, -2.43, -2.03, -2.35, -1.95, -2.66, -2.24, -1.78,

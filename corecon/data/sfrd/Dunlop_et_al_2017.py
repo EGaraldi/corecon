@@ -7,11 +7,11 @@ description = (
     'the HST galaxy detections. One total estimate uses the external UV luminosity function '
     'integrated to M\\_UV=-15 for the visible contribution. These estimates share galaxy data and '
     'the same obscured component. The series axis identifies the source series. Data taken from '
-    'Section 8.2 and Figure 14 (ALMA-only obscured series shared by the two panels) (HUDF obscured '
-    'ALMA). Section 8.2 and Figure 14 (Left panel, total of ALMA and directly detected HST '
-    'galaxies) (HUDF total HUDF). Section 8.2 and Figure 14 (Right panel, total using the visible '
+    'Section 8.3 and Figure 14 (ALMA-only obscured series shared by the two panels) (HUDF obscured '
+    'ALMA). Section 8.3 and Figure 14 (Left panel, total of ALMA and directly detected HST '
+    'galaxies) (HUDF total HUDF). Section 8.3 and Figure 14 (Right panel, total using the visible '
     'UV luminosity function integrated to M\\_UV = -15) (HUDF total with UVLF to UV magnitude -15). '
-    'Section 8.2 and Figure 14 (Left panel, visible contribution from directly detected HST '
+    'Section 8.3 and Figure 14 (Left panel, visible contribution from directly detected HST '
     'galaxies) (HUDF visible HUDF UV).'
 )
 data_structure = 'points'
@@ -38,22 +38,22 @@ axes = [
     [4.5, 'HUDF visible HUDF UV'],
 ]
 values = [
-    -1.5298, -1.407, -2.0211, -2.8281,
-    -1.2491, -1.1702, -1.6351, -2.493,
-    -1.2491, -1.1088, -1.5123, -2.0561,
-    -3.3719, -2.4158, -2.4421, -2.5772, -3.4684,
+    -1.2649, -1.2035, -1.5106, -1.9141,
+    -1.1246, -1.0851, -1.3175, -1.7465,
+    -1.1246, -1.0544, -1.2561, -1.528,
+    -2.186, -1.7079, -1.721, -1.7886, -2.2342,
 ]
 err_up = [
-    0.1404, 0.0702, 0.1754, 0.2544,
-    0.0702, 0.0351, 0.1053, 0.1965,
-    0.0702, 0.0439, 0.114, 0.1456,
-    0.0965, 0.0877, 0.0702, 0.0737, 0.1053,
+    0.0702, 0.0351, 0.0877, 0.1272,
+    0.0351, 0.0175, 0.0527, 0.0983,
+    0.0351, 0.022, 0.057, 0.0728,
+    0.0483, 0.0439, 0.0351, 0.0369, 0.0527,
 ]
 err_down = [
-    0.1316, 0.0614, 0.1754, 0.3772,
-    0.0789, 0.0526, 0.114, 0.2386,
-    0.0789, 0.0649, 0.114, 0.1316,
-    0.0877, 0.0877, 0.0702, 0.0632, 0.0965,
+    0.0658, 0.0307, 0.0877, 0.1886,
+    0.0394, 0.0263, 0.057, 0.1193,
+    0.0394, 0.0324, 0.057, 0.0658,
+    0.0439, 0.0439, 0.0351, 0.0316, 0.0483,
 ]
 upper_lim = False
 lower_lim = False

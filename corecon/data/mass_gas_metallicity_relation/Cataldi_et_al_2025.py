@@ -3,8 +3,9 @@ reference = "Cataldi, Belfiore, Curti, Moreschini, Mannucci, D'Amato, et al.; A\
 url = 'https://arxiv.org/html/2504.03839'
 description = (
     'MARTA cosmic-noon auroral-line sample. Retains the reported direct-method abundances and '
-    'asymmetric intervals. Stellar mass is log10 in solar masses and oxygen abundance is '
-    '12+log(O/H). '
+    'primary symmetric uncertainties (Table 2 also lists alternative symmetric uncertainties in '
+    'parentheses propagating sigma(E(B-V))). Stellar mass is log10 in solar masses and oxygen '
+    'abundance is 12+log(O/H). '
     'Data taken from Table 2.'
 )
 data_structure = 'points'

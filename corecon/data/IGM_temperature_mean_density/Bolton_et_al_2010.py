@@ -6,7 +6,10 @@ url                    = "https://academic.oup.com/mnras/article/406/1/612/10776
 
 description            = \
 """
-Obtained combining a R=40000 KECK/Hires spectrum with hydrodynamical simulations.
+Obtained from Doppler widths of Ly-alpha absorption lines in the proximity zone of the z = 6 quasar SDSS J0818+1722,
+combining an R = 40000 Keck/HIRES spectrum with hydrodynamical simulations. Note that this constraint probes the
+locally He II photo-heated quasar proximity zone rather than the general IGM. 68% (95%) confidence intervals are
+stored in err_up/err_down (err_up2/err_down2).
 """
 
 data_structure         = "grid" #grid or points
@@ -25,9 +28,9 @@ err_up                 = [5000]
 
 err_down               = [6900]
 
-err_up2                = None
+err_up2                = [9200]
 
-err_down2              = None
+err_down2              = [9300]
 
 upper_lim              = [False]
 

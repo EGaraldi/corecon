@@ -1,12 +1,12 @@
 dictionary_tag         = "Willott et al. 2023"
 
-reference              = "Willott, Desprez, Asada, Sarrouch, Abraham, Bradac, Brammer, et al.; arXiv (2023)"
+reference              = "Willott, Desprez, Asada, Sarrouh, Abraham, Bradac, Brammer, et al.; ApJ 966, 74 (2024)"
 
-url                    = "https://ui.adsabs.harvard.edu/abs/2023arXiv231112234W/abstract"
+url                    = "https://iopscience.iop.org/article/10.3847/1538-4357/ad35bc"
 
 description            = \
 """
-Fro ma sample of 158 galaxies at z>7.5 identified using 12-14 NIRCam filters, as part of the CANUCS survey.
+From a sample of 158 galaxies at z>7.5 identified using 12-14 NIRCam filters, as part of the CANUCS survey.
 """
 
 data_structure         = "points" #grid or points

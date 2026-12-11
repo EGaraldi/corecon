@@ -1,6 +1,6 @@
 dictionary_tag         = "Gaikwad et al. 2020"
 
-reference              = "Gaikwad, Rauch, Haenelth, Puchwein, Bolton, Keating, Kulkarni, Irsic, et al., MNRAS 494, 5091 (2020)"
+reference              = "Gaikwad, Rauch, Haehnelt, Puchwein, Bolton, Keating, Kulkarni, Irsic, et al., MNRAS 494, 5091 (2020)"
 
 url                    = "https://ui.adsabs.harvard.edu/abs/2020MNRAS.494.5091G/abstract"
 

@@ -13,7 +13,7 @@ Stellar metallicity as function of galaxy stellar mass
 
 
 **Required fields**: 
-"redshift", "stellar mass"
+"redshift", "log stellar mass [Msun]"
 
 
     

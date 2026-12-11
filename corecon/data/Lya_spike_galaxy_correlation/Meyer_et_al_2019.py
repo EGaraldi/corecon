@@ -6,8 +6,8 @@ url                    = "https://academic.oup.com/mnras/article/483/1/19/515947
 
 description            = \
 """
-From a sample of 25 high signal-to-noise ratio QSO spectra 150 CIV absorbers are identified at 4.5 < z < 6.2. They are used to determine the
-correlation of CIV-absorber systems with transmission spikes in the Ly-a forest.
+From a sample of 25 high signal-to-noise ratio QSO spectra 150 CIV absorbers are identified at 4.5 < z < 6.2. The 38-absorber Sample alpha (mean redshift <z_CIV> = 5.18) is used to determine the
+correlation of CIV-absorber systems with transmission spikes in the Ly-a forest (Figure 8). Comoving bin centers (1.25 to 31.25 cMpc/h, half-width 1.25 cMpc/h) are converted to proper Mpc using <z_CIV> = 5.18 and Planck 2015 h = 0.6774.
 """
 
 data_structure         = "grid" #grid or points
@@ -18,7 +18,7 @@ ndim                   = 2
 
 dimensions_descriptors = ["redshift", "proper distance [pMpc]"]
 
-axes                   = [[5.4], [0.28, 0.86, 1.43, 2.0 , 2.57, 3.14, 3.72, 4.29, 4.86, 5.43, 6.0 ,6.57, 7.15]]
+axes                   = [[5.18], [0.30, 0.90, 1.49, 2.09, 2.69, 3.28, 3.88, 4.48, 5.08, 5.67, 6.27, 6.87, 7.46]]
 
 values                 = [[-0.706173, -0.303704,  0.017284, -0.040741,  0.277778,  0.116049, 0.246914,  0.030864, \
                            0.185185,  0.166667,  0.158025,  0.109877, 0.045679]]
@@ -33,6 +33,6 @@ upper_lim              = False
 
 lower_lim              = False
 
-err_left               = 0.29 
+err_left               = 0.30
 
-err_right              = 0.29
+err_right              = 0.30

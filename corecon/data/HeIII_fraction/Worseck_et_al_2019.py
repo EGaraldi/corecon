@@ -1,12 +1,13 @@
 dictionary_tag         = "Worseck et al. 2019"
 
-reference              = "Worseck, Davies, Hennawi, Prochaska; ApJ. 875, 11 (2019)"
+reference              = "Worseck, Davies, Hennawi, Prochaska; ApJ. 875, 111 (2019)"
 
 url                    = "https://iopscience.iop.org/article/10.3847/1538-4357/ab0fa1"
 
 description            = \
 """
-Measurements in 16 HeII-transparent QSOs observed with HST/COS.
+Median He III fractions (1 - x_HeII) in ionized regions from Table 6, inferred from the combined sample of 24 HeII-transparent QSO sightlines observed with HST/COS (16 new/reanalyzed + 8 from Worseck et al. 2016).
+Note: Table 6 reports the median x_HeII in ionized regions rather than the global volume-averaged He III filling factor; asymmetric 1-sigma errors and 1-sigma upper limits (from 84th-percentile upper limits on Gamma_HeII) are reported.
 """
 
 data_structure         = "points" #grid or points

@@ -2,8 +2,9 @@ dictionary_tag = 'Bhatawdekar & Conselice 2021'
 reference = 'Bhatawdekar, Conselice; ApJ 909, 144 (2021)'
 url = 'https://arxiv.org/html/2006.00013'
 description = (
-    'Median SED-derived star formation rate in each stellar- mass bin in lensed MACSJ0416 and its '
-    'parallel field. Data taken from Section IV.6 and Figure 9.'
+    'Median dust-corrected, demagnified UV star formation rate (from rest-frame UV luminosity via '
+    'Kennicutt 1998 and Meurer 1999, following Bhatawdekar et al. 2019) in each stellar-mass bin '
+    'in lensed MACSJ0416 and its parallel field. Data taken from Section 4.6 and Figure 9.'
 )
 data_structure = 'points'
 extracted = True

@@ -1,8 +1,8 @@
 dictionary_tag         = "Madau & Dickinson 2014"
 
-reference              = "https://www.annualreviews.org/doi/10.1146/annurev-astro-081811-125615"
+reference              = "Madau, Dickinson; ARA&A 52, 415 (2014)"
 
-url                    = "Madau, Dickinson; ARA&A 52, 415 (2014)"
+url                    = "https://www.annualreviews.org/doi/10.1146/annurev-astro-081811-125615"
 
 description            = \
 """

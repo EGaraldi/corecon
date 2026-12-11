@@ -1,12 +1,14 @@
 dictionary_tag         = "Finkelstein et al. 2022"
 
-reference              = "Finkelstein, Bagley, Haro, Dickinson, Ferguson, Kartaltepe, Papovich, et al.; arXiv (2022)"
+reference              = "Finkelstein, Bagley, Arrabal Haro, Dickinson, Ferguson, Kartaltepe, Papovich, et al.; ApJL 940, L55 (2022)"
 
-url                    = "https://arxiv.org/pdf/2207.12474.pdf"
+url                    = "https://ui.adsabs.harvard.edu/abs/2022ApJ...940L..55F/abstract"
 
 description            = \
 """
-Based on a single galaxy candidate in the JWST's CEERS survey with photometric redshift z=14.3 detected in 5 filters at >5sigma significance. 
+Based on a single galaxy candidate ("Maisie's Galaxy") in the JWST CEERS survey with fiducial photometric
+redshift z = 11.8 (+0.2/-0.3) and M_UV = -20.32 (+0.08/-0.06) (Table 2). The rough number density is computed
+over a top-hat selection volume spanning 11.5 < z < 12.5 with Poisson uncertainties (Section 5.2).
 """
 
 data_structure         = "points" #grid or points
@@ -17,17 +19,17 @@ ndim                   = 2
 
 dimensions_descriptors = ["redshift", "M_UV"]
 
-axes                   = [[14.3, -20.3]]
+axes                   = [[11.8, -20.32]]
 
-values                 = [-5.1249]
+values                 = [-4.69897000]
 
-err_up                 = [0.3554]
+err_up                 = [0.51851394]
 
-err_down               = [0.0827]
+err_down               = [0.82390874]
 
-err_right              = [0.1]
+err_right              = [[0.2, 0.08]]
 
-err_left               = [0.1]
+err_left               = [[0.3, 0.06]]
 
 upper_lim              = False
 

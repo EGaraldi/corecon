@@ -1,13 +1,13 @@
 dictionary_tag         = "Franco et al. 2023"
 
-reference              = "Franco, Akins, Casey, Finkelstein, Shuntov, et al., subm."
+reference              = "Franco, Akins, Casey, Finkelstein, Shuntov, et al., ApJ 973, 23 (2024)"
 
-url                    = "https://ui.adsabs.harvard.edu/abs/2023arXiv230800751F/abstract"
+url                    = "https://ui.adsabs.harvard.edu/abs/2024ApJ...973...23F/abstract"
 
 description            = \
 """
 Data from 15 galaxy candidates at z>9 in the initial COSMOS-Web JWST observations (77 arcmin^2) through four 
-NIRCam filters (F115W, F150W, F277W, F444W) with an overlap with MIRI (F770W) of 8.7 arcmin2
+NIRCam filters (F115W, F150W, F277W, F444W) with an overlap with MIRI (F770W) of 8.7 arcmin^2.
 """
 
 data_structure         = "points" #grid or points
@@ -56,4 +56,4 @@ SFR                    = [13.1,  8.7,  8. ,  6.2,  5.1,  5.8,  6.4,  8.1,  4.4, 
 
 err_up_SFR             = [2.5, 7.2, 3. , 1.9, 1.2, 1.1, 1.9, 3.2, 1.3, 5.3, 1.6, 0.6, 0.8, 1. , 0.3]
 
-err_down_SFR           = [2.5, 7.2, 3. , 1.9, 1.2, 1.1, 1.9, 3.2, 1.3, 5.3, 1.6, 0.6, 0.8, 1. , 0.3]
+err_down_SFR           = [2.8, 7.0, 3.8, 1.6, 1.1, 1.1, 1.2, 3.1, 1.6, 2.8, 2.3, 0.5, 1.0, 0.9, 0.7]

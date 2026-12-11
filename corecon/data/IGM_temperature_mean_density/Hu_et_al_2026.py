@@ -3,7 +3,7 @@ reference = "Hu, Khaire, Hennawi, Tripp, Onorbe, Walther, et al.; arXiv:2606.050
 url = 'https://arxiv.org/html/2606.05006'
 description = (
     'Joint absorber fit to HST/COS quasar spectra. Temperatures are in kelvin. The correlated '
-    'photoionization rates are in C472. '
+    'photoionization rates are in the HI_photoionization_rate field ("Hu et al. 2026"). '
     'Data taken from Table 2.'
 )
 data_structure = 'points'

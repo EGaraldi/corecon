@@ -2,10 +2,12 @@ dictionary_tag = 'Pahl et al. 2025 (c)'
 reference = "Pahl, Topping, Shapley, Sanders, Reddy, Clarke, et al.; ApJ 981, 134 (2025)"
 url = 'https://arxiv.org/html/2407.03399'
 description = (
-    'Median Balmer/UV log10 xi\\_ion,0 in Hz/erg for the three bins in the combined JADES and CEERS '
-    'NIRSpec sample. The errors span the central 68\\% of each galaxy distribution. The corrected '
-    'source identifier differs from the audit link. '
-    'Data taken from Section 4 and Figure 3.'
+    'Median Balmer/UV log10 xi\\_ion,0 in Hz/erg for the three redshift bins in the combined '
+    'JADES and CEERS NIRSpec sample. The vertical errors (err_up, err_down) span the central '
+    '68\\% (16th-84th percentiles) of each bin\'s log10 xi\\_ion,0 distribution, while the '
+    'horizontal errors (err_left, err_right) indicate the full redshift bin edges '
+    '(1.06 < z <= 2.64, 2.64 < z <= 4.63, and 4.63 < z <= 6.71) around each bin median. '
+    'Data taken from Sections 3.2 and 4 and Figure 3.'
 )
 data_structure = 'points'
 extracted = False

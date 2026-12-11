@@ -5,7 +5,7 @@ description = (
     'Stellar metallicity from the far-UV composite spectra of star-forming galaxies, sensitive '
     "mainly to iron. The adopted representative redshift is the paper's z\\(\\sim\\)2.5. Uses the "
     '1-sigma posterior bounds. '
-    'Data taken from Section IV, Table 3 and Figure 8.'
+    'Data taken from Section 5.2, Table 3 and Figure 8.'
 )
 data_structure = 'points'
 extracted = False

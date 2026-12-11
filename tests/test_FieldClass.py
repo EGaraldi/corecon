@@ -17,7 +17,7 @@ def test_get_all_references():
                   'Bouwens, Oesch, Labbe, Illingworth, Fazio, et al.; ApJ. 830, 67 (2016)',
                   'Livermore, Finkelstein, Lotz; ApJ. 835, 113 (2017)',
                   'Harikane, Ouchi, Oguri, Ono, Nakajima, Isobe, Umeda, Mawatari, Zhang; ApJS 265, 5 (2023)',
-                  'Atek, Richard, Kneib, Jauzac, Schaerer, Clement, et al.; ApJ 800, 18 (2015)',
+                  'Atek, Richard, Jauzac, Kneib, Natarajan, Limousin, et al.; ApJ 814, 69 (2015)',
                   'Bouwens, Illingworth, Oesch, Naidu, van Leeuwen, Magee, MNRAS 523, 1009 (2023)',
                   'McLeod, McLure, Dunlop; MNRAS 459, 3812 (2016)',
                   'Donnan, McLeod, McLure, Dunlop, Carnall, Cullen, Magee; MNRAS 520, 4554 (2023)',
@@ -30,7 +30,7 @@ def test_get_all_references():
                   'Bowler, Jarvis, Dunlop, McLure, McLeod, et al.; MNRAS 493, 2059 (2020)',
                   'Leung, Bagley, Finkelstein, Ferguson, Koekemoer, Perez-Gonzalez, et al.; ApJL 954, L46 (2023)',
                   'Donnan, McLeod, Dunlop, McLure, Carnall, Begley, Cullen, et al.; MNRAS 518, 6011 (2023)',
-                  'Bouwens, Stefanon, Brammer, Oesch, Herard-Demanche, Illingworth, et al., MNRAS 523, 1936 (2023)',
+                  'Bouwens, Stefanon, Brammer, Oesch, Herard-Demanche, Illingworth, et al., MNRAS 523, 1036 (2023)',
                   'Castellano, Dayal, Pentericci, Fontana, Hutter, et al.; ApJL. 818, L3 (2016)',
                   'Oesch, Bouwens, Illingworth, Labbe, Stefanon; ApJ. 855, 105 (2018)',
                   'Bouwens, Illingworth, Ellis, Oesch, Stefanon; ApJ 940, 55 (2022)',
@@ -59,7 +59,7 @@ def test_get_all_urls():
             'https://iopscience.iop.org/article/10.3847/0004-637X/830/2/67',
             'https://iopscience.iop.org/article/10.3847/1538-4357/835/2/113',
             'https://iopscience.iop.org/article/10.3847/1538-4365/acaaa9',
-            'https://ui.adsabs.harvard.edu/abs/2015ApJ...800...18A/abstract',
+            'https://ui.adsabs.harvard.edu/abs/2015ApJ...814...69A/abstract',
             'https://ui.adsabs.harvard.edu/abs/2023MNRAS.523.1009B/',
             'https://academic.oup.com/mnras/article/459/4/3812/2624050',
             'https://ui.adsabs.harvard.edu/abs/2023MNRAS.520.4554D/abstract',
@@ -118,7 +118,7 @@ def test_filter_by_extracted():
     
     #We test that *at least* the following entries are returned. In this way, we do not have to update this test every time a 
     # new constraint is added (or a temporary one updated)
-    entries = ['Ishigaki et al. 2018',  'Atek et al. 2018', 'Atek et al. 2015', 'McLeod et al. 2016',  'Castellano et al. 2016']
+    entries = ['Ishigaki et al. 2018', 'Livermore et al. 2017', 'Atek et al. 2015', 'McLeod et al. 2016',  'Castellano et al. 2016']
     
     uvlf_ex = uvlf.filter_by_extracted(True)
 
@@ -135,8 +135,8 @@ def test_get_upper_limits():
 
     #We test that *at least* the following entries are returned. In this way, we do not have to update this test every time a 
     # new constraint is added (or a temporary one updated)
-    entries = ['Schenker et al. 2014','Sobacchi & Mesinger 2015', 'Schroeder et al. 2013', 'Mortlock et al. 2011', 'Mesinger et al. 2015', 'Mason et al. 2019', 
-            'Tilvi et al. 2014', 'Pentericci et al. 2014', 'Bosman et al. 2022', 'Yang et al. 2020b', 'Robertson et al. 2013', 'Hoag et al. 2019']
+    entries = ['Schenker et al. 2014', 'Bolton et al. 2011', 'Schroeder et al. 2013', 'Mortlock et al. 2011', 'Mesinger et al. 2015', 'Mason et al. 2019', 
+            'Tilvi et al. 2014', 'Pentericci et al. 2014', 'Bosman et al. 2022', 'Yang et al. 2020b']
 
     xHII_ul = xHII.get_upper_limits()
 
@@ -154,7 +154,7 @@ def test_get_lower_limits():
     #We test that *at least* the following entries are returned. In this way, we do not have to update this test every time a 
     # new constraint is added (or a temporary one updated)
     entries = ['Zhu et al. 2022', 'Ouchi et al. 2010', 'Chornock et al. 2013', 'Totani et al. 2006', 'Nakane et al. 2024',
-               'Lu et al. 2020', 'McGreer et al. 2011','McGreer et al. 2015']
+               'Lu et al. 2020', 'McGreer et al. 2011','McGreer et al. 2015', 'Sobacchi & Mesinger 2015']
 
     xHII_ll = xHII.get_lower_limits()
 

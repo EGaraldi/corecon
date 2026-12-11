@@ -6,11 +6,12 @@ url         = "https://ui.adsabs.harvard.edu/abs/2018MNRAS.473..560D/abstract"
 
 description = \
 """From the modeling of fluctuations of the large scatter in the Ly-alpha
-forest at z>5, assuming it comes from fluctuations in the UV background."""
+forest at z>5, assuming it comes from fluctuations in the UV background.
+Values correspond to the Fiducial mean-free-path model in Table 2."""
 
 data_structure         = "points" #grid or points
 
-extracted              = True
+extracted              = False
         
 ndim        = 1
 

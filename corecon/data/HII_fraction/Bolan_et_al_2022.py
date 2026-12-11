@@ -16,7 +16,7 @@ err_up/err_down and err_up2/err_down2 respectively.
 
 data_structure         = "grid" #grid or points
 
-extracted = True
+extracted = False
  
 ndim                   = 1
 

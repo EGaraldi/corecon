@@ -5,13 +5,11 @@ reference   = "Wyithe, Bolton, MNRAS 412, 1926 (2011)"
 url         = "https://academic.oup.com/mnras/article/412/3/1926/1056129"
 
 description = \
-"""From the proximity effect of 15 QSOs at 4.6 < z < 6.4. Gamma is derived by 
-pixel-by-pixel modeling of the combined radiation from the quasar and from the 
-background."""
+"""Derived from the mean Ly-alpha forest transmission and effective optical depth of Fan et al. (2006) combined with hydrodynamical simulation scaling relations from Bolton & Haehnelt (2007) (Section 7.2.1)."""
 
 data_structure         = "points" #grid or points
 
-extracted              = True
+extracted              = False
         
 ndim        = 1
 

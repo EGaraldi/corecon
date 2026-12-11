@@ -1,67 +1,68 @@
 dictionary_tag = "D'Aloisio et al. 2018"
 
-reference   = "D’Aloisio, McQuinn, Davies, Furlanetto; 473, 560 (2018)"
+reference = "D'Aloisio, McQuinn, Davies, Furlanetto; MNRAS 473, 560 (2018)"
 
-url         = "https://academic.oup.com/mnras/article-abstract/473/1/560/4159371"
+url = "https://academic.oup.com/mnras/article-abstract/473/1/560/4159371"
 
-description = \
-"""
-From a re-analysis of the 21 QSO in McGreer, Mesinger & D’Odorico (2015), using an hydrodynamical simulaiton
-"""
+description = (
+    "Direct measurement of the 1D line-of-sight Ly-alpha forest flux power spectrum at z = 5.2, "
+    "5.4, and 5.6 from the 21 unique quasar spectra of McGreer, Mesinger & D'Odorico (2015). "
+    "Extracted from the vector EPS coordinates of Figure 6 (Section 5.2) and converted from "
+    "comoving k [h/Mpc] to velocity units [s/km] using the paper's flat LambdaCDM cosmology "
+    "(matter density 0.31, h = 0.68)."
+)
 
-data_structure         = "grid" #grid or points
+data_structure = "points"
 
-extracted              = True 
+extracted = True
 
-ndim                   = 2
+ndim = 2
 
 dimensions_descriptors = ["redshift", "ks (s/km)"]
 
-axes                   = [[5.2, 5.4, 5.6], \
-                          [0.000942, 0.001908, 0.002850, 0.003840 ,0.005445 ,0.007871, \
-                           0.011096, 0.015741, 0.022128, 0.031038, 0.043413, 0.061164]
-                         ]
+axes = [
+    [5.2, 0.00095], [5.2, 0.001901], [5.2, 0.002822], [5.2, 0.003786],
+    [5.2, 0.005646], [5.2, 0.007998], [5.2, 0.010841], [5.2, 0.015543],
+    [5.2, 0.022116], [5.2, 0.031208], [5.2, 0.044009], [5.2, 0.062204],
+    [5.4, 0.000968], [5.4, 0.001937], [5.4, 0.002905], [5.4, 0.003874],
+    [5.4, 0.005326], [5.4, 0.007747], [5.4, 0.011137], [5.4, 0.015978],
+    [5.4, 0.022273], [5.4, 0.03099], [5.4, 0.043582], [5.4, 0.061502],
+    [5.6, 0.00102], [5.6, 0.002024], [5.6, 0.002989], [5.6, 0.003991],
+    [5.6, 0.005503], [5.6, 0.008006], [5.6, 0.011493], [5.6, 0.015939],
+    [5.6, 0.022224], [5.6, 0.031149], [5.6, 0.043443], [5.6, 0.060879],
+]
 
-values      = [[639.8, 319.9, 336.6, 286.1, 218.8, 244.4, 186.7, 162.1, 125.4, \
-                96.79, 73.05, 34.98],
-               [786.2, 477.5, 622.3, 378.6, 426.6, 273.2, 288.7, 167.9, 174.6, \
-                116.9, 66.19, 48.75],
-               [1193, 596.4, 612.4, 522.4, 624.6, 300.7, 371.3, 254.4, 254.6, \
-                218.5, 160.1, 108.9]
-              ]
+values = [
+    628.98, 313.73, 341.14, 284.76, 218.35, 242.96,
+    189.4, 163.3, 125.13, 97.52, 74.03, 35.25,
+    750.84, 478.71, 596.94, 376.32, 417.22, 268.45,
+    287.23, 164.4, 171.8, 115.56, 65.63, 47.52,
+    1142.05, 580.68, 605.29, 522.09, 619.67, 295.89,
+    364.29, 244.68, 248.67, 212.8, 157.08, 106.48,
+]
 
-err_up      = [[168.3, 84.18, 100.9, 75.74, 39.27, 43.36, 26.25, 16.2, 9.977, \
-                8.066, 5.729, 2.535],
-               [239.3, 148.2, 177.8, 123.5, 82.95, 44.85, 45.29, 21.73, 19.88, \
-                11.19, 5.818, 3.079],
-               [419.3, 209.5, 236.4, 174.1, 179.3, 63.31, 71.52, 33.78, 33.94, \
-                24.27, 18.19, 9.897]
-              ]
+err_up = [
+    194.11, 96.82, 107.88, 85.86, 39.54, 52.4,
+    29.4, 20.66, 13.73, 8.98, 5.75, 2.29,
+    231.71, 147.73, 184.22, 116.14, 91.04, 47.83,
+    44.32, 20.71, 20.04, 10.75, 5.23, 3.13,
+    417.02, 205.3, 237.42, 174.03, 162.73, 61.04,
+    66.51, 39.69, 32.65, 23.94, 15.05, 8.47,
+]
 
-err_down    = [[168.4, 84.18, 101, 84.16, 33.66, 55.19, 29.17, 18.23, 14.25, \
-                8.066, 5.013, 2.028],
-               [239.3, 148.2, 188.9, 115.2, 94.81, 48.93, 42.46, 19.75, 18.46, \
-                9.152, 5.091, 3.079],
-               [451.6, 209.5, 236.4, 166.2, 156.2, 59.36, 68.77, 45.71, 38.18, \
-                23.26, 14.55, 7.293]
-              ]
+err_down = [
+    194.11, 96.82, 107.88, 85.86, 39.54, 52.4,
+    29.4, 20.66, 13.73, 8.98, 5.75, 2.29,
+    231.71, 147.73, 184.22, 116.14, 91.04, 47.83,
+    44.32, 20.71, 20.04, 10.75, 5.23, 3.13,
+    417.02, 205.3, 237.42, 174.03, 162.73, 61.04,
+    66.51, 39.69, 32.65, 23.94, 15.05, 8.47,
+]
 
-err_up2     = None
+err_up2 = None
 
-err_down2   = None
+err_down2 = None
 
-upper_lim     = [[False, False, False, False, False, False, \
-                  False, False, False, False, False, False],
-                 [False, False, False, False, False, False, \
-                  False, False, False, False, False, False],
-                 [False, False, False, False, False, False, \
-                  False, False, False, False, False, False]
-                ]
+upper_lim = False
 
-lower_lim     = [[False, False, False, False, False, False, \
-                  False, False, False, False, False, False],
-                 [False, False, False, False, False, False, \
-                  False, False, False, False, False, False],
-                 [False, False, False, False, False, False, \
-                  False, False, False, False, False, False]
-                ]
+lower_lim = False

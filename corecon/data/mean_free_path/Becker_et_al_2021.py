@@ -18,11 +18,11 @@ dimensions_descriptors = ["redshift"]
 
 axes        = [5.1, 6.0]
 
-values      = [37.56, 3.56]
+values      = [38.8143, 3.675]
 
-err_up      = [6.69, 3.08]
+err_up      = [6.9174, 3.185]
 
-err_down    = [5.29, 2.13]
+err_down    = [5.4656, 2.205]
 
 upper_lim     = False
 

@@ -1,12 +1,14 @@
 dictionary_tag         = "Nakajima et al. 2023"
 
-reference              = "Nakajima, Ouchi, Isobe, Harikane, Zhang, et al. 2023 (subm.)"
+reference              = "Nakajima, Ouchi, Isobe, Harikane, Zhang, et al.; ApJS 269, 33 (2023)"
 
-url                    = "https://ui.adsabs.harvard.edu/abs/2023arXiv230112825N/abstract"
+url                    = "https://ui.adsabs.harvard.edu/abs/2023ApJS..269...33N/abstract"
 
 description            = \
 """
-From 135 galaxies at 4<z<10 identified in the ERO, GLASS, and CEERS programs on JWST.
+Full Table 1 catalog of 183 galaxies (146 with O/H measurements loaded by CoReCon) identified in the ERO, GLASS, and CEERS programs on JWST.
+NOTE: The paper's 135-galaxy MZR sample excludes the 10 broad-line AGN flagged by broad_line_AGN=True (which have uncertain AGN continuum contributions to stellar mass) and 1 object without a stellar mass estimate (CEERS_01115, axes[:,1]=np.nan); 2 loaded galaxies (GLASS_80029 at z=3.951 and CEERS_11624 at z=3.796) lie slightly below z=4.
+photometry_flag gives Table 1 Flag P (1 = NIRCam SED mass and Hbeta SFR; 0 = HST UV-based mass and SFR).
 """
 
 data_structure         = "points" #grid or points
@@ -278,6 +280,17 @@ err_down_logSFR = [0.03, 0.01, 0.01, 0.04, 0.02, 0.04, 0.13, 0.05, 0.18, 0.02, 0
 upper_lim_logSFR = [False, False, False, False, False, False, False, False, False, False, False, False, False, np.nan, False, False, False, False,
                       False, False, np.nan, np.nan, np.nan, np.nan, np.nan, False, False, np.nan, False, False, np.nan, False, False, False, np.nan, np.nan, False, np.nan,
                       np.nan, False, False, False, False, np.nan, False, False, np.nan, np.nan, False, False, np.nan, False, False, False, np.nan, False, False, False,
+                      True, False, np.nan, False, True, True, np.nan, np.nan, np.nan, True, False, True, np.nan, False, np.nan, np.nan, False, False, np.nan, False,
+                      False, False, True, False, False, False, True, False, False, True, np.nan, False, np.nan, False, False, False, np.nan, True, False, False,
+                      False, True, True, False, np.nan, False, False, True, np.nan, np.nan, False, True, False, np.nan, False, False, False, np.nan, False, False,
+                      np.nan, np.nan, False, np.nan, np.nan, np.nan, False, np.nan, False, False, False, True, np.nan, True, False, False, False, True, False, True,
+                      False, np.nan, False, np.nan, False, np.nan, False, False, False, np.nan, False, np.nan, np.nan, False, False, False, np.nan, np.nan, np.nan, np.nan,
+                      False, np.nan, np.nan, False, False, np.nan, np.nan, np.nan, np.nan, False, False, False, False, np.nan, np.nan, np.nan, np.nan, False, False, np.nan,
+                      False, np.nan, False, np.nan, np.nan]
+
+lower_lim_logSFR = [False, False, False, False, False, False, False, False, False, False, False, False, False, np.nan, False, False, False, False,
+                      False, False, np.nan, np.nan, np.nan, np.nan, np.nan, False, False, np.nan, False, False, np.nan, False, False, False, np.nan, np.nan, False, np.nan,
+                      np.nan, False, False, False, False, np.nan, False, False, np.nan, np.nan, False, False, np.nan, False, False, False, np.nan, False, False, False,
                       False, False, np.nan, False, False, False, np.nan, np.nan, np.nan, False, False, False, np.nan, False, np.nan, np.nan, False, False, np.nan, False,
                       False, False, False, False, False, False, False, False, False, False, np.nan, False, np.nan, False, False, False, np.nan, False, False,
                       False, False, False, False, False, np.nan, False, False, False, np.nan, np.nan, False, False, False, np.nan, False, False, False, np.nan, False,
@@ -286,16 +299,34 @@ upper_lim_logSFR = [False, False, False, False, False, False, False, False, Fals
                       np.nan, np.nan, False, np.nan, np.nan, False, False, np.nan, np.nan, np.nan, np.nan, False, False, False, False, np.nan, np.nan, np.nan, np.nan, False,
                       False, np.nan, False, np.nan, False, np.nan, np.nan]
 
-lower_lim_logSFR = [False, False, False, False, False, False, False, False, False, False, False, False, False, np.nan, False, False, False, False,
-                      False, False, np.nan, np.nan, np.nan, np.nan, np.nan, False, False, np.nan, False, False, np.nan, False, False, False, np.nan, np.nan, False, np.nan,
-                      np.nan, False, False, False, False, np.nan, False, False, np.nan, np.nan, False, False, np.nan, False, False, False, np.nan, False, False, False,
-                      True, False, np.nan, False, True, True, np.nan, np.nan, np.nan, True, False, True, np.nan, False, np.nan, np.nan, False, False, np.nan, False,
-                      False, False, True, False, False, False, True, False, False, True, np.nan, False, np.nan, False, False, False, np.nan, True, False, False,
-                      False, True, True, False, np.nan, False, False, True, np.nan, np.nan, False, True, False, np.nan, False, False, False, np.nan, False, False,
-                      np.nan, np.nan, False, np.nan, np.nan, np.nan, False, np.nan, False, False, False, True, np.nan, True, False, False, False, True, False, True,
-                      False, np.nan, False, np.nan, False, np.nan, False, False, False, np.nan, False, np.nan, np.nan, False, False, False, np.nan, np.nan, np.nan, np.nan,
-                      False, np.nan, np.nan, False, False, np.nan, np.nan, np.nan, np.nan, False, False, False, False, np.nan, np.nan, np.nan, np.nan, False, False, np.nan,
-                      False, np.nan, False, np.nan, np.nan]
+broad_line_AGN = [
+       False, False, False, False, False, False, False, False, False, False, False, False, False, False, False,
+       False, True, False, True, False, False, False, False, False, False, False, False, False, False, False,
+       False, True, False, False, False, False, False, False, False, False, False, False, False, False, False,
+       True, False, False, False, False, False, True, True, False, False, False, False, False, False, False,
+       False, False, False, False, False, False, False, False, False, False, False, False, False, False, True,
+       True, False, False, False, False, False, False, False, False, False, False, False, False, False, False,
+       False, False, False, False, False, False, False, False, False, False, False, False, False, False, False,
+       False, False, False, False, False, True, False, False, False, False, False, False, False, False, False,
+       False, False, False, False, False, False, False, False, False, False, False, False, False, True, False,
+       False, False, False, False, False, False, False, False, False, False, False, False, False, False, False,
+       False, False, False, False, False, False, False, False, False, False, False, False, False, False, False,
+       False, False, False, False, False, False, False, False, False, False, False, False, False, False, False,
+       False, False, False
+]
+
+photometry_flag = [
+       1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, np.nan, 1, 1, 1, 1, 1, 1,
+       1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+       1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1,
+       0, 1, 0, 0, 0, np.nan, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1,
+       0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0,
+       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0,
+       0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1,
+       0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+       1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+       1, 1, 1
+]
 
 galaxy_ID = ['ERO_04590', 'ERO_05144', 'ERO_06355', 'ERO_08140', 'ERO_10612', 'GLASS_10000', 'GLASS_100001', 'GLASS_100003', 'GLASS_100005',
        'GLASS_10021', 'GLASS_150008', 'GLASS_50038', 'GLASS_110000', 'GLASS_160122', 'GLASS_50002', 'GLASS_80070', 'GLASS_150029',

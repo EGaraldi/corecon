@@ -1,6 +1,6 @@
 dictionary_tag         = "Boera et al. 2018"
 
-reference              = "Boera, Becker, Bolton, Nasir; ApJ. 872, 101 (2018)"
+reference              = "Boera, Becker, Bolton, Nasir; ApJ 872, 101 (2019)"
 
 url                    = "https://iopscience.iop.org/article/10.3847/1538-4357/aafee4"
 

@@ -6,7 +6,7 @@ url         = "https://iopscience.iop.org/article/10.1088/0004-637X/744/2/83"
 
 description = \
 """
-Constraint on the ion. fraction from number density evolution of LAEs in ultra-deep Keck/DEIMOS spectroscopic observations.
+Constraint on the ionized fraction from the evolution of the Ly-alpha emitter fraction (EW_0 > 25 A) among a composite sample of 43 z-dropout Lyman-break galaxies (including ultra-deep Keck/DEIMOS spectroscopy), compared with Dijkstra et al. (2011) models (x_HI ~ 0.6-0.9 at z ~ 7, converted to x_HII = 1 - x_HI = 0.25 +/- 0.15).
 """
 
 data_structure         = "grid" #grid or points

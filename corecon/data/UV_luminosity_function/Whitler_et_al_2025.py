@@ -24,7 +24,7 @@ err_down = [0.488116639, 0.1760912591, 0.1165055691, 0.0997029132, 0.1205739312,
 upper_lim = [False, False, False, False, False, False, False, False, False, False, False, True, True, True,
  True]
 lower_lim = False
-limit_confidence_level = [None, None, None, None, None, None, None, None, None, None, None, 0.95, 0.95, 0.95, 0.95]
+limit_confidence_level = [None, None, None, None, None, None, None, None, None, None, None, 0.97725, 0.97725, 0.97725, 0.97725]
 err_left = [[1.3, None], [1.3, None], [1.3, None], [1.3, None], [1.3, None], [0.8, None],
             [0.8, None], [0.8, None], [0.8, None], [0.3, None], [0.3, None], [3.25, None],
             [3.25, None], [3.25, None], [3.25, None]]

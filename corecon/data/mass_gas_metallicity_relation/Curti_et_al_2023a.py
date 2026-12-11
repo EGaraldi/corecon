@@ -1,6 +1,6 @@
 dictionary_tag         = "Curti et al. 2023a"
 
-reference              = "Curti, D'Eugenio, Carniani, Maiolino, Sandels, Witstok, et al.; MNRAS 518, 425 (2023)"
+reference              = "Curti, D'Eugenio, Carniani, Maiolino, Sandles, Witstok, et al.; MNRAS 518, 425 (2023)"
 
 url                    = "https://ui.adsabs.harvard.edu/abs/2023MNRAS.518..425C/abstract"
 

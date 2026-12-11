@@ -6,9 +6,9 @@ url                    = "https://iopscience.iop.org/article/10.1088/0004-637X/7
 
 description            = \
 """
-From deep opticl and infrared data over the Chandra deep field south, Hubble deep field north and UDF. The values are corrected for both selection bias 
+From deep optical and infrared data over the Chandra deep field south, Hubble deep field north and UDF. The values are corrected for both selection bias 
 and photometric scatter.
-Note: the authors provide systematic, random and 'corrected' errors. err_up and err_down contain the latter, while the others are provided as extra fields.
+Note: err_up and err_down contain the quadrature sum of the published random and systematic 1-sigma uncertainties on the mean beta from Table 4. The separate random and systematic uncertainties, as well as the corrected intrinsic 1-sigma population scatter in beta, are provided as extra fields.
 """
 
 data_structure         = "points" #grid or points
@@ -26,15 +26,20 @@ values                 = [-1.18, -1.58, -1.54, -1.88, -1.32, -1.33, -1.44, -1.51
                           -1.68, -1.73, -1.93, -1.98, -2.03, -1.91, -1.81, -1.76, -2.17,
                           -2.64, -2.16, -2.32]
 
-err_up                 = [0.32, 0.27, 0.34, 0.36, 0.51, 0.31, 0.44, 0.4 , 0.34, 0.35, 0.55,
-                          0.31, 0.54, 0.29, 0.26, 0.45, 0.64, 0.66, 1.02, 0.41, 0.91]
+err_up                 = [0.2267, 0.1803, 0.1616, 0.1581, 0.1921, 0.1655, 0.1552, 0.153 , 0.1803,
+                          0.1749, 0.1655, 0.1616, 0.1581, 0.1552, 0.1581, 0.2663, 0.1803, 0.17  ,
+                          0.2193, 0.2121, 0.2421]
 
-err_down               = [0.32, 0.27, 0.34, 0.36, 0.51, 0.31, 0.44, 0.4 , 0.34, 0.35, 0.55,
-                          0.31, 0.54, 0.29, 0.26, 0.45, 0.64, 0.66, 1.02, 0.41, 0.91]
+err_down               = [0.2267, 0.1803, 0.1616, 0.1581, 0.1921, 0.1655, 0.1552, 0.153 , 0.1803,
+                          0.1749, 0.1655, 0.1616, 0.1581, 0.1552, 0.1581, 0.2663, 0.1803, 0.17  ,
+                          0.2193, 0.2121, 0.2421]
 
 upper_lim              = False
 
 lower_lim              = False
+
+intrinsic_scatter      = [0.32, 0.27, 0.34, 0.36, 0.51, 0.31, 0.44, 0.4 , 0.34, 0.35, 0.55,
+                          0.31, 0.54, 0.29, 0.26, 0.45, 0.64, 0.66, 1.02, 0.41, 0.91]
 
 err_up_systematic      = [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15,
                           0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15]

@@ -1,12 +1,12 @@
 dictionary_tag         = "Curtis-Lake et al. 2022"
 
-reference              = "Curtis-Lake E., Carniani S., Cameron A., Charlot S., Jakobsen P., Maiolino R. et al., arxiv (2022)"
+reference              = "Curtis-Lake E., Carniani S., Cameron A., Charlot S., Jakobsen P., Maiolino R. et al., Nature Astronomy 7, 622 (2023)"
 
-url                    = "https://arxiv.org/pdf/2212.04568.pdf"
+url                    = "https://ui.adsabs.harvard.edu/abs/2023NatAs...7..622C/abstract"
 
 description            = \
 """
-From JADES JWST observations of 4 galaxies at z>10 identified in the GOODS-South area by a combinatino of HST and NIRCam imaging.
+From JADES JWST observations of 4 galaxies at z>10 identified in the GOODS-South area by a combination of HST and NIRCam imaging.
 """
 
 data_structure         = "points" #grid or points

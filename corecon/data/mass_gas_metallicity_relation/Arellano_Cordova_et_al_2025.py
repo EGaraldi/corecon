@@ -3,8 +3,8 @@ reference = "Arellano-C\\'{o}rdova, Cullen, Carnall, Scholte, Stanton, Kobayashi
 url = 'https://arxiv.org/html/2412.10557'
 description = (
     'Direct electron-temperature oxygen abundances of two EXCELS galaxies paired with the published '
-    'SED-derived stellar masses. The EXCELS-70864 measurement is matched to the stellar mass given '
-    'under the identifier EXCELS-70684. Its redshift is 5.255. '
+    'SED-derived stellar masses. EXCELS-70864 (z = 5.255; stellar mass and properties listed under '
+    '70864 in Table 3) appears under the transposed typo identifier EXCELS-70684 in Table 1. '
     'Data taken from Tables 1 and 3.'
 )
 data_structure = 'points'

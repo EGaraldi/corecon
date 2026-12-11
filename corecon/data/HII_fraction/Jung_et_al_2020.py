@@ -1,6 +1,6 @@
 dictionary_tag         = "Jung et al. 2020"
 
-reference              = "Jung, Finkelstein, Dickinson, Hutchinson, Larson, Papovich, et al., ApJ, 904, 144 (2020)"
+reference              = "Jung, Finkelstein, Dickinson, Hutchison, Larson, Papovich, et al., ApJ, 904, 144 (2020)"
 
 url                    = "https://ui.adsabs.harvard.edu/abs/2020ApJ...904..144J/abstract"
 

@@ -1,6 +1,6 @@
 dictionary_tag         = "Fujimoto et al. 2023"
 
-reference              = "Fujimoto, Pablo Arrabal, Dickinson, Finkelstein, Kartaltepe, et al.; ApJL 949, 25 (2023)"
+reference              = "Fujimoto, Arrabal Haro, Dickinson, Finkelstein, Kartaltepe, et al.; ApJL 949, L25 (2023)"
 
 url                    = "https://ui.adsabs.harvard.edu/abs/2023ApJ...949L..25F/abstract"
 

@@ -1,8 +1,8 @@
 dictionary_tag         = "Paoletti et al. 2020"
 
-reference              = "Paoletti D., Hazra D.K., Finelli F., Smoot G.F. 2020, JCAP submitted"
+reference              = "Paoletti, Hazra, Finelli, Smoot; JCAP 09 (2020) 005"
 
-url                    = "https://ui.adsabs.harvard.edu/abs/2020arXiv200512222P/abstract"
+url                    = "https://ui.adsabs.harvard.edu/abs/2020JCAP...09..005P/abstract"
 
 description            = \
 """
@@ -29,6 +29,6 @@ err_up2                = [None]
 
 err_down2              = [None]
 
-upper_lim              = [None]
+upper_lim              = [False]
 
-lower_lim              = [None]
+lower_lim              = [False]

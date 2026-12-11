@@ -1,5 +1,5 @@
 dictionary_tag = 'Saracco et al. 2023'
-reference = 'Saracco, Barbera, De Propris, Bevacqua, Marchesini, De Lucia, et al.; MNRAS 520, 3027 (2023)'
+reference = 'Saracco, La Barbera, De Propris, Bevacqua, Marchesini, De Lucia, et al.; MNRAS 520, 3027 (2023)'
 url = 'https://arxiv.org/html/2301.09653'
 description = (
     'Mass-weighted stellar [Z/H] from STARLIGHT and pPXF fits with E-MILES to the same stacked '

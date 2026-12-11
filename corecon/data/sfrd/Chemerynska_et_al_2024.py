@@ -3,8 +3,7 @@ reference = "Chemerynska, Atek, Furtak, Zitrin, Greene, Dayal, et al.; MNRAS 531
 url = 'https://arxiv.org/html/2312.05030'
 description = (
     'UNCOVER UV-based log10 SFR density integrated to M\\_UV = -17 using the canonical UV-to-SFR '
-    'calibration. Correlated with C208 and C533. '
-    'Data taken from Section 6 and Table 4, This work row.'
+    'calibration. Data taken from Section 6 and Table 4, This work row.'
 )
 data_structure = 'points'
 extracted = False

@@ -13,7 +13,7 @@ Gas-phase O/H metallicity as function of galaxy stellar mass
 
 
 **Required fields**: 
-"redshift", "stellar mass"
+"redshift", "log stellar mass [Msun]"
 
 
     
@@ -52,13 +52,13 @@ Data sources
 
 .. |Boyett et al. 2023| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2023arXiv230300306B/abstract" target="_blank">Boyett et al. 2023</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2024NatAs...8..657B/abstract" target="_blank">Boyett et al. 2023</a>
 
 * |Bunker et al. 2023|
 
 .. |Bunker et al. 2023| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2023arXiv230207256B/abstract" target="_blank">Bunker et al. 2023</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2023A%26A...677A..88B/abstract" target="_blank">Bunker et al. 2023</a>
 
 * |Calabro et al. 2022|
 
@@ -190,7 +190,7 @@ Data sources
 
 .. |Langeroodi et al. 2022| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2022arXiv221202491L/abstract" target="_blank">Langeroodi et al. 2022</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2023ApJ...957...39L/abstract" target="_blank">Langeroodi et al. 2022</a>
 
 * |Laseter et al. 2024|
 
@@ -232,7 +232,7 @@ Data sources
 
 .. |Nakajima et al. 2023| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2023arXiv230112825N/abstract" target="_blank">Nakajima et al. 2023</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2023ApJS..269...33N/abstract" target="_blank">Nakajima et al. 2023</a>
 
 * |Pollock et al. 2026|
 
@@ -346,7 +346,7 @@ Data sources
 
 .. |Venturi et al. 2024| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2024arXiv240303977V/abstract" target="_blank">Venturi et al. 2024</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...691A..19V/abstract" target="_blank">Venturi et al. 2024</a>
 
 * |Wang et al. 2026|
 

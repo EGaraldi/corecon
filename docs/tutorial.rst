@@ -131,7 +131,7 @@ In the first case, you should pass to `get_constraint_set_from_dict` a dictionar
             "Tilvi et al. 2014"
         ],
         "HeIII_fraction": [
-            "Makan et al. 2022",
+            "Worseck et al. 2016",
             "Worseck et al. 2019"
         ]
     }
@@ -146,7 +146,7 @@ To use a yaml file instead, pass the path to `get_constraint_set_from_yaml`. The
     - Tilvi et al. 2014
 
     HeIII_fraction:
-    - Makan et al. 2022
+    - Worseck et al. 2016
     - Worseck et al. 2019
     
 Both these methods will return a dictionary structured as follows:
@@ -158,7 +158,7 @@ Both these methods will return a dictionary structured as follows:
         "Tilvi et al. 2014": { ... }
     },
     "HeIII_fraction": {
-        "Makan et al. 2022": { ... },
+        "Worseck et al. 2016": { ... },
         "Worseck et al. 2019": { ... }
     }
 

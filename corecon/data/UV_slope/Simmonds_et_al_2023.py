@@ -1,8 +1,8 @@
 dictionary_tag         = "Simmonds et al. 2023"
 
-reference              = "Simmonds, Tacchella, Maseda, Williams, Baker, Witte, et al. subm."
+reference              = "Simmonds, Tacchella, Maseda, Williams, Baker, Witten, et al., MNRAS 523, 5468 (2023)"
 
-url                    = "https://ui.adsabs.harvard.edu/abs/20223MNRAS.tmp.1726S/abstract"
+url                    = "https://ui.adsabs.harvard.edu/abs/2023MNRAS.523.5468S/abstract"
 
 description            = \
 """

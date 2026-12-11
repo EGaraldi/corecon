@@ -5,7 +5,7 @@ reference   = "Bolton, Haehnelt, MNRAS 382, 325 (2007)"
 url         = "https://academic.oup.com/mnras/article/382/1/325/984411"
 
 description = \
-"""Modeling the observed Ly-alpha forest from the literature wit hydrodynamical modeling"""
+"""Modeling the observed Ly-alpha forest from the literature with hydrodynamical modeling"""
 
 data_structure         = "points" #grid or points
 
@@ -17,11 +17,11 @@ dimensions_descriptors = ["redshift"]
 
 axes        = [5.0, 6.0]
 
-values      = [5.25e-13, 1.91e-12]
+values      = [5.25e-13, 1.91e-13]
 
-err_up      = [3.66e-13, None]
+err_up      = [3.46e-13, None]
 
-err_down    = [2.09e-13, None]
+err_down    = [2.16e-13, None]
 
 upper_lim     = [False, True]
 

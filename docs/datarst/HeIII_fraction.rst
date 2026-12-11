@@ -48,12 +48,6 @@ Data sources
 
    <a href="https://arxiv.org/html/2503.04893" target="_blank">Gaikwad et al. 2025</a>
 
-* |Makan et al. 2022|
-
-.. |Makan et al. 2022| raw:: html
-
-   <a href="https://ui.adsabs.harvard.edu/abs/2022ApJ...927..175M/abstract" target="_blank">Makan et al. 2022</a>
-
 * |Worseck et al. 2016|
 
 .. |Worseck et al. 2016| raw:: html

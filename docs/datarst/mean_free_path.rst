@@ -10,7 +10,7 @@ Mean free path of ionising photons
 Mpc/h
 
 **Remarks**: 
-
+comoving
 
 **Required fields**: 
 "redshift"
@@ -76,7 +76,7 @@ Data sources
 
 .. |Gaikwad et al. 2023| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2023arXiv230402038G/abstract" target="_blank">Gaikwad et al. 2023</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.525.4093G/abstract" target="_blank">Gaikwad et al. 2023</a>
 
 * |Gao et al. 2025|
 

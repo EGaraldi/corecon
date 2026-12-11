@@ -154,7 +154,7 @@ Data sources
 
 .. |Madau & Dickinson 2014| raw:: html
 
-   <a href="Madau, Dickinson; ARA&A 52, 415 (2014)" target="_blank">Madau & Dickinson 2014</a>
+   <a href="https://www.annualreviews.org/doi/10.1146/annurev-astro-081811-125615" target="_blank">Madau & Dickinson 2014</a>
 
 * |Magnelli et al. 2024|
 

@@ -1,12 +1,13 @@
 dictionary_tag         = "Prieto-Lyon et al. 2023"
 
-reference              = "Prieto-Lyon, Strait, Mason, Brammer, Caminha, Mercurio, et al, A&A 672, 186 (2023)"
+reference              = "Prieto-Lyon, Strait, Mason, Brammer, Caminha, Mercurio, et al., A&A 672, A186 (2023)"
 
 url                    = "https://ui.adsabs.harvard.edu/abs/2023A%26A...672A.186P/abstract"
 
 description            = \
 """
-From 370 galaxies at 3<z<7 with deep multi-band HST and JWST/NIRCam photometry. 
+From 370 galaxies at 3<z<7 with deep multi-band HST and JWST/NIRCam photometry (301 with valid log10(xi_ion) measurements).
+Values compatible with zero at 1-sigma in linear space (8 galaxies) are flagged as upper limits with no lower error (err_down = None).
 """
 
 data_structure         = "points" #grid or points
@@ -317,7 +318,43 @@ err_down               = [       None, 0.31997158, 0.10272825, 0.15017753, 0.882
        0.07448834, 0.09140438, 0.60410684, 0.40860355, 0.53639549,
        0.61071056, 0.37249359, 0.13838072, 0.30231197, 0.06484864]
 
-upper_lim              = False
+upper_lim              = [False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False,  True, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False,  True, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False,  True, False,  True, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False,  True, False, False,
+                          False,  True, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False,  True, False,
+                          False, False, False, False, False, False,  True, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False,
+                          False, False, False, False, False, False, False, False, False, False]
 
 lower_lim              = False
 

@@ -1,11 +1,12 @@
 dictionary_tag = 'Ravoux 2024'
-reference = "Ravoux; Proc. 58th Rencontres de Moriond, 225 (2024)"
+reference = "Ravoux, Abdul-Karim, Armengaud, Walther, Kara\\c{c}ayl\\i{}, Martini, et al.; MNRAS 526, 5118 (2023)"
 url = 'https://zenodo.org/records/8020269'
 description = (
     'Early DESI FFT forest power spectrum. Total, statistical and systematic errors are separate. '
     'Overlaps the early QMLE analysis. '
     'Data taken from datapoints/p1d\\_measurement.txt in Zenodo 8020269, accompanying Section 7 of '
-    'the measurement paper and Section 2 of the proceedings.'
+    'the primary measurement paper (Ravoux et al. 2023, MNRAS 526, 5118; also summarized in '
+    'Ravoux 2024, Proc. 58th Rencontres de Moriond, 225).'
 )
 data_structure = 'points'
 extracted = False

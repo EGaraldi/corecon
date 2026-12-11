@@ -6,7 +6,7 @@ url                    = "https://academic.oup.com/mnras/article/445/2/1745/1402
 
 description            = \
 """
-Measurement obtained from 163 stacked spectra at z>4.4. NOTE: in Mpc/h_70
+Measurement obtained from stacked spectra of 145 QSOs (out of 163 in the z>4.4 survey; 57, 49, and 39 QSOs per bin). Values from Table 2 converted from proper h_70^-1 Mpc to comoving h^-1 Mpc.
 """
 
 data_structure         = "grid" #grid or points
@@ -19,11 +19,11 @@ dimensions_descriptors = ["redshift"]
 
 axes                   = [4.56, 4.86, 5.16]
 
-values                 = [22.2, 15.1, 10.3]
+values                 = [86.4024, 61.9402, 44.4136]
 
-err_up                 = [2.3, 1.8, 1.6]
+err_up                 = [8.9516, 7.3836, 6.8992]
 
-err_down               = [2.3, 1.8, 1.6]
+err_down               = [8.9516, 7.3836, 6.8992]
 
 err_up2                = None
 

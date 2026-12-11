@@ -6,7 +6,8 @@ url                    = "https://academic.oup.com/mnras/article/441/3/1916/1111
 
 description            = \
 """
-Curvature statistics applied to 60 UVES spectra.
+Curvature statistics applied to 60 UVES spectra. Values correspond to the T_0^(gamma ~ 1.5) column of Table 4
+(assuming gamma = 1.549-1.583 from simulation C15).
 """
 
 data_structure         = "grid" #grid or points
@@ -19,7 +20,7 @@ dimensions_descriptors = ["redshift"]
 
 axes                   = [1.63, 1.82, 2.0, 2.18, 2.38, 2.6, 2.8 ]
 
-values                 = [13000., 21790., 12600., 14050., 13200., 12770., 12900.]
+values                 = [13000., 11790., 12600., 14050., 13200., 12770., 12900.]
 
 err_up                 = [1270.,  510.,  380.,  510.,  620.,  590.,  510.]
 

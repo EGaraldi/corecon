@@ -1,5 +1,6 @@
 from copy import deepcopy
 
+import numpy as np
 import pytest
 
 from corecon import Field, get_fields
@@ -66,6 +67,22 @@ def test_bad_shape_is_reported_and_fails_strict_loading(tmp_path, capsys):
 def test_bundled_catalog_loads_strictly():
     catalog = {field: {} for field in get_fields()}
     _LoadAllVariables(catalog, catalog, strict=True)
+    for field, entries in catalog.items():
+        for tag, entry in entries.items():
+            assert str(entry.url).startswith(("http://", "https://")), f"{field}/{tag}: invalid URL {entry.url!r}"
+            assert str(entry.reference).strip(), f"{field}/{tag}: empty reference"
+            assert not (entry.upper_lim & entry.lower_lim).any(), f"{field}/{tag}: both upper_lim and lower_lim set"
+            for attr in ("err_up", "err_down", "err_up2", "err_down2", "err_left", "err_right"):
+                arr = getattr(entry, attr, None)
+                if arr is not None:
+                    try:
+                        vals = np.asarray(arr, dtype=float)
+                    except (TypeError, ValueError):
+                        continue
+                    assert not (vals < 0).any(), f"{field}/{tag}: negative values in {attr}"
+            if field in ("HII_fraction", "HeIII_fraction"):
+                vals = np.asarray(entry.values, dtype=float)
+                assert ((vals >= 0) & (vals <= 1)).all(), f"{field}/{tag}: fraction outside [0, 1]"
 
 
 @pytest.mark.parametrize(

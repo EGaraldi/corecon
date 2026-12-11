@@ -1,6 +1,6 @@
 dictionary_tag         = "Bouwens et al. 2023b"
 
-reference              = "Bouwens, Stefanon, Brammer, Oesch, Herard-Demanche, Illingworth, et al., MNRAS 523, 1936 (2023)"
+reference              = "Bouwens, Stefanon, Brammer, Oesch, Herard-Demanche, Illingworth, et al., MNRAS 523, 1036 (2023)"
 
 url                    = "https://ui.adsabs.harvard.edu/abs/2023MNRAS.523.1036B/abstract"
 

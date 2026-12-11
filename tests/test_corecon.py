@@ -39,7 +39,7 @@ def test_get_field_synonyms():
 def test_get_constraint_set_from_yaml():
     yaml_content = {
         "HII_fraction": ["Fan et al. 2006", "Tilvi et al. 2014"],
-        "HeIII_fraction": ["Makan et al. 2022", "Worseck et al. 2019"]
+        "HeIII_fraction": ["Worseck et al. 2016", "Worseck et al. 2019"]
     }
 
     with tempfile.NamedTemporaryFile(delete=False, mode='w', suffix='.yaml') as temp_yaml:
@@ -63,7 +63,7 @@ def test_get_constraint_set_from_yaml():
 def test_get_constraint_set_from_dict():
     constraints_dict = {
         "HII_fraction": ["Fan et al. 2006", "Tilvi et al. 2014"],
-        "HeIII_fraction": ["Makan et al. 2022", "Worseck et al. 2019"]
+        "HeIII_fraction": ["Worseck et al. 2016", "Worseck et al. 2019"]
     }
 
     result = crc.get_constraint_set_from_dict(constraints_dict)
@@ -74,7 +74,7 @@ def test_get_constraint_set_from_dict():
 
     assert "Fan et al. 2006" in result["HII_fraction"]
     assert "Tilvi et al. 2014" in result["HII_fraction"]
-    assert "Makan et al. 2022" in result["HeIII_fraction"]
+    assert "Worseck et al. 2016" in result["HeIII_fraction"]
     assert "Worseck et al. 2019" in result["HeIII_fraction"]
 
 

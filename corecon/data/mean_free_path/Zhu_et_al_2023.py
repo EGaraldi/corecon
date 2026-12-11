@@ -4,7 +4,7 @@ url = 'https://doi.org/10.3847/1538-4357/aceef4'
 description = (
     'Direct Lyman-continuum fits to stacked quasar spectra. Main errors give the 68\\% interval and '
     'the extra error columns give the 95\\% interval. '
-    'Data taken from Section III and Table 3.'
+    'Data taken from Section 4.1 and Table 2.'
 )
 data_structure = 'points'
 extracted = False

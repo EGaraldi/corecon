@@ -50,7 +50,10 @@ upper_lim = [
     True, False, False, False, False, False, False,
 ]
 lower_lim = False
-limit_confidence_level = None
+limit_confidence_level = [
+    None, None, None, None, None, None, None, None, None, None, None, None,
+    0.68, None, None, None, None, None, None,
+]
 object_count = [23, 36, 36, 28, 34, 34, 94, 101, 106, 60, 63, 66, 38, 131, 153, 111, 95, 74, 79]
 stack_id = [
     'VANDELS-z1-m1', 'VANDELS-z1-m2', 'VANDELS-z1-m3', 'VANDELS-z2-m1', 'VANDELS-z2-m2',

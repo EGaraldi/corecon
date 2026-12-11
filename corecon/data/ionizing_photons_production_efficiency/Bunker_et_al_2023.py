@@ -1,8 +1,8 @@
 dictionary_tag         = "Bunker et al. 2023"
 
-reference              = "Bunker, Saxena, Cameron, Willott, Curtis-Lake, Jakobsen, et al., subm."
+reference              = "Bunker, Saxena, Cameron, Willott, Curtis-Lake, Jakobsen, et al., A&A 677, A88 (2023)"
 
-url                    = "https://ui.adsabs.harvard.edu/abs/2023arXiv230207256B/abstract"
+url                    = "https://ui.adsabs.harvard.edu/abs/2023A%26A...677A..88B/abstract"
 
 description            = \
 """

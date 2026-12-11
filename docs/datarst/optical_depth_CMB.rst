@@ -86,7 +86,7 @@ Data sources
 
 .. |Paoletti et al. 2020| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2020arXiv200512222P/abstract" target="_blank">Paoletti et al. 2020</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2020JCAP...09..005P/abstract" target="_blank">Paoletti et al. 2020</a>
 
 * |Planck 2013|
 

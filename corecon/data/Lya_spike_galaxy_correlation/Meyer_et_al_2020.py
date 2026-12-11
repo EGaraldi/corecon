@@ -1,13 +1,14 @@
 dictionary_tag         = "Meyer et al. 2020"
 
-reference              = "Meyer, Bosman, Kakiichi, Ellis; MNRAS 483, 19 (2019)"
+reference              = "Meyer, Kakiichi, Bosman, Ellis, Laporte, et al.; MNRAS 494, 1560 (2020)"
 
 url                    = "https://ui.adsabs.harvard.edu/abs/2020MNRAS.494.1560M/abstract"
 
 description            = \
 """
-From a sample of 8 z>6 QSO spectra and 13 LBGs + 21 LAEs galaxies. They are used to determine the correlation of galaxies with transmission spikes in the Ly-a forest.
-NOTE: we assume the average rdshift of the detected LAEs and LBGs as reported in Tables A1 and A2 of the paper. This is used also to transform comoving to proper distances.
+From a sample of 8 z>6 QSO spectra and 13 LBGs + 21 LAEs galaxies. They are used to determine the correlation of galaxies with transmission spikes in the Ly-a forest (Figure 7).
+NOTE: we assume the average redshift of the detected LAEs and LBGs as reported in Tables A1 and B1 of the paper. This is used also to transform comoving to proper distances.
+NOTE: The upper bootstrap error bar on the innermost LBG point (r = 0.93 pMpc) extends past the top border (y = 1.25) of Figure 7 without a cap, so the digitized err_up[0] is a lower bound on the true upper uncertainty.
 """
 
 data_structure         = "points" #grid or points

@@ -52,7 +52,7 @@ Data sources
 
 .. |Austin et al. 2023| raw:: html
 
-   <a href="https://arxiv.org/pdf/2302.04270.pdf" target="_blank">Austin et al. 2023</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2023ApJ...952L...7A/abstract" target="_blank">Austin et al. 2023</a>
 
 * |Austin et al. 2025|
 
@@ -94,7 +94,7 @@ Data sources
 
 .. |Curtis-Lake et al. 2022| raw:: html
 
-   <a href="https://arxiv.org/pdf/2212.04568.pdf" target="_blank">Curtis-Lake et al. 2022</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2023NatAs...7..622C/abstract" target="_blank">Curtis-Lake et al. 2022</a>
 
 * |Donnan et al. 2023|
 
@@ -112,7 +112,7 @@ Data sources
 
 .. |Endsley et al. 2022| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.tmp.1872E/abstract" target="_blank">Endsley et al. 2022</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.524.2312E/abstract" target="_blank">Endsley et al. 2022</a>
 
 * |Felicioni et al. 2026 (magnitude bins)|
 
@@ -136,7 +136,7 @@ Data sources
 
 .. |Franco et al. 2023| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2023arXiv230800751F/abstract" target="_blank">Franco et al. 2023</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2024ApJ...973...23F/abstract" target="_blank">Franco et al. 2023</a>
 
 * |Hainline et al. 2026|
 
@@ -172,7 +172,7 @@ Data sources
 
 .. |Simmonds et al. 2023| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/20223MNRAS.tmp.1726S/abstract" target="_blank">Simmonds et al. 2023</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.523.5468S/abstract" target="_blank">Simmonds et al. 2023</a>
 
 * |Tacchella et al. 2022|
 
@@ -214,5 +214,5 @@ Data sources
 
 .. |Whitler et al. 2023| raw:: html
 
-   <a href="https://arxiv.org/pdf/2206.05315.pdf" target="_blank">Whitler et al. 2023</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.519.5859W/abstract" target="_blank">Whitler et al. 2023</a>
 

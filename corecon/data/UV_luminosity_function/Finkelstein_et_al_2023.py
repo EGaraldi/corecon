@@ -1,12 +1,12 @@
 dictionary_tag         = "Finkelstein et al. 2023"
 
-reference              = "Finkelstein, Leung, Bagley, Dickinson, Ferguson, Papovich, Akins, et al.; arXiv (2023)" 
+reference              = "Finkelstein, Leung, Bagley, Dickinson, Ferguson, Papovich, Akins, et al.; ApJL 969, L2 (2024)"
 
-url                    = "https://arxiv.org/pdf/2311.04279.pdf"
+url                    = "https://ui.adsabs.harvard.edu/abs/2024ApJ...969L...2F/abstract"
 
 description            = \
 """
-Based on 88 candidate galaxies at 8.5<z<14.5 from the CEERS survey. The data cover ~90 arcmin^2 using six broad band filters and one mediu band filter
+Based on 88 candidate galaxies at 8.5<z<14.5 from the CEERS survey. The data cover ~90 arcmin^2 using six broad band filters and one medium band filter
 """
 
 data_structure         = "points" #grid or points

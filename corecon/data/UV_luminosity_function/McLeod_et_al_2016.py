@@ -6,8 +6,12 @@ url                    = "https://academic.oup.com/mnras/article/459/4/3812/2624
 
 description            = \
 """
-From first 20 pointings of Frontier Field and CLASH surveys of HST, for a total of ~130 arcmin^2. The constraints are based
-on 33 galaxies at z >= 8.4. For this dataset M_UV = M_1500
+From 29 HST WFC3/IR pointings (first 8 Hubble Frontier Fields pointings, 20 CLASH cluster fields, and HUDF)
+covering ~130 arcmin^2, based on 37 galaxy candidates at z >= 8.4 (33 from HFF+CLASH and 4 from HUDF).
+The two faintest z = 9 bins (M_1500 = -17.5, -18.0) are adopted from McLure et al. (2013) Table 4, the z = 9
+bins at M_1500 = -19.2 and -20.2 are digitized from Fig. 5, the bright-end upper limit at M_1500 = -21.2 is
+from Section 4, and the z = 10 binned number density at M_1500 = -19.7 is from the Abstract and Section 7.
+For this dataset M_UV = M_1500.
 """
 
 data_structure         = "points" #grid or points
@@ -18,13 +22,13 @@ ndim                   = 2
 
 dimensions_descriptors = ["redshift", "M_UV"]
 
-axes                   = [[9.0, -17.498], [9.0, -18.000], [9.0, -19.198], [9.0, -20.202], [9.0, -21.198], [10.0, -19.7]]
+axes                   = [[9.0, -17.5], [9.0, -18.0], [9.0, -19.2], [9.0, -20.2], [9.0, -21.2], [10.0, -19.7]]
 
-values                 = [-2.683, -2.792, -3.446, -4.220, -4.902, -3.90]
+values                 = [-2.67778071, -2.79588002, -3.446, -4.220, -4.90, -4.1]
 
-err_up                 = [0.158, 0.158, 0.110, 0.224, None, 0.13]
+err_up                 = [0.15490196, 0.15760785, 0.110, 0.224, None, 0.2]
 
-err_down               = [0.234, 0.248, 0.172, 0.525, None, 0.20]
+err_down               = [0.24303805, 0.24987747, 0.172, 0.525, None, 0.3]
 
 err_up2                = None
 

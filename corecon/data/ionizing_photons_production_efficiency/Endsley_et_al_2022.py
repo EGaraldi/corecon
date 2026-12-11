@@ -6,7 +6,7 @@ url                    = "https://ui.adsabs.harvard.edu/abs/2022MNRAS.511.6042E/
 
 description            = \
 """
-From 10 UV-bright z~6.7 spatially-close galaxies (in the vicinity of three LAEs) in the COSMOS field
+From 11 UV-bright z~6.7 spatially-close galaxies (in the vicinity of three LAEs) in the COSMOS field (Table 2; 10 targeted with MMT/Binospec plus COS-1038989).
 """
 
 data_structure         = "points" #grid or points
@@ -17,11 +17,11 @@ ndim                   = 1
 
 dimensions_descriptors = ["redshift"]
 
-axes                   = [6.882, 6.701, 6.702, 6.732, 6.73, 6.748, 6.814, 6.759, 6.487, 6.750, 6.67]
+axes                   = [6.882, 6.701, 6.702, 6.732, 6.73, 6.748, 6.814, 6.759, 6.847, 6.750, 6.67]
 
-err_left               = [0.0, 0.0, 0.0, 0.0, 0.04, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+err_left               = [0.0, 0.0, 0.0, 0.0, 0.04, 0.0, 0.0, 0.0, 0.0, 0.0, 0.06]
 
-err_right              = [0.0, 0.0, 0.0, 0.0, 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+err_right              = [0.0, 0.0, 0.0, 0.0, 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.07]
 
 values                 = [26.32, 25.72, 25.85, 25.68, 25.95, 25.88, 25.85, 25.76, 25.46, 25.75, 26.07]
 

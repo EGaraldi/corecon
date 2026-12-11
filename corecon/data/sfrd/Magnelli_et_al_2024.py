@@ -5,7 +5,7 @@ description = (
     'Log10 SFR density in Msun yr\\(^{-1}\\) cMpc\\(^{-3}\\) from A3COSMOS/COSMOS2020 continuum '
     'stacks, integrated above 0.03 times the characteristic stellar mass. Both results represent '
     'the same 4\\(<\\)z\\(<\\)5 sample. The reported dust-attenuated fraction is 68 \\(\\pm\\) 10 '
-    'percent. The series axis identifies the source series. Data taken from Section 4 and Figure '
+    'percent. The series axis identifies the source series. Data taken from Section 5.4 and Figure '
     '5.'
 )
 data_structure = 'points'

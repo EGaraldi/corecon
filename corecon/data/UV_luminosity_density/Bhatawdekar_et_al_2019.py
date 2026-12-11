@@ -3,10 +3,10 @@ reference = 'Bhatawdekar, Conselice, Margalef-Bentabol, Duncan; MNRAS 486, 3805 
 url = 'https://arxiv.org/html/1807.07580'
 description = (
     'Integrated rest-UV luminosity density from the observed lensed MACSJ0416 cluster and parallel '
-    'field at z\\(\\sim\\)6--9. Uses the completeness model for disc galaxies. Uses the magnitude '
-    'limit stated in the tag. Uses the nominal redshift bins. The two integrations share the same '
-    'source data. The UV magnitude limit axis identifies the source series. Data taken from '
-    'Section 4.6 and Figure 18.'
+    'field at z\\(\\sim\\)6--9. Uses the completeness model for disc galaxies and the nominal '
+    'redshift bins. The two integrations (to M_UV = -13.5 and M_UV = -17.0) share the same source '
+    'data, and the UV magnitude limit axis identifies each series. Data taken from Section 4.6, '
+    'Table 5 (M_UV = -13.5), and Figure 18 (M_UV = -17.0).'
 )
 data_structure = 'points'
 extracted = True

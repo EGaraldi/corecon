@@ -5,7 +5,7 @@ reference   = "Gaikwad, Srianand, Choudhury, Khaire; MNRAS 467, 3172 (2017)"
 url         = "https://ui.adsabs.harvard.edu/abs/2017MNRAS.467.3172G/abstract"
 
 description = \
-"""Obtained fitting semi-numerical models to the flux probability distribution function and power spectrum of the Lyα forest data along 82 QSO"""
+"""Constrained by fitting Voigt profiles (VIPER) to HST/COS Lyα forest spectra along 82 QSOs to obtain the HI column density distribution function (CDDF). Values correspond to the Gaussian b_turb model in Table 1 with statistical-only uncertainties."""
 
 data_structure         = "points" #grid or points
 

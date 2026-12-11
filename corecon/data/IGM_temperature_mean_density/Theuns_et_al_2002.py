@@ -6,7 +6,7 @@ url                    = "https://ui.adsabs.harvard.edu/abs/2002MNRAS.332..367T/
 
 description            = \
 """
-From wavelet analysis of the sepctra of 11 quasars.
+From wavelet analysis of the spectra of 11 quasars.
 """
 
 data_structure         = "points" #grid or points
@@ -33,4 +33,4 @@ upper_lim              = False
 
 lower_lim              = False
 
-qso_id                 = ['0055-369', '0055-369', '1422+231', '1422+231', '0827+5255', '0827+5255']
+qso_id                 = ['0055-269', '0055-269', '1422+231', '1422+231', '0827+5255', '0827+5255']

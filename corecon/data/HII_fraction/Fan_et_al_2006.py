@@ -9,7 +9,8 @@ description = \
 IGM properties reconstructed from:
  (1) evolution of the Gunn-Peterson optical depth in the Ly-alpha, Ly-beta, and Ly-gamma
  (2) distribution of lengths of dark absorption gaps
- (3) size of HII regions around luminous quasars."""  
+ (3) size of HII regions around luminous quasars.
+The two highest-redshift bins (z = 5.85 and z = 6.10) include complete GP troughs and are therefore lower limits on <f_HI>_V (upper limits on x_HII)."""  
 
 data_structure         = "grid" #grid or points
 
@@ -31,6 +32,6 @@ err_up2     = None
 
 err_down2   = None
 
-upper_lim     = [False, False, False, False, False, False]
+upper_lim     = [False, False, False, False, True, True]
 
 lower_lim     = [False, False, False, False, False, False]

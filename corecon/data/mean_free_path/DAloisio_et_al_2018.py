@@ -10,7 +10,7 @@ forest at z>5, assuming it comes from fluctuations in the UV background."""
 
 data_structure         = "points" #grid or points
 
-extracted              = True
+extracted              = False
         
 ndim        = 1
 

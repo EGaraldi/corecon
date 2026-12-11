@@ -1,8 +1,8 @@
 dictionary_tag         = "Jung et al. 2023"
 
-reference              = "Jung, Finkelstein, Arrabal Haro, Dickinson, Ferguson, Hutchinson, et al., subm."
+reference              = "Jung, Finkelstein, Arrabal Haro, Dickinson, Ferguson, Hutchison, et al., ApJ 967, 73 (2024)"
 
-url                    = "https://ui.adsabs.harvard.edu/abs/2023arXiv230405385J/abstract"
+url                    = "https://ui.adsabs.harvard.edu/abs/2024ApJ...967...73J/abstract"
 
 description            = \
 """
@@ -23,11 +23,11 @@ err_left               = [0.0011, 0.0001, 0.0000]
 
 err_right              = [0.0011, 0.0001, 0.0000]
 
-values                 = [25.82, 25.24, 24.44]
+values                 = [25.82, 25.24, 25.44]
 
 err_up                 = [0.39, 0.33, 0.16]
 
-err_down               = [0.39, 0.33, 0.16]
+err_down               = [0.37, 0.32, 0.22]
 
 upper_lim              = False
 

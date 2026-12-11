@@ -3,7 +3,7 @@ reference = "Li, Eimer, Appel, Bennett, Brewer, Bruno, et al.; ApJ 986, 111 (202
 url = 'https://arxiv.org/abs/2501.11904'
 description = (
     'CLASS 90 GHz large-scale E-mode polarization cross-correlated with Planck. '
-    'Data taken from Section V.3, Equation (12).'
+    'Data taken from Section 5.4, Equation (12).'
 )
 data_structure = 'points'
 extracted = False

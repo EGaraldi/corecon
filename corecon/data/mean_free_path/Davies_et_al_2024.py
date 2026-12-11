@@ -4,7 +4,7 @@ url = 'https://arxiv.org/html/2312.08464'
 description = (
     'Fiducial XQR-30 inference from the Ly-alpha opacity distribution. Main errors include '
     'systematics and are covariant across redshift. The approximately 2\\(\\sigma\\) limits include '
-    'the full systematic uncertainty. The joint photoionization inference is C469. '
+    'the full systematic uncertainty. '
     'Data taken from Section IV and Table 1.'
 )
 data_structure = 'points'

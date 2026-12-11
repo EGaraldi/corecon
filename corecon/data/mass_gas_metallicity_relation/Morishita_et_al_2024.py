@@ -2,9 +2,11 @@ dictionary_tag = 'Morishita et al. 2024'
 reference = "Morishita, Stiavelli, Grillo, Rosati, Schuldt, Trenti, et al.; ApJ 971, 43 (2024)"
 url = 'https://arxiv.org/html/2402.14084'
 description = (
-    'Auroral-line oxygen abundance constraints for program 1199. Lower bounds on O/H accompany '
-    'nondetections of the temperature-sensitive line. Stellar mass is log10 in solar masses and '
-    'oxygen abundance is 12+log(O/H). '
+    'Auroral-line oxygen abundance constraints for 20 galaxies from JWST GTO program 1199 '
+    '(first 20 entries) and 6 galaxies from the JADES sample (final 6 entries: IDs 18090, 18322, '
+    '18846, 19519, 22251, 10058975); the 10 Nakajima et al. (2023) galaxies also listed in Table 2 '
+    'are excluded. Lower bounds on O/H accompany nondetections of the temperature-sensitive line. '
+    'Stellar mass is log10 in solar masses and oxygen abundance is 12+log(O/H). '
     'Data taken from Section III and Table 2.'
 )
 data_structure = 'points'

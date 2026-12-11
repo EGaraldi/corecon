@@ -1,6 +1,6 @@
 dictionary_tag         = "Lu et al. 2020"
 
-reference              = "Lu, Goto, Tang, Hashimoto, Wong, Chiang, et al.; ApJ. 893, 69 (2020)"
+reference              = "Lu, Goto, Tang, Hashimoto, Wong, Chang, et al.; ApJ. 893, 69 (2020)"
 
 url                    = "https://iopscience.iop.org/article/10.3847/1538-4357/ab7db7/pdf"
 

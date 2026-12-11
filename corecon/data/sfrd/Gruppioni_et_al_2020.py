@@ -5,7 +5,7 @@ description = (
     'Log10 dust-obscured SFR density in Msun yr\\(^{-1}\\) cMpc\\(^{-3}\\), inferred by integrating the '
     'ALPINE infrared luminosity function. Redshifts are bin midpoints. The ALPINE observations '
     'overlap related analyses. '
-    'Data taken from Section 5.3 and Table 6.'
+    'Data taken from Section 5 and Table 6.'
 )
 data_structure = 'points'
 extracted = False

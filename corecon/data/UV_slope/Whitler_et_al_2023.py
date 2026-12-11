@@ -1,12 +1,12 @@
 dictionary_tag         = "Whitler et al. 2023"
 
-reference              = "Whitler, Stark, Endsley, Leja, Charlot, Chevallard, arxiv (2022)"
+reference              = "Whitler, Stark, Endsley, Leja, Charlot, Chevallard, MNRAS 519, 5859 (2023)"
 
-url                    = "https://arxiv.org/pdf/2206.05315.pdf"
+url                    = "https://ui.adsabs.harvard.edu/abs/2023MNRAS.519.5859W/abstract"
 
 description            = \
 """
-From a sample of Lyman break galaxies selected to lie at 𝑧 ~ 6.6 - 6.9 over 1.5 deg2 in COSMOS 
+From a sample of Lyman break galaxies selected to lie at z ~ 6.6 - 6.9 over 1.5 deg^2 in COSMOS.
 """
 
 data_structure         = "points" #grid or points

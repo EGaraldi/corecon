@@ -6,7 +6,7 @@ url                    = "https://iopscience.iop.org/article/10.1088/0004-637X/7
 
 description            = \
 """
-Blind survey for Lyman-limit systems in absorption against 105 QSO. Mean free path estimated from stacked spectrum.
+Blind survey for Lyman-limit systems in absorption against 105 QSOs; mean free path estimated from the stacked spectrum of the 61 non-color-selected QSOs. Values are taken from the cosmology-homogenized re-evaluation in Worseck et al. (2014) Table 2 (110.0 +/- 34.0 proper h_70^-1 Mpc) and converted to comoving h^-1 Mpc.
 """
 
 data_structure         = "grid" #grid or points
@@ -19,11 +19,11 @@ dimensions_descriptors = ["redshift"]
 
 axes                   = [3.0]
 
-values                 = [110.0]
+values                 = [308.0]
 
-err_up                 = [34.0]
+err_up                 = [95.2]
 
-err_down               = [34.0]
+err_down               = [95.2]
 
 err_up2                = None
 

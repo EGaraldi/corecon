@@ -6,7 +6,7 @@ url                    = "https://iopscience.iop.org/article/10.3847/1538-4357/a
 
 description            = \
 """
-Based on ~450 droput-selected galaxies from the Hubble Frontier Fields at 6<z<10.
+Based on ~450 dropout-selected galaxies from the Hubble Frontier Fields at 6<z<10.
 NOTE: we assign errors of 0.0 when the plotted errorbars are smaller than the data point, preventing 
 us from retrieving the value. For this dataset M_UV = M_1500
 """
@@ -48,7 +48,7 @@ err_up                 = [None, 0.361993299,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,
                           None, None
                          ]
 
-err_down               = [None,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,
+err_down               = [None,  0.451,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,
                            0.0,  0.0,  0.30039438,  0.30040365,  0.46213094, None, 
                            0.75483194,  0.45893105,  0.26570761,  0.13889585,  0.0,
                            0.0,  0.35025556,  0.46498324,  0.34421013,  None, None,

@@ -1,8 +1,8 @@
 dictionary_tag         = "Wang et al. 2020"
 
-reference              = "Wang, Davies, Yang, Hennawi, Fan, Barth, Jiang, ey al.; subm. (2020)"
+reference              = "Wang, Davies, Yang, Hennawi, Fan, Barth, Jiang, et al.; ApJ 896, 23 (2020)"
 
-url                    = "https://arxiv.org/pdf/2004.10877.pdf"
+url                    = "https://ui.adsabs.harvard.edu/abs/2020ApJ...896...23W/abstract"
 
 description            = \
 """

@@ -1,8 +1,8 @@
 dictionary_tag = "Zhu et al. 2024"
 
-reference   = "Zhu, Becker, Bosman, Cain, Keating, et al; subm. (2024)"
+reference   = "Zhu, Becker, Bosman, Cain, Keating, et al.; MNRASL 533, L49 (2024)"
  
-url         = "https://ui.adsabs.harvard.edu/abs/2024MNRAS.tmpL..59Z/abstract"
+url         = "https://ui.adsabs.harvard.edu/abs/2024MNRAS.533L..49Z/abstract"
 
 description = \
 """Measured from the damping wing detected in the Lyman-alpha forest around long gaps in the Lyman-beta forest (assuming the latter track

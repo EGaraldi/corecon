@@ -1,8 +1,8 @@
 dictionary_tag = 'Gaikwad et al. 2023'
 
-reference   = "Gaikwad, Haehnelt, Davies, Bosman, Molaro, Kulkarni, et al., subm."
+reference   = "Gaikwad, Haehnelt, Davies, Bosman, Molaro, Kulkarni, et al., MNRAS 525, 4093 (2023)"
 
-url         = "https://ui.adsabs.harvard.edu/abs/2023arXiv230402038G/abstract"
+url         = "https://ui.adsabs.harvard.edu/abs/2023MNRAS.525.4093G/abstract"
 
 description = \
 """From 67 quasars at 4.85 < z < 6.05. The properties are measured from the distribution 
@@ -10,7 +10,7 @@ of effective optical depths, modeled post-processing the Sherwood simulations wi
 
 data_structure         = "points" #grid or points
 
-extracted              = True
+extracted              = False
         
 ndim        = 1
 

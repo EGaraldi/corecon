@@ -6,7 +6,8 @@ url                    = "https://ui.adsabs.harvard.edu/abs/2022ApJ...927...48S/
 
 description            = \
 """
-Based on stacking of >100 Lyman-break galaxies in the GREATS+CANDELS/UDS + CANDELS/COSMOS fields.
+Based on stacking of >100 Lyman-break galaxies in the GREATS+CANDELS/UDS + CANDELS/COSMOS fields (Table 2).
+The [OIII]+Hbeta SFR for the faintest stack (S4) is a 2-sigma lower limit inferred from the 2-sigma upper limit on the 3.6 um flux density.
 """
 
 data_structure         = "points" #grid or points
@@ -35,3 +36,5 @@ err_left               = [[0.0, 0.2, None], [0.0, 0.2, None], [0.0, 0.5, None], 
 upper_lim              = False
 
 lower_lim              = [False, False, False, False, False, False, False, True]
+
+limit_confidence_level = [None, None, None, None, None, None, None, 0.95]

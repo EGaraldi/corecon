@@ -6,7 +6,8 @@ description = (
     'field. Uses the completeness model for disk galaxies. Phi per magnitude and comoving volume '
     'follows the 1/Vmax estimator and the magnitude-based Schechter comparison. The error bars '
     'include lensing-map, photometric and Poisson contributions. Cosmic variance is shown '
-    'separately by the paper. Some lower uncertainty bounds are unavailable. '
+    'separately by the paper. Some lower uncertainty bounds are unavailable, and the z=8, '
+    'M_UV=-17.981 bin (0 galaxies) is an upper limit. '
     'Data taken from Section 4.1.1, Equation 10 and Figure 10.'
 )
 data_structure = 'points'
@@ -22,7 +23,8 @@ values = [-5.152, -4.165, -3.43, -2.949, -2.487, -2.271, -1.679, -1.328, -0.899,
 err_up = [0.301, 0.292, 0.201, 0.188, 0.175, 0.142, 0.166, 0.202, 0.254, 0.301, 0.17, 0.176, 0.14, 0.221,
  0.276, 0.301, 0.214, 0.204, None, 0.232, 0.243, 0.264, 0.281, 0.275]
 err_down = [None, 1.381, 0.385, 0.34, 0.297, 0.212, 0.271, 0.388, 0.684, None, 0.283, 0.301, 0.208, 0.473,
- 0.949, None, 0.441, 0.398, 0.383, 0.533, 0.604, 0.787, 1.045, 0.934]
-upper_lim = False
+ 0.949, None, 0.441, 0.398, None, 0.533, 0.604, 0.787, 1.045, 0.934]
+upper_lim = [False, False, False, False, False, False, False, False, False, False, False, False,
+ False, False, False, False, False, False, True, False, False, False, False, False]
 lower_lim = False
 completeness_model = 'disk galaxies'

@@ -8,7 +8,7 @@ description            = \
 """
 Measurements based on fitting the neutral hydrogen column density and Doppler parameter of Ly-a forest absorption lines.
 The results are based on a Bayesian scheme that includes the statistical correlation between the parameters; This scheme 
-is applied to either only the b-distribution cut-off or to the media b value.
+is applied to either only the b-distribution cut-off or to the median b value.
 """
 
 data_structure         = "grid" #grid or points

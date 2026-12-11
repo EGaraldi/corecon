@@ -2,10 +2,11 @@ dictionary_tag = 'Chabanier et al. 2019'
 reference = "Chabanier, Palanque-Delabrouille, Y\\`{e}che, Le Goff, Armengaud, Bautista, et al.; JCAP 07, 017 (2019)"
 url = 'https://arxiv.org/html/1812.03554'
 description = (
-    'eBOSS DR14 FFT Ly-alpha forest power spectrum with statistical uncertainties in km/s. Combines '
-    'the eight systematic terms in quadrature. Covariance is reconstructed using the published '
-    'correlation matrices and statistical or total error amplitudes. Simulation errors are separate '
-    'from these data products. '
+    'eBOSS DR14 FFT Ly-alpha forest power spectrum in km/s. The main uncertainties combine the '
+    'published statistical uncertainties and the eight systematic terms in quadrature; statistical '
+    'and systematic uncertainties are also stored separately. Covariance is reconstructed using '
+    'the published correlation matrices and statistical or total error amplitudes. Simulation '
+    'errors are separate from these data products. '
     'Data taken from the supplementary JCAP power and covariance files accompanying Sections '
     '6.1--6.2 and Table 4, mirrored by cup1d.'
 )

@@ -1,7 +1,7 @@
 .. _HI_photoionization_rate:
 
-Photoionsation rate of hydrogen in the IGM
-==========================================
+Photoionisation rate of hydrogen in the IGM
+===========================================
 
 **Field names**: 
 "HI_photoionization_rate", "photoionization_rate", "photoionisation_rate", "Gamma", "GammaHI"
@@ -94,7 +94,7 @@ Data sources
 
 .. |Gaikwad et al. 2023| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2023arXiv230402038G/abstract" target="_blank">Gaikwad et al. 2023</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.525.4093G/abstract" target="_blank">Gaikwad et al. 2023</a>
 
 * |Hu et al. 2024|
 

@@ -6,7 +6,7 @@ url                    = "https://ui.adsabs.harvard.edu/abs/2023MNRAS.520.4554D/
 
 description            = \
 """
-From NIRCam observations of the HUDF and GOOD-S fields, resulting in a total of 6 candidates at z>10.5
+From NIRCam observations of the HUDF and GOODS-S fields, resulting in a total of 6 candidates at z >= 9.5.
 """
 
 data_structure         = "points" #grid or points

@@ -46,13 +46,13 @@ Data sources
 
 .. |Adams et al. 2023| raw:: html
 
-   <a href="https://arxiv.org/pdf/2304.13721.pdf" target="_blank">Adams et al. 2023</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2024ApJ...965..169A/abstract" target="_blank">Adams et al. 2023</a>
 
 * |Atek et al. 2015|
 
 .. |Atek et al. 2015| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2015ApJ...800...18A/abstract" target="_blank">Atek et al. 2015</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2015ApJ...814...69A/abstract" target="_blank">Atek et al. 2015</a>
 
 * |Atek et al. 2018|
 
@@ -130,7 +130,7 @@ Data sources
 
 .. |Casey et al. 2023| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2023arXiv230810932C/abstract" target="_blank">Casey et al. 2023</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2024ApJ...965...98C/abstract" target="_blank">Casey et al. 2023</a>
 
 * |Castellano et al. 2016|
 
@@ -172,7 +172,7 @@ Data sources
 
 .. |Donnan et al. 2024| raw:: html
 
-   <a href="https://arxiv.org/pdf/2403.03171.pdf" target="_blank">Donnan et al. 2024</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2024MNRAS.533.3222D/abstract" target="_blank">Donnan et al. 2024</a>
 
 * |Finkelstein et al. 2015|
 
@@ -184,13 +184,13 @@ Data sources
 
 .. |Finkelstein et al. 2022| raw:: html
 
-   <a href="https://arxiv.org/pdf/2207.12474.pdf" target="_blank">Finkelstein et al. 2022</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2022ApJ...940L..55F/abstract" target="_blank">Finkelstein et al. 2022</a>
 
 * |Finkelstein et al. 2023|
 
 .. |Finkelstein et al. 2023| raw:: html
 
-   <a href="https://arxiv.org/pdf/2311.04279.pdf" target="_blank">Finkelstein et al. 2023</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2024ApJ...969L...2F/abstract" target="_blank">Finkelstein et al. 2023</a>
 
 * |Franco et al. 2025|
 
@@ -226,7 +226,7 @@ Data sources
 
 .. |Kauffmann et al. 2022| raw:: html
 
-   <a href="https://arxiv.org/pdf/2207.11740.pdf" target="_blank">Kauffmann et al. 2022</a>
+   <a href="https://doi.org/10.1051/0004-6361/202243088" target="_blank">Kauffmann et al. 2022</a>
 
 * |Kreilgaard et al. 2026|
 
@@ -286,7 +286,7 @@ Data sources
 
 .. |Naidu et al. 2022| raw:: html
 
-   <a href="https://arxiv.org/pdf/2207.09434.pdf" target="_blank">Naidu et al. 2022</a>
+   <a href="https://iopscience.iop.org/article/10.3847/2041-8213/ac9b22" target="_blank">Naidu et al. 2022</a>
 
 * |Oesch et al. 2014|
 
@@ -316,7 +316,7 @@ Data sources
 
 .. |Robertson et al. 2023| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2023arXiv231210033R/abstract" target="_blank">Robertson et al. 2023</a>
+   <a href="https://iopscience.iop.org/article/10.3847/1538-4357/ad463d" target="_blank">Robertson et al. 2023</a>
 
 * |Rojas-Ruiz et al. 2020|
 
@@ -358,5 +358,5 @@ Data sources
 
 .. |Willott et al. 2023| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2023arXiv231112234W/abstract" target="_blank">Willott et al. 2023</a>
+   <a href="https://iopscience.iop.org/article/10.3847/1538-4357/ad35bc" target="_blank">Willott et al. 2023</a>
 

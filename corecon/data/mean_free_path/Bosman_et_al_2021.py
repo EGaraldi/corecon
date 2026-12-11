@@ -5,7 +5,7 @@ reference   = "Bosman, subm, (2021)"
 url         = "https://ui.adsabs.harvard.edu/abs/2021arXiv210812446B/abstract"
 
 description = \
-"""From indicidual lower limits on the individual free paths around z~6 QSOs. We quote the value at 2 sigma."""
+"""From individual lower limits on the free paths around z~6 QSOs (single-author study by S. E. I. Bosman). We quote the 2-sigma (95%) lower limit for nominal xi=2/3."""
 
 data_structure         = "points" #grid or points
 
@@ -26,3 +26,5 @@ err_down    = [None]
 upper_lim   = False
 
 lower_lim   = True
+
+limit_confidence_level = [0.95]

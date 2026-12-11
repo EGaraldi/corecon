@@ -1,8 +1,8 @@
 dictionary_tag         = "Adams et al. 2023"
 
-reference              = "Adams, Conselice, Austin, Harvey, Ferreira, Trussler, Juodzbalis, et al.; arXiv (2023)"
+reference              = "Adams, Conselice, Austin, Harvey, Ferreira, Trussler, Juodzbalis, et al.; ApJ 965, 169 (2024)"
 
-url                    = "https://arxiv.org/pdf/2304.13721.pdf"
+url                    = "https://ui.adsabs.harvard.edu/abs/2024ApJ...965..169A/abstract"
 
 description            = \
 """

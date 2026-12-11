@@ -3,8 +3,7 @@ reference = "Chemerynska, Atek, Furtak, Zitrin, Greene, Dayal, et al.; MNRAS 531
 url = 'https://arxiv.org/html/2312.05030'
 description = (
     'Log10 UV luminosity density in erg s\\(^{-1}\\) Hz\\(^{-1}\\) cMpc\\(^{-3}\\) from the UNCOVER '
-    'double power-law fit integrated to M\\_UV = -17. The underlying galaxies also enter C208 and '
-    'C280. '
+    'double power-law fit integrated to M\\_UV = -17. '
     'Data taken from Section 6 and Table 4, This work row.'
 )
 data_structure = 'points'

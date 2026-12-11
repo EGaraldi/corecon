@@ -1,6 +1,6 @@
 dictionary_tag = "Zhu et al. 2022"
 
-reference   = "Zhu, Becker, Bosman, Keating, D'ODorico, Davies, et al.; ApJ 932, 76 (2022)"
+reference   = "Zhu, Becker, Bosman, Keating, D'Odorico, Davies, et al.; ApJ 932, 76 (2022)"
  
 url         = "https://ui.adsabs.harvard.edu/abs/2022ApJ...932...76Z/abstract"
 

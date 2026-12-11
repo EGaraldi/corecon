@@ -1,17 +1,18 @@
 dictionary_tag         = "Giallongo et al. 2015"
 
-reference              = "Giallongo, Grazian, Fiore, Fontana, Pentericci, Vanzella, et al.; A&A 578, 83 (2015)"
+reference              = "Giallongo, Grazian, Fiore, Fontana, Pentericci, Vanzella, et al.; A&A 578, A83 (2015)"
 
 url                    = "https://www.aanda.org/articles/aa/abs/2015/06/aa25334-14/aa25334-14.html"
 
 description            = \
 """
 Based on 22 AGNs first selected in the NIR (H band) and then in X-ray (with 4 Ms on Chandra).
+Central values (to 2 decimals) and asymmetric error bars are digitized from Figure 4 (Table 3 reports only 1-decimal log phi_corr without uncertainties).
 """
 
 data_structure         = "grid" #grid or points
 
-extracted              = False
+extracted              = True
 
 ndim                   = 2
 

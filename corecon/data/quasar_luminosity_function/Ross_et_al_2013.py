@@ -7,7 +7,8 @@ url                    = "https://iopscience.iop.org/article/10.1088/0004-637X/7
 description            = \
 """
 Constraints from SDSS-III: BOSS DR9. Uniform sample of 22301 i < 21.8 over an area of 2236 deg2, with confirmed
-spectroscopic redshift in 2.2 < z < 3.5.
+spectroscopic redshift in 2.2 < z < 3.5. Published Table 8 M_i(z=2) bin centers have been converted to M_1450 using
+M_1450 = M_i(z=2) + 1.486 (Ross et al. 2013, Equations 9 and B8).
 """
 
 data_structure         = "grid" #grid or points
@@ -19,8 +20,8 @@ ndim                   = 2
 dimensions_descriptors = ["redshift", "M_1450"]
 
 axes                   = [[2.4, 2.8, 3.25], 
-                          [-28.95, -28.65, -28.35, -28.05, -27.75, -27.45, -27.15, -26.85,
-                           -26.55, -26.25, -25.95, -25.65, -25.35, -25.05, -24.75, -24.45, -24.15]
+                          [-27.464, -27.164, -26.864, -26.564, -26.264, -25.964, -25.664, -25.364,
+                           -25.064, -24.764, -24.464, -24.164, -23.864, -23.564, -23.264, -22.964, -22.664]
                          ]
 
 values                 = [[None, -8.526, -7.625, -7.271, -7.021, -6.818, -6.627, -6.424, -6.31 ,

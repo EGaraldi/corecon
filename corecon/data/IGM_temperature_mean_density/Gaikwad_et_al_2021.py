@@ -1,6 +1,6 @@
 dictionary_tag         = "Gaikwad et al. 2021"
 
-reference              = "Gaikwad, Srianand, Haenelth, Choudhury, et al., MNRAS 506, 4389 (2021)"
+reference              = "Gaikwad, Srianand, Haehnelt, Choudhury, MNRAS 506, 4389 (2021)"
 
 url                    = "https://ui.adsabs.harvard.edu/abs/2021MNRAS.506.4389G/abstract"
 

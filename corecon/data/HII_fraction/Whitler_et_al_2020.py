@@ -1,6 +1,6 @@
 dictionary_tag = "Whitler et al. 2020"
 
-reference = "Whitler, L. R., Mason, C. A., Ren, K., Dijkstra, M., Mesinger, A., Pentericci, L., et~al., MNRAS 495 3602 (2020)"
+reference = "Whitler, L. R., Mason, C. A., Ren, K., Dijkstra, M., Mesinger, A., Pentericci, L., et al.; MNRAS 495, 3602 (2020)"
 
 url = "https://academic.oup.com/mnras/article/495/4/3602/5831078"
 
@@ -14,7 +14,7 @@ The no-scatter case is a reanalysis of the sample of Mason et al. 2018, and is t
 
 data_structure         = "grid" #grid or points
 
-extracted = True
+extracted = False
  
 ndim                   = 2
 

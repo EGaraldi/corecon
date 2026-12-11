@@ -1,11 +1,11 @@
 dictionary_tag = "Willot et al. 2023"
 
-reference = "Willot, Desprez, Asada, Sarrouh, Abraham et al.; arXiv (2023)"
+reference = "Willott, Desprez, Asada, Sarrouh, Abraham et al.; ApJ 966, 74 (2024)"
 
-url = "http://arxiv.org/abs/2311.12234"
+url = "https://iopscience.iop.org/article/10.3847/1538-4357/ad35bc"
 
 description = """
-A Steep Decline in the Galaxy Space Density Beyond Redshift 9 in the CANUCS UV Luminosity Function
+A Steep Decline in the Galaxy Space Density Beyond Redshift 9 in the CANUCS UV Luminosity Function. Integrated UV luminosity density over -23 < M_UV < -17 from Table 5.
 """
 
 data_structure = "points"
@@ -31,3 +31,5 @@ lower_lim = [False]
 err_left = [0.5, 0.5, 0.75, 0.75]
 
 err_right = [0.5, 0.5, 0.75, 0.75]
+
+magnitude_limit = -17.0

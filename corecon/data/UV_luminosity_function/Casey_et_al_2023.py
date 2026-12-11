@@ -1,12 +1,12 @@
 dictionary_tag         = "Casey et al. 2023"
 
-reference              = "Casey, Akins, Shuntov, Ilbert, Paquereau, Franco, Hayward, et al.; arXiv (2023)"
+reference              = "Casey, Akins, Shuntov, Ilbert, Paquereau, Franco, Hayward, et al.; ApJ 965, 98 (2024)"
 
-url                    = "https://ui.adsabs.harvard.edu/abs/2023arXiv230810932C/abstract"
+url                    = "https://ui.adsabs.harvard.edu/abs/2024ApJ...965...98C/abstract"
 
 description            = \
 """
-From 15 very luminous galaxy candidates at 10<z<14 in the first 0.28 deg^2 of the COSMOC-WEB survey
+From 15 very luminous galaxy candidates at 10<z<14 in the first 0.28 deg^2 of the COSMOS-Web survey
 """
 
 data_structure         = "points" #grid or points

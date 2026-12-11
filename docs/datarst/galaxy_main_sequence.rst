@@ -1,7 +1,7 @@
 .. _galaxy_main_sequence:
 
-Star formation rate  as function of galaxy stellar mass
-=======================================================
+Star formation rate as function of galaxy stellar mass
+======================================================
 
 **Field names**: 
 "galaxy_main_sequence", "GMS"
@@ -13,7 +13,7 @@ Msun/yr
 
 
 **Required fields**: 
-"redshift", "stellar mass"
+"redshift", "log stellar mass [Msun]"
 
 
     
@@ -64,7 +64,7 @@ Data sources
 
 .. |Chen et al. 2022| raw:: html
 
-   <a href="https://arxiv.org/pdf/2207.12657.pdf" target="_blank">Chen et al. 2022</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.518.5607C/abstract" target="_blank">Chen et al. 2022</a>
 
 * |Clarke et al. 2024|
 
@@ -106,7 +106,7 @@ Data sources
 
 .. |Leethochawali et al. 2022| raw:: html
 
-   <a href="https://arxiv.org/pdf/2207.11135.pdf" target="_blank">Leethochawali et al. 2022</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2023ApJ...942L..26L/abstract" target="_blank">Leethochawali et al. 2022</a>
 
 * |Leslie et al. 2020|
 

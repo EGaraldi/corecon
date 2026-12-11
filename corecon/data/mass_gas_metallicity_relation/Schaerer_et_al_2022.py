@@ -1,6 +1,6 @@
 dictionary_tag         = "Schaerer et al. 2022"
 
-reference              = "Schaerer, Marques-Chaves, Oesch, Naidu, Barrufet, et al.; A&A 665L 4 (2022)"
+reference              = "Schaerer, Marques-Chaves, Barrufet, Oesch, Izotov, et al.; A&A 665, L4 (2022)"
 
 url                    = "https://ui.adsabs.harvard.edu/abs/2022A%26A...665L...4S/abstract"
 
@@ -21,11 +21,11 @@ dimensions_descriptors = ["redshift", "log stellar mass [Msun]"]
 
 axes                   = [[8.495, 8.1024], [7.664, 8.9696], [7.660, 8.6696]]
 
-values                 = [7.36, 7.85, 7.85]
+values                 = [7.39, 7.86, 7.88]
 
-err_up                 = [0.14, 0.0, 0.15]
+err_up                 = [0.11, 0.0, 0.12]
 
-err_down               = [0.0, 0.09, 0.0]
+err_down               = [0.0, 0.10, 0.0]
 
 upper_lim              = False
 

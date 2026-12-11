@@ -3,8 +3,8 @@ reference = "Lopez, D'Aloisio, Cain; arXiv:2610.28765 (2026)"
 url = 'https://arxiv.org/html/2610.28765'
 description = (
     'FlexKnots posterior conditioned on dark-pixel and damping-wing-like forest measurements and '
-    'Planck low-ell EE. '
-    'Data taken from Section 4.2 and Equation (5).'
+    'Planck CMB likelihoods (Plik_lite high-ell TTTEEE, Commander low-ell TT, and LoLLiPoP low-ell EE). '
+    'Data taken from Section 3.2, Equation (5), and Table 1.'
 )
 data_structure = 'points'
 extracted = False

@@ -1,11 +1,11 @@
 dictionary_tag = 'Mason et al. 2026'
-reference = "Mason, Chen, Stark, Yi Lu, Topping, Tang; A\\&A 705, A114 (2026)"
+reference = "Mason, Chen, Stark, Lu, Topping, Tang; A\\&A 705, A114 (2026)"
 url = 'https://arxiv.org/html/2501.11702'
 description = (
     'Joint damping-wing inference for 14 high-S/N JWST/NIRSpec galaxies, including GNz11 and the '
     'sightline-variance allowance. The coordinates are the sample mean redshifts. Shares galaxies '
     'with other JADES and CEERS analyses. '
-    'Data taken from Section 6.1 and Figure 10.'
+    'Data taken from Section 5.2 and Figure 10.'
 )
 data_structure = 'points'
 extracted = False

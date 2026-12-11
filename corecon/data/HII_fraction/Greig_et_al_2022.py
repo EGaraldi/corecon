@@ -12,10 +12,7 @@ with this pipeline for the first time, while ULASJ1120+0641 (z = 7.09) and ULASJ
 superseding Greig et al. 2017 and Greig et al. 2019, following the inclusion of the N V emission line in the
 reconstruction pipeline. All four objects have independent damping-wing analyses elsewhere in this archive (Wang et al.
 2020, Yang et al. 2020, Greig et al. 2017, Greig et al. 2019).
-The third datapoint is the joint constraint obtained by multiplying the four individual likelihoods, quoted at the mean
-redshift of the four QSOs, z = 7.29 +- 0.27 (given as err_left and err_right). It is NOT independent of the other four
-datapoints, and the two sets must not be used together: the joint_constraint field flags it, being True on the joint
-datapoint and False on the four individual ones.
+The third datapoint is the joint constraint (Section 3.3), obtained by first averaging the Greig et al. (2022) covariance-matrix PDF with the independent PCA reconstruction PDF (Davies et al. 2018; Wang et al. 2020; Yang et al. 2020) for each of the four QSOs and then multiplying the four averaged likelihoods, quoted at the mean redshift of the four QSOs, z = 7.29 +- 0.27 (given as err_left and err_right). It is NOT independent of the other four datapoints (or of the corresponding PCA analyses), and the two sets must not be used together: the joint_constraint field flags it, being True on the joint datapoint and False on the four individual ones.
 All uncertainties are 68 per cent confidence intervals on the neutral fraction, converted here to the ionized fraction
 Q_HII = 1 - x_HI (which swaps the upper and lower errors).
 """
@@ -44,7 +41,8 @@ upper_lim = False
 
 lower_lim = False
 
-#True on the joint constraint obtained by multiplying the four individual likelihoods, False on the individual QSOs.
+#True on the joint constraint (obtained by averaging the covariance-matrix and PCA PDFs for each QSO and multiplying
+#the four averaged likelihoods), False on the four individual Greig et al. (2022) QSOs.
 #Select joint_constraint==False to use the four independent datapoints, or joint_constraint==True to use the single
 #joint one; the two sets must not be combined.
 joint_constraint = [False, False, True, False, False]

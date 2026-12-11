@@ -6,7 +6,7 @@ url                    = "https://iopscience.iop.org/article/10.1088/0004-637X/7
 
 description            = \
 """
-From the stacked spectra of 71 QSOs of an HST survey for Lyman-limit systems. Mean free path in Mpc/h_70
+From the stacked spectra of 53 QSOs (from a 71-QSO HST survey for Lyman-limit systems). Values are taken from the cosmology-homogenized re-evaluation in Worseck et al. (2014) Table 2 (235.8 +/- 40.3 proper h_70^-1 Mpc) and converted to comoving h^-1 Mpc.
 """
 
 data_structure         = "grid" #grid or points
@@ -19,11 +19,11 @@ dimensions_descriptors = ["redshift"]
 
 axes                   = [2.44]
 
-values                 = [235.8]
+values                 = [567.8064]
 
-err_up                 = [40.3]
+err_up                 = [97.0424]
 
-err_down               = [40.3]
+err_down               = [97.0424]
 
 err_up2                = None
 

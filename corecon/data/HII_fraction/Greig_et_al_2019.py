@@ -1,6 +1,6 @@
 dictionary_tag = "Greig et al. 2019"
 
-reference   = "Greig, Mesinger, Banados; MNRAS 484, 5904 (2019)"
+reference   = "Greig, Mesinger, Banados; MNRAS 484, 5094 (2019)"
 
 url         = "https://academic.oup.com/mnras/article-abstract/484/4/5094/5300127"
 

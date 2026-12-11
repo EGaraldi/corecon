@@ -1,6 +1,6 @@
 dictionary_tag         = "WMAP 9yr"
 
-reference              = "Hinshaw, Larson, Komatsu, Spergel, Bennet, et al.; ApJSS 208, 19 (2013)"
+reference              = "Hinshaw, Larson, Komatsu, Spergel, Bennett, et al.; ApJS 208, 19 (2013)"
 
 url                    = "https://iopscience.iop.org/article/10.1088/0067-0049/208/2/19/pdf"
 

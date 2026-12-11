@@ -5,7 +5,8 @@ reference              = "Makan, Worseck, Davies, Hennawi, Prochaska, Richter; A
 url                    = "https://ui.adsabs.harvard.edu/abs/2022ApJ...927..175M/abstract"
 
 description            = \
-"""From archival high-resolution (R = λ/Δλ ≃ 12,500-18,000) far-UV spectra of eight He II-transparent quasars observed using HST/COS
+"""From archival high-resolution (R = λ/Δλ ≃ 12,500-18,000) far-UV spectra of eight He II-transparent quasars observed using HST/COS.
+These 33 measurements are taken from Table 3 and correspond specifically to detected absorption troughs of length L >= 10 cMpc between transmission spikes (selection-biased toward higher optical depths relative to uniform redshift bins).
 """
 
 data_structure         = "points" #grid or points
@@ -18,19 +19,19 @@ dimensions_descriptors = ["redshift"]
 
 axes                   = [2.7065, 2.7285, 2.794 , 2.784 , 2.893 , 2.9355, 3.0395, 3.128 ,
                           2.6785, 2.7705, 2.7985, 2.9005, 3.0405, 3.0605, 3.114 , 3.171 ,
-                          3.194 , 3.056 , 3.1095, 3.149 , 3.1095, 3.6705, 2.749 , 2.595 , 
+                          3.3155, 3.056 , 3.1095, 3.149 , 3.1095, 3.6705, 2.749 , 2.595 , 
                           2.6145, 2.804 , 2.7595, 2.7785, 2.8425, 3.212 , 3.2335, 3.4275, 
                           3.359]
 
 err_left               = [0.0155,  0.0055,  0.005 ,  0.005 ,  0.032 ,  0.0095,  0.0085,
                           0.072 ,  0.0055,  0.0215,  0.0055,  0.0335,  0.0115,  0.0065,
-                          0.045 ,  0.008 ,  0.108 ,  0.03  ,  0.0215,  0.017 ,  0.0255,
+                          0.045 ,  0.008 ,  0.0135,  0.03  ,  0.0215,  0.017 ,  0.0255,
                           0.0865,  0.008 ,  0.005 ,  0.0045,  0.006 ,  0.0075,  0.0095, 
                           0.0175,  0.01  ,  0.0455,  0.2605,  0.221 ]
 
 err_right              = [0.0155,  0.0055,  0.005 ,  0.005 ,  0.032 ,  0.0095,  0.0085,
                           0.072 ,  0.0055,  0.0215,  0.0055,  0.0335,  0.0115,  0.0065,
-                          0.045 ,  0.008 ,  0.108 ,  0.03  ,  0.0215,  0.017 ,  0.0255,
+                          0.045 ,  0.008 ,  0.0135,  0.03  ,  0.0215,  0.017 ,  0.0255,
                           0.0865,  0.008 ,  0.005 ,  0.0045,  0.006 ,  0.0075,  0.0095, 
                           0.0175,  0.01  ,  0.0455,  0.2605,  0.221]
 

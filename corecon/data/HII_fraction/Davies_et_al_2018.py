@@ -10,6 +10,8 @@ Uses a large-volume semi-numerical simulation of reionization topology combined 
 hydrodynamical simulations of the high-redshift universe to construct models of quasar transmission spectra during reionization.
 Uses a Bayesian method to jointly constrain the neutral fraction of the universe and the quasar lifetime from individual quasar spectra. 
 This methodology is applied to the spectra of ULAS J1120+0641 and ULAS J1342+0928.
+Reported here are the volume-averaged ionized fractions x_HII = 1 - <x_HI> and 68% credible intervals from Table 1
+(under the flat prior on log t_q with 10^3 <= t_q/yr <= 10^8).
 """
 
 data_structure         = "grid" #grid or points
@@ -22,11 +24,11 @@ dimensions_descriptors = ["redshift"]
 
 axes               = [7.09, 7.54]
 
-values               = [0.48, 0.60]
+values               = [0.52, 0.40]
 
-err_up                 = [0.26, 0.20]
+err_up                 = [0.26, 0.23]
 
-err_down               = [0.26, 0.23]
+err_down               = [0.26, 0.20]
 
 err_up2                = None
 

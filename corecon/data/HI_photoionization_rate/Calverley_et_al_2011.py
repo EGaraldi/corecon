@@ -11,7 +11,7 @@ background."""
 
 data_structure         = "points" #grid or points
 
-extracted              = True
+extracted              = False
         
 ndim        = 1
 

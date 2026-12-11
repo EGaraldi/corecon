@@ -6,40 +6,36 @@ url                    = "https://academic.oup.com/mnras/article/479/4/5184/5050
 
 description            = \
 """
-Based on the Hubble Frontier Fields and focused on assessing the uncertainities of the lensing model.
-NOTE: we assign errors of 0.0 when the plotted errorbars are smaller than the data point, preventing 
-us from retrieving the value.
+Based on all six Hubble Frontier Fields clusters and focused on assessing the uncertainties of the lensing models.
+Values and symmetric 1-sigma uncertainties are taken directly from Table 2 (combining 7 bright-end Bouwens et al. 2015
+bins at M_UV = -21.86 to -18.61 with 11 HFF bins at M_UV = -18.25 to -13.25).
 """
 
 data_structure         = "grid" #grid or points
 
-extracted              = True
+extracted              = False
 
 ndim                   = 2
 
 dimensions_descriptors = ["redshift", "M_UV"]
 
-axes                   = [[6.0], 
-                          [-18.6061706 , -18.2522686 , -17.75317604, -17.24500907,
-                           -16.75499093, -16.24682396, -15.7477314 , -15.25771325,
-                           -14.75862069, -14.25045372, -13.75136116, -13.2522686]
+axes                   = [[6.0],
+                          [-21.86, -21.36, -20.86, -20.36, -19.86, -19.36,
+                           -18.61, -18.25, -17.75, -17.25, -16.75, -16.25,
+                           -15.75, -15.25, -14.75, -14.25, -13.75, -13.25]
                          ]
 
-values                 = [[-2.68823529, -2.41764706, -2.21764706, -1.98823529, -1.81176471,
-                           -1.71764706, -1.53529412, -1.36470588, -1.38823529, -1.38235294,
-                           -1.46470588, -1.55882353]]
+values                 = [[-4.58, -4.57, -4.03, -3.64, -3.32, -3.05,
+                           -2.69, -2.42, -2.22, -1.98, -1.81, -1.71,
+                           -1.54, -1.36, -1.39, -1.38, -1.47, -1.56]]
 
-err_up                 = [[       0.0,         0.0,         0.0,         0.0,  0.21176471,
-                           0.16470588,  0.35882353,  0.37647059,  0.70588235,  0.52941176,
-                           0.73529412,  1.4       ]]
+err_up                 = [[ 0.15,  0.19,  0.12,  0.09,  0.08,  0.08,
+                            0.08,  0.09,  0.08,  0.08,  0.20,  0.15,
+                            0.36,  0.37,  0.71,  0.53,  0.73,  1.40]]
 
-err_down               = [[       0.0,         0.0,         0.0,         0.0,  0.20588235,
-                           0.15294118,  0.35882353,  0.37647059,  0.72352941,  0.52941176,
-                           0.74705882,  1.41764706]]
-
-err_up2                =  0.0
-
-err_down2              =  0.0
+err_down               = [[ 0.15,  0.19,  0.12,  0.09,  0.08,  0.08,
+                            0.08,  0.09,  0.08,  0.08,  0.20,  0.15,
+                            0.36,  0.37,  0.71,  0.53,  0.73,  1.40]]
 
 upper_lim              = False
 

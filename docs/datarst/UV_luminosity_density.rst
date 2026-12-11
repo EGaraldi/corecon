@@ -46,7 +46,7 @@ Data sources
 
 .. |Adams et al. 2023| raw:: html
 
-   <a href="https://arxiv.org/abs/2304.13721" target="_blank">Adams et al. 2023</a>
+   <a href="https://iopscience.iop.org/article/10.3847/1538-4357/ad2a7b" target="_blank">Adams et al. 2023</a>
 
 * |Bhatawdekar et al. 2019|
 
@@ -82,7 +82,7 @@ Data sources
 
 .. |Finkelstein et al. 2023| raw:: html
 
-   <a href="http://arxiv.org/abs/2311.04279" target="_blank">Finkelstein et al. 2023</a>
+   <a href="https://iopscience.iop.org/article/10.3847/2041-8213/ad4495" target="_blank">Finkelstein et al. 2023</a>
 
 * |Harikane et al. 2023|
 
@@ -94,7 +94,7 @@ Data sources
 
 .. |McLeod et al. 2023| raw:: html
 
-   <a href="http://arxiv.org/abs/2304.14469" target="_blank">McLeod et al. 2023</a>
+   <a href="https://doi.org/10.1093/mnras/stad3471" target="_blank">McLeod et al. 2023</a>
 
 * |Perez-Gonzalez et al. 2023|
 
@@ -118,5 +118,5 @@ Data sources
 
 .. |Willot et al. 2023| raw:: html
 
-   <a href="http://arxiv.org/abs/2311.12234" target="_blank">Willot et al. 2023</a>
+   <a href="https://iopscience.iop.org/article/10.3847/1538-4357/ad35bc" target="_blank">Willot et al. 2023</a>
 

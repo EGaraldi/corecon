@@ -1,8 +1,8 @@
 dictionary_tag         = "Venturi et al. 2024"
 
-reference              = "G. Venturi, S. Carniani, E. Parlanti, M. Kohandel, M. Curti, et al., (subm.)"
+reference              = "Venturi, Carniani, Parlanti, Kohandel, Curti, et al.; A&A 691, A19 (2024)"
 
-url                    = "https://ui.adsabs.harvard.edu/abs/2024arXiv240303977V/abstract"
+url                    = "https://ui.adsabs.harvard.edu/abs/2024A%26A...691A..19V/abstract"
 
 description            = \
 """

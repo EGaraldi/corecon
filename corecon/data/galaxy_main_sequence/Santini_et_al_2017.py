@@ -1,5 +1,5 @@
 dictionary_tag = 'Santini et al. 2017'
-reference = "Santini, Fontana, Castellano, Criscienzo, Merlin, Amorin, et al.; ApJ 847, 76 (2017)"
+reference = "Santini, Fontana, Castellano, Di Criscienzo, Merlin, Amorin, et al.; ApJ 847, 76 (2017)"
 url = 'https://arxiv.org/html/1706.07059'
 description = (
     'Hubble Frontier Fields cluster SFR--mass bin averages. The observed log10 scatter is retained '

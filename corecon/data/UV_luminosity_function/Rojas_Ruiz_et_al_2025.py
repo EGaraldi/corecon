@@ -5,7 +5,7 @@ description = (
     'Effective-volume galaxy UV luminosity function corrected for spectroscopic confirmation. '
     "Redshift coordinate is the programme's selection midpoint. The reported object accounting "
     'includes observations with revised magnitudes. The series axis identifies the source series. '
-    'Data taken from Table 1 and Figure 4.'
+    'Data taken from Table 1 and Figure 2.'
 )
 data_structure = 'points'
 extracted = False

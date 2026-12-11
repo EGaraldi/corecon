@@ -1,12 +1,16 @@
 dictionary_tag         = "Atek et al. 2015"
 
-reference              = "Atek, Richard, Kneib, Jauzac, Schaerer, Clement, et al.; ApJ 800, 18 (2015)"
+reference              = "Atek, Richard, Jauzac, Kneib, Natarajan, Limousin, et al.; ApJ 814, 69 (2015)"
 
-url                    = "https://ui.adsabs.harvard.edu/abs/2015ApJ...800...18A/abstract"
+url                    = "https://ui.adsabs.harvard.edu/abs/2015ApJ...814...69A/abstract"
 
 description            = \
 """
-Based on the Hubble Frontier Fields cluster A2744, based on detection of 50 galaxy candidates at z~7 and 8 at z~8.
+Based on Hubble Frontier Fields observations of three lensing clusters (A2744, MACS0416, MACS0717) and their
+three parallel fields, with 227 galaxy candidates at z=6-7 and 25 candidates at z~8.
+The z~7 data points are taken verbatim from Table 4, while the z~8 data points are extracted from Figure 7
+(where the upper error bar at M_UV=-17.25 extends beyond the plot ceiling at log10(phi) = -0.49, so
+err_up = 1.1276 is a lower bound on the plotted upper uncertainty).
 """
 
 data_structure         = "grid" #grid or points

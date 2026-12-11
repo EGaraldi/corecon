@@ -6,7 +6,8 @@ url                    = "https://iopscience.iop.org/article/10.3847/1538-4357/a
 
 description            = \
 """
-Constraints based on a serach for z>10 galaxies in all HST legacy fields. UVLF based on 9 sources
+Constraints based on a search for z>10 galaxies in all HST legacy fields. UVLF based on 9 sources.
+The M_UV = -22.25 upper limit is at 90% confidence (Table 3).
 """
 
 data_structure         = "grid" #grid or points
@@ -28,3 +29,5 @@ err_down               = [[None, 0.69897, 0.30103, 0.45229767, 0.43365556, 0.757
 upper_lim              = [[True, False, False, False, False, False]]
 
 lower_lim              = False
+
+limit_confidence_level = [[0.9, None, None, None, None, None]]

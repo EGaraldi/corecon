@@ -4,9 +4,12 @@ url = 'https://arxiv.org/pdf/2407.02575'
 description = (
     'Direct-temperature fiducial gas oxygen abundance including the oxygen ionization correction '
     'for JADES-GS-z9-0. The stellar mass axis uses the published BEAGLE fit and the redshift uses '
-    'G395M. Statistical and systematic abundance uncertainties are carried separately. The BAGPIPES '
+    'G395M. err_up and err_down hold the statistical uncertainties (+/-0.11 dex), while '
+    'oxygen_abundance_total_err_up_dex (+0.11 dex) and oxygen_abundance_total_err_down_dex '
+    '(-0.15 dex) hold the total uncertainties including the additional 0.10 dex lower-side '
+    'systematic uncertainty co-added in quadrature (Table 4 and Section 4.3). The BAGPIPES '
     'stellar mass is also included as a model alternative. '
-    'Data taken from Section 4.2 and Table 4.'
+    'Data taken from Section 4.2, Section 4.3, and Table 4.'
 )
 data_structure = 'points'
 extracted = False
@@ -22,7 +25,7 @@ source_id = 'JADES-GS-z9-0'
 redshift_error = 6.9e-05
 log10_stellar_mass_err_up = 0.02
 log10_stellar_mass_err_down = 0.04
-oxygen_abundance_systematic_up_dex = 0.11
-oxygen_abundance_systematic_down_dex = 0.15
+oxygen_abundance_total_err_up_dex = 0.11
+oxygen_abundance_total_err_down_dex = 0.15
 bagpipes_log10_stellar_mass = 8.18
 bagpipes_log10_stellar_mass_error = 0.06

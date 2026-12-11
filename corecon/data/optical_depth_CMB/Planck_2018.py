@@ -1,6 +1,6 @@
 dictionary_tag         = "Planck 2018"
 
-reference              = "Planck Collaboration; subm. (2018)"
+reference              = "Planck Collaboration; A&A 641, A6 (2020)"
 
 url                    = "https://www.aanda.org/component/article?access=doi&doi=10.1051/0004-6361/201833910"
 

@@ -124,7 +124,7 @@ Data sources
 
 .. |Gaikwad et al. 2023| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2023arXiv230402038G/abstract" target="_blank">Gaikwad et al. 2023</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.525.4093G/abstract" target="_blank">Gaikwad et al. 2023</a>
 
 * |Greig et al. 2017|
 
@@ -262,7 +262,7 @@ Data sources
 
 .. |Nakane et al. 2024| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2023arXiv231206804N/abstract" target="_blank">Nakane et al. 2024</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2024ApJ...967...28N/abstract" target="_blank">Nakane et al. 2024</a>
 
 * |Ono et al. 2012|
 
@@ -294,12 +294,6 @@ Data sources
 
    <a href="https://iopscience.iop.org/article/10.1088/0004-637X/793/2/113" target="_blank">Pentericci et al. 2014</a>
 
-* |Robertson et al. 2013|
-
-.. |Robertson et al. 2013| raw:: html
-
-   <a href="https://iopscience.iop.org/article/10.1088/0004-637X/768/1/71" target="_blank">Robertson et al. 2013</a>
-
 * |Schenker et al. 2014|
 
 .. |Schenker et al. 2014| raw:: html
@@ -322,7 +316,7 @@ Data sources
 
 .. |Spina et al. 2024| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2024arXiv240512273S/abstract" target="_blank">Spina et al. 2024</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2024A&A...688L..26S/abstract" target="_blank">Spina et al. 2024</a>
 
 * |Tang et al. 2024|
 
@@ -352,7 +346,7 @@ Data sources
 
 .. |Umeda et al. 2023| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2023arXiv230600487U/abstract" target="_blank">Umeda et al. 2023</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2024ApJ...971..124U/abstract" target="_blank">Umeda et al. 2023</a>
 
 * |Umeda et al. 2025|
 
@@ -370,7 +364,7 @@ Data sources
 
 .. |Wang et al. 2020| raw:: html
 
-   <a href="https://arxiv.org/pdf/2004.10877.pdf" target="_blank">Wang et al. 2020</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2020ApJ...896...23W/abstract" target="_blank">Wang et al. 2020</a>
 
 * |Whitler et al. 2020|
 
@@ -388,7 +382,7 @@ Data sources
 
 .. |Yang et al. 2020| raw:: html
 
-   <a href="https://arxiv.org/pdf/2006.13452.pdf" target="_blank">Yang et al. 2020</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2020ApJ...897L..14Y/abstract" target="_blank">Yang et al. 2020</a>
 
 * |Yang et al. 2020b|
 
@@ -412,7 +406,7 @@ Data sources
 
 .. |Zhu et al. 2024| raw:: html
 
-   <a href="https://ui.adsabs.harvard.edu/abs/2024MNRAS.tmpL..59Z/abstract" target="_blank">Zhu et al. 2024</a>
+   <a href="https://ui.adsabs.harvard.edu/abs/2024MNRAS.533L..49Z/abstract" target="_blank">Zhu et al. 2024</a>
 
 * |Zhu et al. 2026|
 

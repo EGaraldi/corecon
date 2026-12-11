@@ -6,8 +6,8 @@ url         = "https://academic.oup.com/mnras/article/428/2/1366/1004492"
 
 description = \
 """
-Obtained modeling the rest-frame Ly alpha equivalent width distribution, splitting the Ly-alpha RT into CGM and IGM. 
-NB: this is a mass-weighted ionized fraction!
+Obtained by modeling the LAE luminosity functions at z = 6.5 (comparing to Ouchi et al. 2010 and Kashikawa et al. 2011), splitting the Ly-alpha RT into CGM and IGM.
+NB: this is a mass-weighted ionized fraction (<x>_m ~ 0.5, which is higher than the volume-averaged ionized fraction under inside-out reionization).
 """
 
 data_structure         = "grid" #grid or points
